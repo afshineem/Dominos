@@ -451,12 +451,32 @@
 
                 <form id="setup-form" class="space-y-3.5">
                     <div>
-                        <label class="block text-xs text-emerald-300 mb-1 font-semibold">نام تیم اول:</label>
-                        <input id="input-setup-team1" type="text" maxlength="20" placeholder="تیم ۱" class="w-full h-11 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 text-white text-sm font-bold focus:outline-none">
+                        <label id="label-setup-team1" class="flex items-center justify-between text-xs text-emerald-300 mb-1 font-semibold">
+                            <span>نام تیم اول:</span>
+                            <span id="badge-active-slot-1" class="hidden text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full">انتخاب فعال</span>
+                        </label>
+                        <input id="input-setup-team1" type="text" maxlength="20" placeholder="تیم ۱" class="w-full h-11 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 text-white text-sm font-bold focus:outline-none transition-colors">
                     </div>
                     <div>
-                        <label class="block text-xs text-emerald-300 mb-1 font-semibold">نام تیم دوم:</label>
-                        <input id="input-setup-team2" type="text" maxlength="20" placeholder="تیم ۲" class="w-full h-11 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 text-white text-sm font-bold focus:outline-none">
+                        <label id="label-setup-team2" class="flex items-center justify-between text-xs text-emerald-300 mb-1 font-semibold">
+                            <span>نام تیم دوم:</span>
+                            <span id="badge-active-slot-2" class="hidden text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full">انتخاب فعال</span>
+                        </label>
+                        <input id="input-setup-team2" type="text" maxlength="20" placeholder="تیم ۲" class="w-full h-11 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 text-white text-sm font-bold focus:outline-none transition-colors">
+                    </div>
+
+                    <!-- Recent Teams Quick Picker -->
+                    <div id="recent-teams-section" class="hidden pt-1">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] text-emerald-300/80 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock-rotate-left text-[10px]"></i>
+                                <span>تیم‌های اخیر</span>
+                            </span>
+                            <span class="text-[10px] text-slate-400">با کلیک روی نام، انتخاب می‌شود</span>
+                        </div>
+                        <div id="recent-teams-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto py-0.5">
+                            <!-- Dynamic recent team chips -->
+                        </div>
                     </div>
 
                     <div class="pt-2 flex gap-2">
@@ -535,11 +555,16 @@
          **************************************************************/
         const STORAGE_KEY_ACTIVE = 'domino_pwa_active_game_v1';
         const STORAGE_KEY_HISTORY = 'domino_pwa_match_history_v1';
+        const STORAGE_KEY_RECENT_TEAMS = 'domino_pwa_recent_teams_v1';
+        const DEFAULT_TEAM_NAMES = new Set(['تیم ۱', 'تیم ۲']);
+        const MAX_RECENT_TEAMS = 12;
         const WINNING_SCORE = 101;
         const MAX_TURN_SCORE = 200;
 
         let activeGame = null;
         let matchHistory = [];
+        let recentTeams = [];
+        let activeSetupInputSlot = 1;  // 1 or 2 inside setup modal
         let selectedTeamForInput = 1; // 1 or 2
         let isEditingNamesOnly = false;
         let pendingWinningTeam = null; // 1 or 2 when 101+ modal triggers
@@ -580,6 +605,19 @@
             } catch (e) {
                 matchHistory = [];
             }
+
+            try {
+                const rawRecent = localStorage.getItem(STORAGE_KEY_RECENT_TEAMS);
+                const parsedRecent = rawRecent ? JSON.parse(rawRecent) : [];
+                recentTeams = Array.isArray(parsedRecent)
+                    ? parsedRecent
+                        .filter(name => typeof name === 'string')
+                        .map(name => name.trim())
+                        .filter(name => name && !DEFAULT_TEAM_NAMES.has(name))
+                    : [];
+            } catch (e) {
+                recentTeams = [];
+            }
         }
 
         function saveActiveGame() {
@@ -604,6 +642,49 @@
             renderHistoryDrawer();
         }
 
+        function saveRecentTeams() {
+            try {
+                localStorage.setItem(STORAGE_KEY_RECENT_TEAMS, JSON.stringify(recentTeams));
+            } catch (e) {
+                console.error('Failed to save recent teams', e);
+            }
+        }
+
+        function recordRecentTeamNames(names) {
+            const cleaned = names
+                .map(n => String(n || '').trim())
+                .filter(n => n && !DEFAULT_TEAM_NAMES.has(n));
+            if (cleaned.length === 0) return;
+
+            for (const name of [...cleaned].reverse()) {
+                recentTeams = [name, ...recentTeams.filter(existing => existing !== name)];
+            }
+            recentTeams = recentTeams.slice(0, MAX_RECENT_TEAMS);
+            saveRecentTeams();
+        }
+
+        function getAvailableRecentTeams() {
+            const list = [];
+            const seen = new Set();
+            const addIfNew = (name) => {
+                const clean = String(name || '').trim();
+                if (!clean || DEFAULT_TEAM_NAMES.has(clean) || seen.has(clean)) return;
+                seen.add(clean);
+                list.push(clean);
+            };
+
+            recentTeams.forEach(addIfNew);
+            if (activeGame) {
+                addIfNew(activeGame.team1Name);
+                addIfNew(activeGame.team2Name);
+            }
+            matchHistory.forEach(item => {
+                addIfNew(item.team1Name);
+                addIfNew(item.team2Name);
+            });
+            return list.slice(0, MAX_RECENT_TEAMS);
+        }
+
         /**************************************************************
          * 3. GAME LOGIC & SCORE CALCULATIONS
          **************************************************************/
@@ -625,6 +706,7 @@
             };
 
             selectedTeamForInput = 1;
+            recordRecentTeamNames([activeGame.team1Name, activeGame.team2Name]);
             clearPendingScore();
             saveActiveGame();
             switchView('game');
@@ -1141,6 +1223,58 @@
             document.getElementById('history-drawer').classList.add('translate-x-full');
         }
 
+        function setActiveSetupInputSlot(slot) {
+            activeSetupInputSlot = slot === 2 ? 2 : 1;
+            const input1 = document.getElementById('input-setup-team1');
+            const input2 = document.getElementById('input-setup-team2');
+            const badge1 = document.getElementById('badge-active-slot-1');
+            const badge2 = document.getElementById('badge-active-slot-2');
+            const hasRecent = getAvailableRecentTeams().length > 0;
+
+            if (activeSetupInputSlot === 1) {
+                input1.classList.toggle('border-emerald-400', hasRecent);
+                input1.classList.toggle('border-slate-700', !hasRecent);
+                input2.classList.remove('border-emerald-400');
+                input2.classList.add('border-slate-700');
+                badge1.classList.toggle('hidden', !hasRecent);
+                badge2.classList.add('hidden');
+            } else {
+                input2.classList.toggle('border-emerald-400', hasRecent);
+                input2.classList.toggle('border-slate-700', !hasRecent);
+                input1.classList.remove('border-emerald-400');
+                input1.classList.add('border-slate-700');
+                badge2.classList.toggle('hidden', !hasRecent);
+                badge1.classList.add('hidden');
+            }
+        }
+
+        function renderRecentTeams() {
+            const section = document.getElementById('recent-teams-section');
+            const listEl = document.getElementById('recent-teams-list');
+            const teams = getAvailableRecentTeams();
+
+            listEl.innerHTML = '';
+            if (teams.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            teams.forEach(name => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.textContent = name;
+                chip.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-slate-700 hover:border-emerald-500/60 text-xs font-bold active:scale-95 transition';
+                chip.addEventListener('click', () => {
+                    const targetInput = document.getElementById(activeSetupInputSlot === 1 ? 'input-setup-team1' : 'input-setup-team2');
+                    targetInput.value = name;
+                    // Auto-advance from team 1 to team 2 for effortless two-tap selection
+                    setActiveSetupInputSlot(activeSetupInputSlot === 1 ? 2 : 1);
+                });
+                listEl.appendChild(chip);
+            });
+        }
+
         function openSetupModal(editMode = false) {
             isEditingNamesOnly = editMode;
             const modal = document.getElementById('setup-modal');
@@ -1168,8 +1302,14 @@
                 input2.value = 'تیم ۲';
             }
 
+            renderRecentTeams();
+            setActiveSetupInputSlot(1);
             modal.classList.remove('hidden');
-            setTimeout(() => input1.focus(), 100);
+
+            // Only auto-focus when there are no recent teams so mobile keyboard doesn't cover the chips
+            if (editMode || getAvailableRecentTeams().length === 0) {
+                setTimeout(() => input1.focus(), 100);
+            }
         }
 
         function closeSetupModal() {
@@ -1214,6 +1354,8 @@
             // Setup / Edit Names Modal
             document.getElementById('btn-close-setup').addEventListener('click', closeSetupModal);
             document.getElementById('btn-cancel-setup').addEventListener('click', closeSetupModal);
+            document.getElementById('input-setup-team1').addEventListener('focus', () => setActiveSetupInputSlot(1));
+            document.getElementById('input-setup-team2').addEventListener('focus', () => setActiveSetupInputSlot(2));
             document.getElementById('setup-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const t1 = document.getElementById('input-setup-team1').value;
@@ -1222,6 +1364,7 @@
                 if (isEditingNamesOnly && activeGame) {
                     activeGame.team1Name = t1.trim() || 'تیم ۱';
                     activeGame.team2Name = t2.trim() || 'تیم ۲';
+                    recordRecentTeamNames([activeGame.team1Name, activeGame.team2Name]);
                     saveActiveGame();
                     renderGameBoard();
                     closeSetupModal();

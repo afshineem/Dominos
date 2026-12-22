@@ -425,7 +425,7 @@
                 <h3 id="win-modal-title" class="text-xl font-black text-white mb-1">
                     تیم ۱ برنده شد!
                 </h3>
-                <p class="text-xs text-emerald-300/80 mb-4">
+                <p id="win-modal-subtitle" class="text-xs text-emerald-300/80 mb-4">
                     مجموع امتیازات از مرز ۱۰۱ عبور کرد
                 </p>
 
@@ -467,7 +467,7 @@
 
         <!-- ================= MODAL 2: NEW GAME / EDIT TEAMS MODAL ================= -->
         <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="w-full max-w-sm bg-slate-900 border border-emerald-700/50 rounded-3xl p-5 shadow-2xl animate-pop">
+            <div class="w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-slate-900 border border-emerald-700/50 rounded-3xl p-5 shadow-2xl animate-pop">
                 <div class="flex items-center justify-between mb-4">
                     <h3 id="setup-modal-title" class="font-extrabold text-base text-white flex items-center gap-2">
                         <svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-users"></use></svg>
@@ -511,6 +511,42 @@
                         </div>
                         <div id="recent-teams-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto py-0.5">
                             <!-- Dynamic recent team chips -->
+                        </div>
+                    </div>
+
+                    <!-- Target Score Selector (Below Divider Line) -->
+                    <div id="target-score-section" class="border-t border-slate-800 pt-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-emerald-300 font-semibold">تعیین امتیاز بازی:</span>
+                            <span id="setup-target-display" class="text-sm font-black text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-lg tabular-nums">۱۰۱</span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" data-target="101" class="target-preset-btn h-10 rounded-xl bg-emerald-600 text-white font-black text-sm border border-emerald-400/60 shadow active:scale-95 transition tabular-nums">۱۰۱</button>
+                            <button type="button" data-target="150" class="target-preset-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-black text-sm border border-slate-700 active:scale-95 transition tabular-nums">۱۵۰</button>
+                            <button type="button" data-target="500" class="target-preset-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-black text-sm border border-slate-700 active:scale-95 transition tabular-nums">۵۰۰</button>
+                            <button type="button" id="btn-toggle-target-keypad" class="h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 active:scale-95 transition" aria-pressed="false" title="وارد کردن امتیاز دلخواه">
+                                <svg class="icon text-xs" aria-hidden="true"><use href="#i-table-cells"></use></svg>
+                                <span>دلخواه</span>
+                            </button>
+                        </div>
+
+                        <!-- Collapsible Custom Target Score Keypad (No Native Keyboard) -->
+                        <div id="target-keypad-panel" class="hidden grid grid-cols-3 gap-1.5 pt-0.5" dir="ltr">
+                            <button type="button" data-target-digit="1" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۱</button>
+                            <button type="button" data-target-digit="2" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۲</button>
+                            <button type="button" data-target-digit="3" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۳</button>
+                            <button type="button" data-target-digit="4" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۴</button>
+                            <button type="button" data-target-digit="5" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۵</button>
+                            <button type="button" data-target-digit="6" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۶</button>
+                            <button type="button" data-target-digit="7" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۷</button>
+                            <button type="button" data-target-digit="8" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۸</button>
+                            <button type="button" data-target-digit="9" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۹</button>
+                            <button type="button" id="btn-clear-target-pad" class="h-9 rounded-xl bg-slate-800/80 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">پاک</button>
+                            <button type="button" data-target-digit="0" class="target-digit-btn h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm border border-slate-700/80 active:scale-95 transition tabular-nums">۰</button>
+                            <button type="button" id="btn-target-backspace" class="h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition" title="حذف رقم آخر">
+                                <svg class="icon" aria-hidden="true"><use href="#i-delete-left"></use></svg>
+                            </button>
                         </div>
                     </div>
 
@@ -593,18 +629,26 @@
         const STORAGE_KEY_RECENT_TEAMS = 'domino_pwa_recent_teams_v1';
         const DEFAULT_TEAM_NAMES = new Set(['تیم ۱', 'تیم ۲']);
         const MAX_RECENT_TEAMS = 12;
-        const WINNING_SCORE = 101;
+        const DEFAULT_WINNING_SCORE = 101;
+        const MAX_TARGET_SCORE = 9999;
         const MAX_TURN_SCORE = 200;
 
         let activeGame = null;
         let matchHistory = [];
         let recentTeams = [];
         let activeSetupInputSlot = 1;  // 1 or 2 inside setup modal
+        let setupTargetScore = DEFAULT_WINNING_SCORE; // 101, 150, 500, or custom
+        let isTargetKeypadOpen = false;
         let selectedTeamForInput = 1; // 1 or 2
         let isEditingNamesOnly = false;
-        let pendingWinningTeam = null; // 1 or 2 when 101+ modal triggers
+        let pendingWinningTeam = null; // 1 or 2 when target score modal triggers
         let pendingScore = 0;          // Score currently being built before pressing ثبت
         let entryMode = 'accumulator'; // 'accumulator' | 'keypad'
+
+        function getActiveTargetScore() {
+            const val = activeGame && Number(activeGame.targetScore);
+            return Number.isInteger(val) && val > 0 ? val : DEFAULT_WINNING_SCORE;
+        }
 
         function isValidGame(obj) {
             return Boolean(obj && typeof obj === 'object'
@@ -622,6 +666,10 @@
                 if (isValidGame(parsed)) {
                     parsed.sets1 = Number(parsed.sets1);
                     parsed.sets2 = Number(parsed.sets2);
+                    const parsedTarget = Number(parsed.targetScore);
+                    parsed.targetScore = (Number.isInteger(parsedTarget) && parsedTarget > 0 && parsedTarget <= MAX_TARGET_SCORE)
+                        ? parsedTarget
+                        : DEFAULT_WINNING_SCORE;
                     parsed.pastHands = Array.isArray(parsed.pastHands) ? parsed.pastHands : [];
                     activeGame = parsed;
                 } else {
@@ -723,17 +771,23 @@
         /**************************************************************
          * 3. GAME LOGIC & SCORE CALCULATIONS
          **************************************************************/
-        function createNewGame(team1Name, team2Name) {
+        function createNewGame(team1Name, team2Name, targetScore = DEFAULT_WINNING_SCORE) {
             // If an active game has progress (sets > 0 or turns > 0), archive it first
             if (hasGameProgress()) {
                 archiveCurrentMatchToHistory();
             }
+
+            const cleanTarget = Number(targetScore);
+            const finalTarget = (Number.isInteger(cleanTarget) && cleanTarget > 0 && cleanTarget <= MAX_TARGET_SCORE)
+                ? cleanTarget
+                : DEFAULT_WINNING_SCORE;
 
             activeGame = {
                 id: Date.now().toString(),
                 startedAt: new Date().toISOString(),
                 team1Name: (team1Name || '').trim() || 'تیم ۱',
                 team2Name: (team2Name || '').trim() || 'تیم ۲',
+                targetScore: finalTarget,
                 sets1: 0,
                 sets2: 0,
                 currentTurns: [], // Array of { t1: number|null, t2: number|null }
@@ -875,9 +929,10 @@
 
         function checkPendingWinState() {
             if (!activeGame) return;
+            const target = getActiveTargetScore();
             const { sum1, sum2 } = getCurrentRoundTotals();
-            if (sum1 >= WINNING_SCORE || sum2 >= WINNING_SCORE) {
-                const winner = sum1 >= WINNING_SCORE ? 1 : 2;
+            if (sum1 >= target || sum2 >= target) {
+                const winner = sum1 >= target ? 1 : 2;
                 openWinModal(winner, sum1, sum2);
             }
         }
@@ -898,19 +953,21 @@
 
         function archiveCurrentMatchToHistory() {
             if (!activeGame) return;
+            const target = getActiveTargetScore();
             const { sum1, sum2 } = getCurrentRoundTotals();
             const record = {
                 id: activeGame.id,
                 date: new Date().toISOString(),
                 team1Name: activeGame.team1Name,
                 team2Name: activeGame.team2Name,
+                targetScore: target,
                 sets1: activeGame.sets1,
                 sets2: activeGame.sets2,
                 pastHands: [...(activeGame.pastHands || [])]
             };
 
-            if (sum1 >= WINNING_SCORE || sum2 >= WINNING_SCORE) {
-                const winner = sum1 >= WINNING_SCORE ? 1 : 2;
+            if (sum1 >= target || sum2 >= target) {
+                const winner = sum1 >= target ? 1 : 2;
                 if (winner === 1) {
                     record.sets1 += 1;
                 } else {
@@ -936,13 +993,15 @@
         }
 
         /**************************************************************
-         * 4. WIN MODAL ACTIONS (101+ POINTS)
+         * 4. WIN MODAL ACTIONS (TARGET SCORE REACHED)
          **************************************************************/
         function openWinModal(winnerTeam, sum1, sum2) {
             pendingWinningTeam = winnerTeam;
             const winnerName = winnerTeam === 1 ? activeGame.team1Name : activeGame.team2Name;
+            const target = getActiveTargetScore();
 
             document.getElementById('win-modal-title').textContent = `${winnerName} برنده شد!`;
+            document.getElementById('win-modal-subtitle').textContent = `مجموع امتیازات از مرز ${toPersianNum(target)} عبور کرد`;
             document.getElementById('win-modal-team1-name').textContent = activeGame.team1Name;
             document.getElementById('win-modal-team2-name').textContent = activeGame.team2Name;
             document.getElementById('win-modal-team1-score').textContent = toPersianNum(sum1);
@@ -1061,13 +1120,14 @@
             document.getElementById('total-team-1').textContent = toPersianNum(sum1);
             document.getElementById('total-team-2').textContent = toPersianNum(sum2);
 
-            const pct1 = Math.min(100, Math.round((sum1 / WINNING_SCORE) * 100));
-            const pct2 = Math.min(100, Math.round((sum2 / WINNING_SCORE) * 100));
+            const target = getActiveTargetScore();
+            const pct1 = Math.min(100, Math.round((sum1 / target) * 100));
+            const pct2 = Math.min(100, Math.round((sum2 / target) * 100));
             document.getElementById('progress-team-1').style.width = `${pct1}%`;
             document.getElementById('progress-team-2').style.width = `${pct2}%`;
 
-            const rem1 = Math.max(0, WINNING_SCORE - sum1);
-            const rem2 = Math.max(0, WINNING_SCORE - sum2);
+            const rem1 = Math.max(0, target - sum1);
+            const rem2 = Math.max(0, target - sum2);
             document.getElementById('rem-team-1').textContent = rem1 > 0 ? `${toPersianNum(rem1)} تا برد` : 'برنده دست!';
             document.getElementById('rem-team-2').textContent = rem2 > 0 ? `${toPersianNum(rem2)} تا برد` : 'برنده دست!';
 
@@ -1309,11 +1369,53 @@
             });
         }
 
+        function updateTargetScoreUI() {
+            const displayEl = document.getElementById('setup-target-display');
+            const presetBtns = document.querySelectorAll('.target-preset-btn');
+            const toggleBtn = document.getElementById('btn-toggle-target-keypad');
+            const panelEl = document.getElementById('target-keypad-panel');
+
+            displayEl.textContent = setupTargetScore > 0 ? toPersianNum(setupTargetScore) : '۰';
+            if (setupTargetScore > 0) {
+                displayEl.className = 'text-sm font-black text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-lg tabular-nums';
+            } else {
+                displayEl.className = 'text-sm font-black text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-0.5 rounded-lg tabular-nums';
+            }
+
+            let matchesPreset = false;
+            presetBtns.forEach(btn => {
+                const val = Number(btn.getAttribute('data-target'));
+                const isActive = !isTargetKeypadOpen && setupTargetScore === val;
+                if (isActive) matchesPreset = true;
+                if (isActive) {
+                    btn.className = 'target-preset-btn h-10 rounded-xl bg-emerald-600 text-white font-black text-sm border border-emerald-400/60 shadow active:scale-95 transition tabular-nums';
+                } else {
+                    btn.className = 'target-preset-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-black text-sm border border-slate-700 active:scale-95 transition tabular-nums';
+                }
+            });
+
+            const highlightCustom = isTargetKeypadOpen || !matchesPreset;
+            if (highlightCustom) {
+                toggleBtn.className = 'h-10 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 text-emerald-200 border border-emerald-500/60 text-[10px] font-bold flex items-center justify-center gap-1 active:scale-95 transition';
+            } else {
+                toggleBtn.className = 'h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 active:scale-95 transition';
+            }
+
+            toggleBtn.setAttribute('aria-pressed', isTargetKeypadOpen ? 'true' : 'false');
+            panelEl.classList.toggle('hidden', !isTargetKeypadOpen);
+        }
+
+        function setTargetKeypadOpen(open) {
+            isTargetKeypadOpen = Boolean(open);
+            updateTargetScoreUI();
+        }
+
         function openSetupModal(editMode = false) {
             isEditingNamesOnly = editMode;
             const modal = document.getElementById('setup-modal');
             const titleEl = document.getElementById('setup-modal-title');
             const warningEl = document.getElementById('unfinished-game-warning');
+            const targetSection = document.getElementById('target-score-section');
             const input1 = document.getElementById('input-setup-team1');
             const input2 = document.getElementById('input-setup-team2');
             const submitBtn = document.getElementById('btn-setup-submit');
@@ -1322,11 +1424,13 @@
                 titleEl.innerHTML = '<svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-pen"></use></svg><span>ویرایش نام تیم‌ها</span>';
                 submitBtn.textContent = 'ذخیره تغییرات';
                 warningEl.classList.add('hidden');
+                targetSection.classList.add('hidden');
                 input1.value = activeGame.team1Name;
                 input2.value = activeGame.team2Name;
             } else {
                 titleEl.innerHTML = '<svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-users"></use></svg><span>شروع بازی جدید</span>';
                 submitBtn.textContent = 'شروع رقابت';
+                targetSection.classList.remove('hidden');
                 if (hasGameProgress()) {
                     warningEl.classList.remove('hidden');
                 } else {
@@ -1334,6 +1438,9 @@
                 }
                 input1.value = 'تیم ۱';
                 input2.value = 'تیم ۲';
+                setupTargetScore = DEFAULT_WINNING_SCORE;
+                isTargetKeypadOpen = false;
+                updateTargetScoreUI();
             }
 
             renderRecentTeams();
@@ -1390,6 +1497,49 @@
             document.getElementById('btn-cancel-setup').addEventListener('click', closeSetupModal);
             document.getElementById('input-setup-team1').addEventListener('focus', () => setActiveSetupInputSlot(1));
             document.getElementById('input-setup-team2').addEventListener('focus', () => setActiveSetupInputSlot(2));
+
+            // Target Score Presets (101, 150, 500) & Custom Keypad
+            document.querySelectorAll('.target-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = Number(btn.getAttribute('data-target'));
+                    if (Number.isInteger(val) && val > 0) {
+                        setupTargetScore = val;
+                        isTargetKeypadOpen = false;
+                        updateTargetScoreUI();
+                    }
+                });
+            });
+
+            document.getElementById('btn-toggle-target-keypad').addEventListener('click', () => {
+                setTargetKeypadOpen(!isTargetKeypadOpen);
+            });
+
+            document.querySelectorAll('.target-digit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const digit = btn.getAttribute('data-target-digit');
+                    if (digit === null) return;
+                    const nextStr = setupTargetScore === 0 ? String(digit) : String(setupTargetScore) + String(digit);
+                    const nextVal = Number(nextStr);
+                    if (!Number.isInteger(nextVal)) return;
+                    if (nextVal > MAX_TARGET_SCORE) {
+                        showToast(`حداکثر امتیاز هدف ${toPersianNum(MAX_TARGET_SCORE)} است`);
+                        return;
+                    }
+                    setupTargetScore = nextVal;
+                    updateTargetScoreUI();
+                });
+            });
+
+            document.getElementById('btn-clear-target-pad').addEventListener('click', () => {
+                setupTargetScore = 0;
+                updateTargetScoreUI();
+            });
+
+            document.getElementById('btn-target-backspace').addEventListener('click', () => {
+                setupTargetScore = Math.floor(setupTargetScore / 10);
+                updateTargetScoreUI();
+            });
+
             document.getElementById('setup-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const t1 = document.getElementById('input-setup-team1').value;
@@ -1404,8 +1554,13 @@
                     closeSetupModal();
                     showToast('نام تیم‌ها بروزرسانی شد');
                 } else {
+                    if (!Number.isInteger(setupTargetScore) || setupTargetScore <= 0) {
+                        showToast('لطفاً یک امتیاز هدف معتبر انتخاب کنید');
+                        setTargetKeypadOpen(true);
+                        return;
+                    }
                     closeSetupModal();
-                    createNewGame(t1, t2);
+                    createNewGame(t1, t2, setupTargetScore);
                 }
             });
 

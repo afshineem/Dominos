@@ -122,6 +122,8 @@
         <symbol id="i-triangle-exclamation" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
         <symbol id="i-box-open" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
     </svg>
 
     <!-- App Container (Mobile First Wrapper) -->
@@ -405,7 +407,19 @@
             </div>
 
             <!-- Drawer Footer -->
-            <div class="p-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
+            <div class="p-3 border-t border-slate-800 bg-slate-950/80 space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-export-backup" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                        <span>بکاپ‌گیری</span>
+                    </button>
+                    <button id="btn-import-backup" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                        <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                        <span>بازیابی</span>
+                    </button>
+                </div>
+                <input id="input-import-backup" type="file" accept=".json,application/json" class="hidden">
+
                 <button id="btn-clear-history" class="w-full py-2.5 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
                     <svg class="icon" aria-hidden="true"><use href="#i-trash-can"></use></svg>
                     <span>پاک کردن کل تاریخچه</span>
@@ -1304,6 +1318,136 @@
             });
         }
 
+        function normalizeImportedHistoryRecord(item) {
+            if (!item || typeof item !== 'object') return null;
+            if (typeof item.team1Name !== 'string' || typeof item.team2Name !== 'string') return null;
+            const team1Name = item.team1Name.trim().slice(0, 20) || 'تیم ۱';
+            const team2Name = item.team2Name.trim().slice(0, 20) || 'تیم ۲';
+            const sets1 = Number(item.sets1);
+            const sets2 = Number(item.sets2);
+            if (!Number.isFinite(sets1) || !Number.isFinite(sets2) || sets1 < 0 || sets2 < 0) return null;
+
+            const rawTarget = Number(item.targetScore);
+            const targetScore = (Number.isInteger(rawTarget) && rawTarget > 0 && rawTarget <= MAX_TARGET_SCORE)
+                ? rawTarget
+                : DEFAULT_WINNING_SCORE;
+
+            const dateStr = (typeof item.date === 'string' && !Number.isNaN(Date.parse(item.date)))
+                ? item.date
+                : new Date().toISOString();
+
+            const pastHands = Array.isArray(item.pastHands)
+                ? item.pastHands
+                    .filter(h => h && typeof h === 'object' && Number.isFinite(Number(h.s1)) && Number.isFinite(Number(h.s2)))
+                    .map(h => ({
+                        s1: Number(h.s1),
+                        s2: Number(h.s2),
+                        winner: Number.isInteger(Number(h.winner)) ? Number(h.winner) : 0,
+                        ...(h.partial ? { partial: true } : {})
+                    }))
+                : [];
+
+            return {
+                id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `${Date.parse(dateStr)}_${team1Name}_${team2Name}`,
+                date: dateStr,
+                team1Name,
+                team2Name,
+                targetScore,
+                sets1,
+                sets2,
+                pastHands
+            };
+        }
+
+        function exportHistoryBackup() {
+            const exportedTeams = getAvailableRecentTeams();
+            if (matchHistory.length === 0 && exportedTeams.length === 0) {
+                showToast('داده‌ای برای بکاپ‌گیری وجود ندارد');
+                return;
+            }
+
+            const payload = {
+                app: 'domino-scorekeeper',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                matchHistory,
+                recentTeams: exportedTeams
+            };
+
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const datePart = new Date().toISOString().slice(0, 10);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `domino-backup-${datePart}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast('فایل بکاپ دانلود شد');
+        }
+
+        function handleImportBackupFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(String(reader.result || ''));
+                    if (!data || typeof data !== 'object' || (!Array.isArray(data.matchHistory) && !Array.isArray(data.recentTeams))) {
+                        showToast('فرمت فایل بکاپ معتبر نیست');
+                        return;
+                    }
+
+                    const importedHistory = Array.isArray(data.matchHistory)
+                        ? data.matchHistory.map(normalizeImportedHistoryRecord).filter(Boolean)
+                        : [];
+
+                    const importedTeams = Array.isArray(data.recentTeams)
+                        ? data.recentTeams
+                            .filter(n => typeof n === 'string')
+                            .map(n => n.trim().slice(0, 20))
+                            .filter(n => n && !DEFAULT_TEAM_NAMES.has(n))
+                        : [];
+
+                    if (importedHistory.length === 0 && importedTeams.length === 0) {
+                        showToast('داده معتبری در فایل بکاپ پیدا نشد');
+                        return;
+                    }
+
+                    const msg = `فایل بکاپ شامل ${toPersianNum(importedHistory.length)} بازی و ${toPersianNum(importedTeams.length)} نام تیم است. با داده‌های فعلی ادغام شود؟`;
+                    showConfirmDialog(msg, () => {
+                        // Merge matchHistory without duplicates
+                        const existingKeys = new Set(matchHistory.map(item => `${item.id}|${item.date}|${item.team1Name}|${item.team2Name}`));
+                        let addedMatches = 0;
+                        for (const rec of importedHistory) {
+                            const key = `${rec.id}|${rec.date}|${rec.team1Name}|${rec.team2Name}`;
+                            if (!existingKeys.has(key)) {
+                                matchHistory.push(rec);
+                                existingKeys.add(key);
+                                addedMatches += 1;
+                            }
+                        }
+                        // Sort newest first
+                        matchHistory.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+                        saveHistory();
+
+                        // Merge team names (from both recentTeams and imported matches)
+                        const namesFromMatches = importedHistory.flatMap(r => [r.team1Name, r.team2Name]);
+                        recordRecentTeamNames([...importedTeams, ...namesFromMatches]);
+
+                        showToast(`بازیابی انجام شد (${toPersianNum(addedMatches)} بازی جدید)`);
+                    });
+                } catch (e) {
+                    showToast('خطا در خواندن فایل بکاپ');
+                }
+            };
+            reader.onerror = () => showToast('خطا در خواندن فایل بکاپ');
+            reader.readAsText(file);
+        }
+
         /**************************************************************
          * 7. DRAWER, MODALS & TOAST HELPERS
          **************************************************************/
@@ -1631,6 +1775,17 @@
             document.getElementById('btn-win-continue').addEventListener('click', handleContinueNextHand);
             document.getElementById('btn-win-end').addEventListener('click', handleEndMatchAfterWin);
             document.getElementById('btn-win-undo').addEventListener('click', undoLastTurn);
+
+            // History Backup & Restore (matchHistory + recentTeams only)
+            document.getElementById('btn-export-backup').addEventListener('click', exportHistoryBackup);
+            document.getElementById('btn-import-backup').addEventListener('click', () => {
+                document.getElementById('input-import-backup').click();
+            });
+            document.getElementById('input-import-backup').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                handleImportBackupFile(file);
+                e.target.value = '';
+            });
 
             // Clear All History Button
             document.getElementById('btn-clear-history').addEventListener('click', () => {

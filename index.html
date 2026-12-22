@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#064e3b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -41,7 +41,6 @@
             font-family: 'Vazirmatn', sans-serif;
             background-color: #022c22;
             color: #f8fafc;
-            overscroll-behavior-y: contain;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -88,13 +87,13 @@
         }
     </style>
 </head>
-<body class="bg-felt-pattern h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center">
+<body class="bg-felt-pattern min-h-[100dvh] w-full flex flex-col items-center">
 
     <!-- App Container (Mobile First Wrapper) -->
-    <div class="w-full max-w-md h-full flex flex-col bg-slate-900/80 backdrop-blur-md shadow-2xl border-x border-emerald-900/40 relative overflow-hidden">
+    <div class="w-full max-w-md min-h-[100dvh] flex flex-col bg-slate-900/80 backdrop-blur-md shadow-2xl border-x border-emerald-900/40 relative">
 
         <!-- ================= TOP HEADER ================= -->
-        <header class="h-14 px-4 bg-slate-900/95 border-b border-emerald-800/40 flex items-center justify-between shrink-0 z-20">
+        <header class="sticky top-0 h-14 px-4 bg-slate-900/95 backdrop-blur-md border-b border-emerald-800/40 flex items-center justify-between shrink-0 z-30">
             <!-- Hamburger Menu Button -->
             <button id="btn-open-drawer" class="w-10 h-10 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-800/50 flex items-center justify-center text-emerald-400 active:scale-95 transition relative" title="تاریخچه بازی‌ها">
                 <i class="fa-solid fa-bars text-lg"></i>
@@ -121,7 +120,7 @@
         </header>
 
         <!-- ================= VIEW 1: HOME SCREEN ================= -->
-        <main id="view-home" class="flex-1 flex flex-col justify-between p-6 overflow-y-auto">
+        <main id="view-home" class="flex-1 flex flex-col justify-between p-6">
             <div class="my-auto flex flex-col items-center text-center">
                 <!-- Decorative Domino Tile Graphic -->
                 <div class="relative mb-6">
@@ -163,7 +162,7 @@
                 <!-- Primary Action Buttons -->
                 <div class="w-full space-y-3.5 max-w-xs">
                     <!-- Continue Game Button -->
-                    <button id="btn-home-continue" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-lg shadow-lg shadow-amber-500/20 flex items-center justify-between active:scale-98 transition disabled:opacity-40 disabled:pointer-events-none">
+                    <button id="btn-home-continue" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-lg shadow-lg shadow-amber-500/20 flex items-center justify-between active:scale-[0.98] transition disabled:opacity-40 disabled:pointer-events-none">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-play text-base"></i>
                             <span>ادامه بازی</span>
@@ -174,7 +173,7 @@
                     </button>
 
                     <!-- New Game Button -->
-                    <button id="btn-home-new" class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 flex items-center justify-between active:scale-98 transition border border-emerald-400/30">
+                    <button id="btn-home-new" class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 flex items-center justify-between active:scale-[0.98] transition border border-emerald-400/30">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-plus text-base"></i>
                             <span>بازی جدید</span>
@@ -183,7 +182,7 @@
                     </button>
 
                     <!-- Open History Shortcut -->
-                    <button id="btn-home-history" class="w-full py-3 px-5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 text-emerald-200 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-700/70 active:scale-98 transition">
+                    <button id="btn-home-history" class="w-full py-3 px-5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 text-emerald-200 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-700/70 active:scale-[0.98] transition">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                         <span>مشاهده تاریخچه بازی‌های گذشته</span>
                     </button>
@@ -197,10 +196,10 @@
         </main>
 
         <!-- ================= VIEW 2: ACTIVE GAME SCREEN ================= -->
-        <main id="view-game" class="hidden flex-1 flex flex-col overflow-hidden">
+        <main id="view-game" class="hidden flex-1 flex flex-col">
             
             <!-- Classic Scoreboard Header (3 Exact Hierarchical Rows) -->
-            <section class="bg-slate-900/95 pt-3 pb-2 px-4 shadow-md border-b-2 border-emerald-600/40 shrink-0">
+            <section class="sticky top-14 bg-slate-900/95 backdrop-blur-md pt-3 pb-2 px-4 shadow-md border-b-2 border-emerald-600/40 shrink-0 z-20">
                 
                 <!-- Helper Labels -->
                 <div class="grid grid-cols-2 text-center text-[10px] text-emerald-400/60 font-medium mb-0.5">
@@ -263,78 +262,95 @@
             </section>
 
             <!-- ROW 4+: Turn-by-Turn Score List (1.   | 16) -->
-            <section id="turns-scroll-container" class="flex-1 overflow-y-auto px-4 py-2 relative">
-                <!-- Continuous vertical center line backdrop -->
-                <div class="fixed-center-line pointer-events-none"></div>
-
+            <section id="turns-scroll-container" class="flex-1 px-4 py-2 relative flex flex-col">
                 <div id="turns-list" class="divide-y divide-emerald-900/30 text-base">
                     <!-- Dynamic turn rows injected here -->
                 </div>
 
                 <!-- Empty State when no turns exist in current hand -->
-                <div id="empty-turns-state" class="h-full flex flex-col items-center justify-center text-center py-8 text-emerald-300/40">
+                <div id="empty-turns-state" class="flex-1 flex flex-col items-center justify-center text-center py-8 text-emerald-300/40">
                     <i class="fa-solid fa-clipboard-list text-3xl mb-2"></i>
                     <p class="text-xs">هنوز امتیازی در این دست ثبت نشده است.</p>
-                    <p class="text-[11px] mt-0.5">از پنل پایین امتیاز تیم برنده دور را وارد کنید.</p>
+                    <p class="text-[11px] mt-0.5">از پنل پایین امتیاز تیم برنده دور را بسازید و ثبت کنید.</p>
                 </div>
             </section>
 
-            <!-- Bottom Ergonomic Score Entry Panel -->
-            <section class="bg-slate-900 border-t border-emerald-800/60 p-3 shrink-0 z-10 shadow-[0_-10px_25px_rgba(0,0,0,0.4)]">
-                <!-- Team Selector Tabs + Undo Action -->
-                <div class="flex items-center gap-2 mb-2.5">
-                    <div class="flex-1 grid grid-cols-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                        <button id="select-team-1" type="button" class="py-2 px-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow">
-                            <span class="w-2 h-2 rounded-full bg-white"></span>
-                            <span id="input-label-team-1" class="truncate">تیم ۱</span>
-                        </button>
-                        <button id="select-team-2" type="button" class="py-2 px-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white">
-                            <span class="w-2 h-2 rounded-full bg-transparent"></span>
-                            <span id="input-label-team-2" class="truncate">تیم ۲</span>
-                        </button>
-                    </div>
-
-                    <!-- Undo Last Row Button -->
-                    <button id="btn-undo-turn" type="button" class="h-9 px-3 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none" title="حذف آخرین سطر">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>اصلاح</span>
+            <!-- Bottom Ergonomic Hybrid Score Entry Panel (No Native Keyboard!) -->
+            <section class="sticky bottom-0 bg-slate-900/95 backdrop-blur-md border-t border-emerald-800/60 p-3 shrink-0 z-20 shadow-[0_-10px_25px_rgba(0,0,0,0.45)] space-y-2.5">
+                <!-- Team Selector Tabs -->
+                <div class="grid grid-cols-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                    <button id="select-team-1" type="button" class="py-2 px-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow">
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                        <span id="input-label-team-1" class="truncate">تیم ۱</span>
+                    </button>
+                    <button id="select-team-2" type="button" class="py-2 px-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white">
+                        <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                        <span id="input-label-team-2" class="truncate">تیم ۲</span>
                     </button>
                 </div>
 
-                <!-- Score Input Form + Quick Domino Multiples -->
-                <form id="score-entry-form" class="flex items-center gap-2">
-                    <div class="relative flex-1">
-                        <input 
-                            id="score-input" 
-                            type="number" 
-                            inputmode="numeric" 
-                            pattern="[0-9]*"
-                            min="1" 
-                            max="200" 
-                            placeholder="امتیاز این دور (مثلاً ۱۶)..." 
-                            class="w-full h-11 bg-slate-950 border border-emerald-700/60 focus:border-emerald-400 rounded-xl px-3.5 text-white font-bold text-base placeholder:text-slate-500 placeholder:font-normal focus:outline-none tabular-nums"
-                        >
+                <!-- Live Preview + Mode Toggle + Submit -->
+                <div class="flex items-center gap-2">
+                    <div id="pending-score-display" class="flex-1 h-12 bg-slate-950 border border-slate-700 rounded-xl px-3.5 flex items-center justify-between transition-colors">
+                        <span class="text-[11px] text-slate-400 font-medium">امتیاز انتخابی</span>
+                        <span id="pending-score-value" class="text-2xl font-black text-slate-500 tabular-nums leading-none">۰</span>
                     </div>
-                    <button type="submit" class="h-11 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition shrink-0">
+
+                    <button id="btn-toggle-keypad" type="button" class="h-12 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0" title="باز کردن صفحه‌کلید عددی" aria-pressed="false">
+                        <i id="icon-toggle-keypad" class="fa-solid fa-table-cells text-sm"></i>
+                        <span id="label-toggle-keypad" class="text-[9px] leading-none">عددی</span>
+                    </button>
+
+                    <button id="btn-submit-score" type="button" disabled class="h-12 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition shrink-0 disabled:opacity-35 disabled:pointer-events-none">
                         <span>ثبت</span>
                         <i class="fa-solid fa-check"></i>
                     </button>
-                </form>
+                </div>
 
-                <!-- Quick Add Buttons (Useful for fast mobile entry) -->
-                <div class="grid grid-cols-6 gap-1.5 mt-2">
-                    <button type="button" data-quick-score="5" class="quick-score-btn py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">+۵</button>
-                    <button type="button" data-quick-score="10" class="quick-score-btn py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">+۱۰</button>
-                    <button type="button" data-quick-score="15" class="quick-score-btn py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">+۱۵</button>
-                    <button type="button" data-quick-score="20" class="quick-score-btn py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">+۲۰</button>
-                    <button type="button" data-quick-score="25" class="quick-score-btn py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">+۲۵</button>
-                    <button type="button" id="btn-end-match-manual" class="py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-[11px] border border-amber-500/30 active:scale-95 transition">اتمام بازی</button>
+                <!-- Mode A (Default): Accumulator Buttons (+10, +5, +1, -1, Clear) -->
+                <div id="entry-mode-accumulator" class="grid grid-cols-5 gap-1.5">
+                    <button type="button" data-delta="10" class="acc-btn h-11 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 font-black text-sm border border-emerald-700/60 active:scale-95 transition tabular-nums">+۱۰</button>
+                    <button type="button" data-delta="5" class="acc-btn h-11 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 font-black text-sm border border-emerald-700/60 active:scale-95 transition tabular-nums">+۵</button>
+                    <button type="button" data-delta="1" class="acc-btn h-11 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 font-black text-sm border border-emerald-700/60 active:scale-95 transition tabular-nums">+۱</button>
+                    <button type="button" data-delta="-1" class="acc-btn h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-sm border border-slate-700 active:scale-95 transition tabular-nums">−۱</button>
+                    <button type="button" id="btn-clear-pending-acc" class="h-11 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 font-bold text-xs border border-slate-700 active:scale-95 transition">پاک</button>
+                </div>
+
+                <!-- Mode B (Optional Toggle): Compact Custom Numeric Keypad (0-9) -->
+                <div id="entry-mode-keypad" class="hidden grid grid-cols-3 gap-1.5" dir="ltr">
+                    <button type="button" data-digit="1" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۱</button>
+                    <button type="button" data-digit="2" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۲</button>
+                    <button type="button" data-digit="3" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۳</button>
+                    <button type="button" data-digit="4" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۴</button>
+                    <button type="button" data-digit="5" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۵</button>
+                    <button type="button" data-digit="6" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۶</button>
+                    <button type="button" data-digit="7" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۷</button>
+                    <button type="button" data-digit="8" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۸</button>
+                    <button type="button" data-digit="9" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۹</button>
+                    <button type="button" id="btn-clear-pending-pad" class="h-10 rounded-xl bg-slate-800/80 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">پاک</button>
+                    <button type="button" data-digit="0" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۰</button>
+                    <button type="button" id="btn-keypad-backspace" class="h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 font-bold text-sm border border-slate-700/80 active:scale-95 transition" title="حذف رقم آخر">
+                        <i class="fa-solid fa-delete-left"></i>
+                    </button>
+                </div>
+
+                <!-- Separate Utility Row (Undo Last Row & End Match) -->
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                    <button id="btn-undo-turn" type="button" class="h-9 px-3.5 rounded-xl bg-slate-800/90 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700/80 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none" title="حذف آخرین سطر">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>اصلاح آخرین امتیاز</span>
+                    </button>
+
+                    <button type="button" id="btn-end-match-manual" class="h-9 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs border border-amber-500/30 flex items-center gap-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-flag-checkered text-[11px]"></i>
+                        <span>اتمام بازی</span>
+                    </button>
                 </div>
             </section>
         </main>
 
         <!-- ================= HAMBURGER DRAWER: MATCH HISTORY ================= -->
-        <div id="history-drawer-backdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-40 transition-opacity"></div>
+        <div id="history-drawer-backdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity"></div>
         
         <aside id="history-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-slate-900 border-l border-emerald-800/50 z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
             <!-- Drawer Header -->
@@ -355,7 +371,7 @@
 
             <!-- Drawer Footer -->
             <div class="p-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
-                <button id="btn-clear-history" class="w-full py-2.5 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 text-xs font-bold flex items-center justify-center gap-2 active:scale-98 transition">
+                <button id="btn-clear-history" class="w-full py-2.5 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
                     <i class="fa-solid fa-trash-can"></i>
                     <span>پاک کردن کل تاریخچه</span>
                 </button>
@@ -394,22 +410,28 @@
                 <!-- Two Required Questions/Buttons -->
                 <div class="space-y-2.5">
                     <!-- Option 1: ادامه میدید؟ -->
-                    <button id="btn-win-continue" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-98 transition">
+                    <button id="btn-win-continue" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
                         <i class="fa-solid fa-rotate-right"></i>
                         <span>ادامه میدید؟ (دست بعدی)</span>
                     </button>
 
                     <!-- Option 2: پایان بازی -->
-                    <button id="btn-win-end" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-extrabold text-sm flex items-center justify-center gap-2 active:scale-98 transition">
+                    <button id="btn-win-end" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-extrabold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
                         <i class="fa-solid fa-flag-checkered"></i>
                         <span>پایان بازی و ثبت در تاریخچه</span>
+                    </button>
+
+                    <!-- Option 3: اصلاح آخرین امتیاز -->
+                    <button id="btn-win-undo" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-rose-950/70 text-slate-300 hover:text-rose-200 border border-slate-700/80 font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>اصلاح (حذف آخرین امتیاز)</span>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- ================= MODAL 2: NEW GAME / EDIT TEAMS MODAL ================= -->
-        <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-slate-900 border border-emerald-700/50 rounded-3xl p-5 shadow-2xl animate-pop">
                 <div class="flex items-center justify-between mb-4">
                     <h3 id="setup-modal-title" class="font-extrabold text-base text-white flex items-center gap-2">
@@ -438,7 +460,7 @@
                     </div>
 
                     <div class="pt-2 flex gap-2">
-                        <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 active:scale-98 transition">
+                        <button id="btn-setup-submit" type="submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition">
                             شروع رقابت
                         </button>
                         <button type="button" id="btn-cancel-setup" class="py-3 px-4 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">
@@ -450,7 +472,7 @@
         </div>
 
         <!-- ================= MODAL 3: CUSTOM CONFIRMATION DIALOG ================= -->
-        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-2xl p-5 text-center shadow-2xl animate-pop">
                 <p id="confirm-modal-message" class="text-sm text-white font-semibold mb-4 leading-relaxed"></p>
                 <div class="flex gap-2">
@@ -478,6 +500,22 @@
             return String(num).replace(/\d/g, d => persianDigits[d]);
         }
 
+        function toEnglishDigits(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+                .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function formatPersianDate(isoString) {
             try {
                 const date = new Date(isoString);
@@ -498,24 +536,47 @@
         const STORAGE_KEY_ACTIVE = 'domino_pwa_active_game_v1';
         const STORAGE_KEY_HISTORY = 'domino_pwa_match_history_v1';
         const WINNING_SCORE = 101;
+        const MAX_TURN_SCORE = 200;
 
         let activeGame = null;
         let matchHistory = [];
         let selectedTeamForInput = 1; // 1 or 2
         let isEditingNamesOnly = false;
         let pendingWinningTeam = null; // 1 or 2 when 101+ modal triggers
+        let pendingScore = 0;          // Score currently being built before pressing ثبت
+        let entryMode = 'accumulator'; // 'accumulator' | 'keypad'
+
+        function isValidGame(obj) {
+            return Boolean(obj && typeof obj === 'object'
+                && typeof obj.team1Name === 'string'
+                && typeof obj.team2Name === 'string'
+                && Number.isFinite(Number(obj.sets1))
+                && Number.isFinite(Number(obj.sets2))
+                && Array.isArray(obj.currentTurns));
+        }
 
         function loadStateFromStorage() {
             try {
                 const rawActive = localStorage.getItem(STORAGE_KEY_ACTIVE);
-                activeGame = rawActive ? JSON.parse(rawActive) : null;
+                const parsed = rawActive ? JSON.parse(rawActive) : null;
+                if (isValidGame(parsed)) {
+                    parsed.sets1 = Number(parsed.sets1);
+                    parsed.sets2 = Number(parsed.sets2);
+                    parsed.pastHands = Array.isArray(parsed.pastHands) ? parsed.pastHands : [];
+                    activeGame = parsed;
+                } else {
+                    activeGame = null;
+                }
             } catch (e) {
                 activeGame = null;
             }
 
             try {
                 const rawHistory = localStorage.getItem(STORAGE_KEY_HISTORY);
-                matchHistory = rawHistory ? JSON.parse(rawHistory) : [];
+                const parsedHistory = rawHistory ? JSON.parse(rawHistory) : [];
+                matchHistory = Array.isArray(parsedHistory)
+                    ? parsedHistory.filter(item => item && typeof item === 'object' && typeof item.team1Name === 'string' && typeof item.team2Name === 'string')
+                    : [];
             } catch (e) {
                 matchHistory = [];
             }
@@ -548,7 +609,7 @@
          **************************************************************/
         function createNewGame(team1Name, team2Name) {
             // If an active game has progress (sets > 0 or turns > 0), archive it first
-            if (activeGame && (activeGame.sets1 > 0 || activeGame.sets2 > 0 || activeGame.currentTurns.length > 0)) {
+            if (hasGameProgress()) {
                 archiveCurrentMatchToHistory();
             }
 
@@ -564,9 +625,97 @@
             };
 
             selectedTeamForInput = 1;
+            clearPendingScore();
             saveActiveGame();
             switchView('game');
             renderGameBoard();
+        }
+
+        function updatePendingScoreDisplay() {
+            const valueEl = document.getElementById('pending-score-value');
+            const boxEl = document.getElementById('pending-score-display');
+            const submitBtn = document.getElementById('btn-submit-score');
+            if (!valueEl || !boxEl || !submitBtn) return;
+
+            valueEl.textContent = toPersianNum(pendingScore);
+            if (pendingScore > 0) {
+                valueEl.className = 'text-2xl font-black text-emerald-300 tabular-nums leading-none';
+                boxEl.className = 'flex-1 h-12 bg-slate-950 border border-emerald-500/70 rounded-xl px-3.5 flex items-center justify-between transition-colors shadow-[0_0_12px_rgba(16,185,129,0.15)]';
+                submitBtn.disabled = false;
+            } else {
+                valueEl.className = 'text-2xl font-black text-slate-500 tabular-nums leading-none';
+                boxEl.className = 'flex-1 h-12 bg-slate-950 border border-slate-700 rounded-xl px-3.5 flex items-center justify-between transition-colors';
+                submitBtn.disabled = true;
+            }
+        }
+
+        function adjustPendingScore(delta) {
+            const next = pendingScore + delta;
+            if (next < 0) {
+                pendingScore = 0;
+            } else if (next > MAX_TURN_SCORE) {
+                pendingScore = MAX_TURN_SCORE;
+                showToast(`حداکثر امتیاز هر دور ${toPersianNum(MAX_TURN_SCORE)} است`);
+            } else {
+                pendingScore = next;
+            }
+            updatePendingScoreDisplay();
+        }
+
+        function appendPendingDigit(digitStr) {
+            const nextStr = pendingScore === 0 ? String(digitStr) : String(pendingScore) + String(digitStr);
+            const nextVal = Number(nextStr);
+            if (!Number.isInteger(nextVal)) return;
+            if (nextVal > MAX_TURN_SCORE) {
+                showToast(`حداکثر امتیاز هر دور ${toPersianNum(MAX_TURN_SCORE)} است`);
+                return;
+            }
+            pendingScore = nextVal;
+            updatePendingScoreDisplay();
+        }
+
+        function backspacePendingDigit() {
+            pendingScore = Math.floor(pendingScore / 10);
+            updatePendingScoreDisplay();
+        }
+
+        function clearPendingScore() {
+            pendingScore = 0;
+            updatePendingScoreDisplay();
+        }
+
+        function setEntryMode(mode) {
+            entryMode = mode === 'keypad' ? 'keypad' : 'accumulator';
+            const accEl = document.getElementById('entry-mode-accumulator');
+            const padEl = document.getElementById('entry-mode-keypad');
+            const toggleBtn = document.getElementById('btn-toggle-keypad');
+            const iconEl = document.getElementById('icon-toggle-keypad');
+            const labelEl = document.getElementById('label-toggle-keypad');
+
+            if (entryMode === 'keypad') {
+                accEl.classList.add('hidden');
+                padEl.classList.remove('hidden');
+                toggleBtn.setAttribute('aria-pressed', 'true');
+                toggleBtn.title = 'بازگشت به دکمه‌های سریع';
+                toggleBtn.className = 'h-12 px-3 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 text-emerald-200 border border-emerald-500/60 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0';
+                iconEl.className = 'fa-solid fa-sliders text-sm';
+                labelEl.textContent = 'سریع';
+            } else {
+                padEl.classList.add('hidden');
+                accEl.classList.remove('hidden');
+                toggleBtn.setAttribute('aria-pressed', 'false');
+                toggleBtn.title = 'باز کردن صفحه‌کلید عددی';
+                toggleBtn.className = 'h-12 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0';
+                iconEl.className = 'fa-solid fa-table-cells text-sm';
+                labelEl.textContent = 'عددی';
+            }
+        }
+
+        function submitPendingScore() {
+            if (pendingScore <= 0) return;
+            if (addScoreTurn(selectedTeamForInput, String(pendingScore))) {
+                clearPendingScore();
+            }
         }
 
         function getCurrentRoundTotals() {
@@ -582,10 +731,15 @@
 
         function addScoreTurn(teamNumber, points) {
             if (!activeGame) return;
-            const cleanPoints = parseInt(points, 10);
-            if (isNaN(cleanPoints) || cleanPoints <= 0) {
-                showToast('لطفاً یک امتیاز معتبر وارد کنید');
-                return;
+            const normalized = toEnglishDigits(points).trim();
+            if (!/^\d+$/.test(normalized)) {
+                showToast('لطفاً یک عدد صحیح و معتبر وارد کنید');
+                return false;
+            }
+            const cleanPoints = Number(normalized);
+            if (!Number.isInteger(cleanPoints) || cleanPoints <= 0 || cleanPoints > MAX_TURN_SCORE) {
+                showToast(`امتیاز باید بین ۱ تا ${toPersianNum(MAX_TURN_SCORE)} باشد`);
+                return false;
             }
 
             const newRow = {
@@ -598,6 +752,12 @@
             renderGameBoard(true);
 
             // Check if either team reached 101 or more
+            checkPendingWinState();
+            return true;
+        }
+
+        function checkPendingWinState() {
+            if (!activeGame) return;
             const { sum1, sum2 } = getCurrentRoundTotals();
             if (sum1 >= WINNING_SCORE || sum2 >= WINNING_SCORE) {
                 const winner = sum1 >= WINNING_SCORE ? 1 : 2;
@@ -608,9 +768,15 @@
         function undoLastTurn() {
             if (!activeGame || activeGame.currentTurns.length === 0) return;
             activeGame.currentTurns.pop();
+            pendingWinningTeam = null;
+            document.getElementById('win-modal').classList.add('hidden');
             saveActiveGame();
             renderGameBoard();
             showToast('آخرین امتیاز حذف شد');
+        }
+
+        function hasGameProgress(game = activeGame) {
+            return Boolean(game && (game.sets1 > 0 || game.sets2 > 0 || game.currentTurns.length > 0 || (game.pastHands && game.pastHands.length > 0)));
         }
 
         function archiveCurrentMatchToHistory() {
@@ -626,8 +792,20 @@
                 pastHands: [...(activeGame.pastHands || [])]
             };
 
-            // If there was an unfinished hand with points when manually ending, include its partial scores
-            if (sum1 > 0 || sum2 > 0) {
+            if (sum1 >= WINNING_SCORE || sum2 >= WINNING_SCORE) {
+                const winner = sum1 >= WINNING_SCORE ? 1 : 2;
+                if (winner === 1) {
+                    record.sets1 += 1;
+                } else {
+                    record.sets2 += 1;
+                }
+                record.pastHands.push({
+                    s1: sum1,
+                    s2: sum2,
+                    winner
+                });
+            } else if (sum1 > 0 || sum2 > 0) {
+                // If there was an unfinished hand with points when manually ending, include its partial scores
                 record.pastHands.push({
                     s1: sum1,
                     s2: sum2,
@@ -676,6 +854,7 @@
             // Clear turn scores for the next hand
             activeGame.currentTurns = [];
             pendingWinningTeam = null;
+            clearPendingScore();
 
             document.getElementById('win-modal').classList.add('hidden');
             saveActiveGame();
@@ -702,6 +881,7 @@
 
             activeGame.currentTurns = [];
             pendingWinningTeam = null;
+            clearPendingScore();
 
             document.getElementById('win-modal').classList.add('hidden');
 
@@ -727,10 +907,14 @@
                 gameView.classList.remove('hidden');
                 homeBtn.classList.remove('invisible');
                 renderGameBoard();
+                updatePendingScoreDisplay();
+                window.scrollTo(0, 0);
+                checkPendingWinState();
             } else {
                 gameView.classList.add('hidden');
                 homeView.classList.remove('hidden');
                 homeBtn.classList.add('invisible');
+                window.scrollTo(0, 0);
                 updateHomeScreenState();
             }
         }
@@ -820,8 +1004,7 @@
                 });
 
                 if (scrollToBottom) {
-                    const scrollContainer = document.getElementById('turns-scroll-container');
-                    scrollContainer.scrollTop = scrollContainer.scrollHeight;
+                    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
                 }
             }
 
@@ -878,16 +1061,20 @@
             }
 
             matchHistory.forEach((item, index) => {
+                const safeTeam1 = escapeHtml(item.team1Name);
+                const safeTeam2 = escapeHtml(item.team2Name);
                 const isTeam1Winner = item.sets1 > item.sets2;
                 const isTeam2Winner = item.sets2 > item.sets1;
-                const winnerText = isTeam1Winner ? `برنده: ${item.team1Name}` : (isTeam2Winner ? `برنده: ${item.team2Name}` : 'مساوی');
+                const winnerText = isTeam1Winner ? `برنده: ${safeTeam1}` : (isTeam2Winner ? `برنده: ${safeTeam2}` : 'مساوی');
 
-                const handsHtml = (item.pastHands && item.pastHands.length > 0)
+                const handsHtml = (Array.isArray(item.pastHands) && item.pastHands.length > 0)
                     ? item.pastHands.map((h, i) => `
                         <div class="flex items-center justify-between text-[11px] py-1 border-b border-slate-800/80 last:border-none">
-                            <span class="text-slate-400">دست ${toPersianNum(i + 1)}:</span>
+                            <span class="text-slate-400">
+                                دست ${toPersianNum(i + 1)}${h.partial ? ' <span class="text-amber-400/90">(ناتمام)</span>' : ''}:
+                            </span>
                             <span class="font-bold tabular-nums text-emerald-300">
-                                ${item.team1Name} (${toPersianNum(h.s1)}) — (${toPersianNum(h.s2)}) ${item.team2Name}
+                                ${safeTeam1} (${toPersianNum(h.s1)}) — (${toPersianNum(h.s2)}) ${safeTeam2}
                             </span>
                         </div>
                     `).join('')
@@ -897,28 +1084,28 @@
                 card.className = 'bg-slate-950/90 border border-emerald-900/40 rounded-2xl p-3 shadow-md';
                 card.innerHTML = `
                     <div class="flex items-center justify-between text-[10px] text-slate-400 mb-2">
-                        <span><i class="fa-regular fa-calendar ml-1"></i>${formatPersianDate(item.date)}</span>
+                        <span><i class="fa-regular fa-calendar ml-1"></i>${escapeHtml(formatPersianDate(item.date))}</span>
                         <div class="flex items-center gap-2">
                             <span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">
                                 ${winnerText}
                             </span>
-                            <button data-delete-index="${index}" class="btn-delete-history-item text-slate-500 hover:text-rose-400 px-1">
+                            <button data-delete-index="${index}" class="btn-delete-history-item text-slate-500 hover:text-rose-400 px-1" title="حذف">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-3 items-center text-center bg-slate-900 rounded-xl p-2 border border-slate-800">
-                        <div class="font-bold text-xs text-white truncate px-1">${item.team1Name}</div>
+                        <div class="font-bold text-xs text-white truncate px-1">${safeTeam1}</div>
                         <div class="text-lg font-black text-amber-400 tabular-nums tracking-wider">
                             ${toPersianNum(item.sets1)} | ${toPersianNum(item.sets2)}
                         </div>
-                        <div class="font-bold text-xs text-white truncate px-1">${item.team2Name}</div>
+                        <div class="font-bold text-xs text-white truncate px-1">${safeTeam2}</div>
                     </div>
 
                     <details class="mt-2 group">
                         <summary class="text-[11px] text-emerald-400/80 cursor-pointer select-none flex items-center justify-between py-1">
-                            <span>ریز امتیازات دست‌ها (${toPersianNum((item.pastHands || []).length)} دست)</span>
+                            <span>ریز امتیازات دست‌ها (${toPersianNum((Array.isArray(item.pastHands) ? item.pastHands : []).length)} دست)</span>
                             <i class="fa-solid fa-chevron-down text-[10px] group-open:rotate-180 transition-transform"></i>
                         </summary>
                         <div class="mt-1.5 pt-1.5 border-t border-slate-800 space-y-0.5">
@@ -961,15 +1148,18 @@
             const warningEl = document.getElementById('unfinished-game-warning');
             const input1 = document.getElementById('input-setup-team1');
             const input2 = document.getElementById('input-setup-team2');
+            const submitBtn = document.getElementById('btn-setup-submit');
 
             if (editMode && activeGame) {
                 titleEl.innerHTML = '<i class="fa-solid fa-pen text-emerald-400"></i><span>ویرایش نام تیم‌ها</span>';
+                submitBtn.textContent = 'ذخیره تغییرات';
                 warningEl.classList.add('hidden');
                 input1.value = activeGame.team1Name;
                 input2.value = activeGame.team2Name;
             } else {
                 titleEl.innerHTML = '<i class="fa-solid fa-users text-emerald-400"></i><span>شروع بازی جدید</span>';
-                if (activeGame && (activeGame.sets1 > 0 || activeGame.sets2 > 0 || activeGame.currentTurns.length > 0)) {
+                submitBtn.textContent = 'شروع رقابت';
+                if (hasGameProgress()) {
                     warningEl.classList.remove('hidden');
                 } else {
                     warningEl.classList.add('hidden');
@@ -1056,22 +1246,28 @@
                 updateSelectedTeamButtons();
             });
 
-            // Score Form Submission
-            document.getElementById('score-entry-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const inputEl = document.getElementById('score-input');
-                const val = inputEl.value;
-                if (!val) return;
-                addScoreTurn(selectedTeamForInput, val);
-                inputEl.value = '';
-                inputEl.focus();
+            // Hybrid Score Entry Controls (No Native Mobile Keyboard!)
+            document.getElementById('btn-submit-score').addEventListener('click', submitPendingScore);
+
+            document.getElementById('btn-toggle-keypad').addEventListener('click', () => {
+                setEntryMode(entryMode === 'accumulator' ? 'keypad' : 'accumulator');
             });
 
-            // Quick Score Buttons (+5, +10, etc.)
-            document.querySelectorAll('.quick-score-btn').forEach(btn => {
+            document.querySelectorAll('.acc-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const pts = btn.getAttribute('data-quick-score');
-                    addScoreTurn(selectedTeamForInput, pts);
+                    const delta = parseInt(btn.getAttribute('data-delta'), 10);
+                    if (!Number.isNaN(delta)) adjustPendingScore(delta);
+                });
+            });
+
+            document.getElementById('btn-clear-pending-acc').addEventListener('click', clearPendingScore);
+            document.getElementById('btn-clear-pending-pad').addEventListener('click', clearPendingScore);
+            document.getElementById('btn-keypad-backspace').addEventListener('click', backspacePendingDigit);
+
+            document.querySelectorAll('.keypad-digit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const digit = btn.getAttribute('data-digit');
+                    if (digit !== null) appendPendingDigit(digit);
                 });
             });
 
@@ -1081,6 +1277,15 @@
             // Manual End Match Button
             document.getElementById('btn-end-match-manual').addEventListener('click', () => {
                 if (!activeGame) return;
+                if (!hasGameProgress()) {
+                    showConfirmDialog('هنوز امتیازی ثبت نشده است. آیا می‌خواهید این بازی بدون ذخیره در تاریخچه بسته شود؟', () => {
+                        activeGame = null;
+                        saveActiveGame();
+                        switchView('home');
+                        showToast('بازی بسته شد');
+                    });
+                    return;
+                }
                 showConfirmDialog('آیا مایل به پایان بازی فعلی و ذخیره آن در تاریخچه هستید؟', () => {
                     archiveCurrentMatchToHistory();
                     activeGame = null;
@@ -1093,6 +1298,7 @@
             // 101+ Win Modal Buttons
             document.getElementById('btn-win-continue').addEventListener('click', handleContinueNextHand);
             document.getElementById('btn-win-end').addEventListener('click', handleEndMatchAfterWin);
+            document.getElementById('btn-win-undo').addEventListener('click', undoLastTurn);
 
             // Clear All History Button
             document.getElementById('btn-clear-history').addEventListener('click', () => {
@@ -1112,6 +1318,33 @@
             document.getElementById('btn-confirm-no').addEventListener('click', () => {
                 document.getElementById('confirm-modal').classList.add('hidden');
                 confirmCallback = null;
+            });
+
+            // Close Setup / Confirm Modals on Backdrop Click
+            document.getElementById('setup-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'setup-modal') closeSetupModal();
+            });
+            document.getElementById('confirm-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'confirm-modal') {
+                    document.getElementById('confirm-modal').classList.add('hidden');
+                    confirmCallback = null;
+                }
+            });
+
+            // Close Drawer / Modals with Escape Key
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                const confirmModal = document.getElementById('confirm-modal');
+                const setupModal = document.getElementById('setup-modal');
+                const drawerBackdrop = document.getElementById('history-drawer-backdrop');
+                if (!confirmModal.classList.contains('hidden')) {
+                    confirmModal.classList.add('hidden');
+                    confirmCallback = null;
+                } else if (!setupModal.classList.contains('hidden')) {
+                    closeSetupModal();
+                } else if (!drawerBackdrop.classList.contains('hidden')) {
+                    closeDrawer();
+                }
             });
         }
 
@@ -1152,21 +1385,9 @@
             manifestLink.href = URL.createObjectURL(manifestBlob);
             document.head.appendChild(manifestLink);
 
-            // Register Service Worker using Blob if origin allows
-            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-                const swCode = `
-                    const CACHE_NAME = 'domino-pwa-v1';
-                    self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-                    self.addEventListener('fetch', e => {
-                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                    });
-                `;
-                try {
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                } catch (err) {}
-            }
+            // Note: Browsers do not allow registering a Service Worker from a blob: URL.
+            // For real offline PWA support and install prompts, host a dedicated manifest.json,
+            // PNG icons, and sw.js file over HTTPS (and bundle CSS/fonts/icons locally).
         }
 
         // Initialize App on Load

@@ -8,41 +8,48 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>ثبت امتیاز دومینه</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Vazirmatn Font for Persian Typography -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PWA Manifest & Icon -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
-                    },
-                    colors: {
-                        felt: {
-                            800: '#064e3b',
-                            900: '#022c22',
-                            950: '#011c15'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Pre-compiled Minimal Static CSS (replaces ~400KB Tailwind Play CDN) -->
+    <link rel="stylesheet" href="./styles.css">
 
     <style>
+        /* Load only 2 essential Vazirmatn weights (Regular & Bold) instead of all 9 */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 100 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 600 900;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
             font-family: 'Vazirmatn', sans-serif;
             background-color: #022c22;
             color: #f8fafc;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
         }
 
         /* Custom Scrollbar */
@@ -89,6 +96,34 @@
 </head>
 <body class="bg-felt-pattern min-h-[100dvh] w-full flex flex-col items-center">
 
+    <!-- Lightweight Inline SVG Icon Sprite (replaces ~275KB Font Awesome CDN) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-clock-rotate-left" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+        <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></symbol>
+        <symbol id="i-table-cells" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-delete-left" viewBox="0 0 24 24"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9 6 6M18 9l-6 6"/></symbol>
+        <symbol id="i-rotate-left" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+        <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+        <symbol id="i-flag-checkered" viewBox="0 0 24 24"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/><path d="M8 4v8M12 4v8M4 8h10"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 3h12v6a6 6 0 0 1-12 0zM12 15v4M8 21h8M10 19h4"/></symbol>
+        <symbol id="i-xmark" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-trash-can" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 6 5 6 5-7 5 7 5-6-2 12H4z"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-triangle-exclamation" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-box-open" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    </svg>
+
     <!-- App Container (Mobile First Wrapper) -->
     <div class="w-full max-w-md min-h-[100dvh] flex flex-col bg-slate-900/80 backdrop-blur-md shadow-2xl border-x border-emerald-900/40 relative">
 
@@ -96,7 +131,7 @@
         <header class="sticky top-0 h-14 px-4 bg-slate-900/95 backdrop-blur-md border-b border-emerald-800/40 flex items-center justify-between shrink-0 z-30">
             <!-- Hamburger Menu Button -->
             <button id="btn-open-drawer" class="w-10 h-10 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-800/50 flex items-center justify-center text-emerald-400 active:scale-95 transition relative" title="تاریخچه بازی‌ها">
-                <i class="fa-solid fa-bars text-lg"></i>
+                <svg class="icon text-lg" aria-hidden="true"><use href="#i-bars"></use></svg>
                 <span id="history-count-badge" class="hidden absolute -top-1 -left-1 bg-amber-500 text-slate-950 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">۰</span>
             </button>
 
@@ -115,7 +150,7 @@
 
             <!-- Home Button -->
             <button id="btn-go-home" class="w-10 h-10 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-800/50 flex items-center justify-center text-emerald-400 active:scale-95 transition invisible" title="صفحه اصلی">
-                <i class="fa-solid fa-house text-base"></i>
+                <svg class="icon text-base" aria-hidden="true"><use href="#i-house"></use></svg>
             </button>
         </header>
 
@@ -164,7 +199,7 @@
                     <!-- Continue Game Button -->
                     <button id="btn-home-continue" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-lg shadow-lg shadow-amber-500/20 flex items-center justify-between active:scale-[0.98] transition disabled:opacity-40 disabled:pointer-events-none">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-play text-base"></i>
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-play"></use></svg>
                             <span>ادامه بازی</span>
                         </div>
                         <span id="continue-badge-info" class="text-xs font-bold bg-slate-950/20 px-2.5 py-1 rounded-lg">
@@ -175,15 +210,15 @@
                     <!-- New Game Button -->
                     <button id="btn-home-new" class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 flex items-center justify-between active:scale-[0.98] transition border border-emerald-400/30">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-plus text-base"></i>
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-plus"></use></svg>
                             <span>بازی جدید</span>
                         </div>
-                        <i class="fa-solid fa-chevron-left text-sm opacity-75"></i>
+                        <svg class="icon text-sm opacity-75" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
                     </button>
 
                     <!-- Open History Shortcut -->
                     <button id="btn-home-history" class="w-full py-3 px-5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 text-emerald-200 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-700/70 active:scale-[0.98] transition">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
                         <span>مشاهده تاریخچه بازی‌های گذشته</span>
                     </button>
                 </div>
@@ -251,12 +286,12 @@
 
                     <button id="btn-edit-name-1" class="px-2 py-1 rounded-lg hover:bg-slate-800/60 flex items-center justify-center gap-1.5 group truncate">
                         <span id="name-team-1" class="font-extrabold text-sm text-emerald-200 truncate">تیم ۱</span>
-                        <i class="fa-solid fa-pen text-[10px] text-emerald-500/60 group-hover:text-emerald-400"></i>
+                        <svg class="icon text-[10px] text-emerald-500/60 group-hover:text-emerald-400" aria-hidden="true"><use href="#i-pen"></use></svg>
                     </button>
 
                     <button id="btn-edit-name-2" class="px-2 py-1 rounded-lg hover:bg-slate-800/60 flex items-center justify-center gap-1.5 group truncate">
                         <span id="name-team-2" class="font-extrabold text-sm text-emerald-200 truncate">تیم ۲</span>
-                        <i class="fa-solid fa-pen text-[10px] text-emerald-500/60 group-hover:text-emerald-400"></i>
+                        <svg class="icon text-[10px] text-emerald-500/60 group-hover:text-emerald-400" aria-hidden="true"><use href="#i-pen"></use></svg>
                     </button>
                 </div>
             </section>
@@ -269,7 +304,7 @@
 
                 <!-- Empty State when no turns exist in current hand -->
                 <div id="empty-turns-state" class="flex-1 flex flex-col items-center justify-center text-center py-8 text-emerald-300/40">
-                    <i class="fa-solid fa-clipboard-list text-3xl mb-2"></i>
+                    <svg class="icon text-3xl mb-2" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
                     <p class="text-xs">هنوز امتیازی در این دست ثبت نشده است.</p>
                     <p class="text-[11px] mt-0.5">از پنل پایین امتیاز تیم برنده دور را بسازید و ثبت کنید.</p>
                 </div>
@@ -297,13 +332,13 @@
                     </div>
 
                     <button id="btn-toggle-keypad" type="button" class="h-12 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0" title="باز کردن صفحه‌کلید عددی" aria-pressed="false">
-                        <i id="icon-toggle-keypad" class="fa-solid fa-table-cells text-sm"></i>
+                        <svg id="icon-toggle-keypad" class="icon text-sm" aria-hidden="true"><use href="#i-table-cells"></use></svg>
                         <span id="label-toggle-keypad" class="text-[9px] leading-none">عددی</span>
                     </button>
 
                     <button id="btn-submit-score" type="button" disabled class="h-12 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition shrink-0 disabled:opacity-35 disabled:pointer-events-none">
                         <span>ثبت</span>
-                        <i class="fa-solid fa-check"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
                     </button>
                 </div>
 
@@ -330,19 +365,19 @@
                     <button type="button" id="btn-clear-pending-pad" class="h-10 rounded-xl bg-slate-800/80 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 font-bold text-xs border border-slate-700/80 active:scale-95 transition">پاک</button>
                     <button type="button" data-digit="0" class="keypad-digit-btn h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base border border-slate-700/80 active:scale-95 transition tabular-nums">۰</button>
                     <button type="button" id="btn-keypad-backspace" class="h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 font-bold text-sm border border-slate-700/80 active:scale-95 transition" title="حذف رقم آخر">
-                        <i class="fa-solid fa-delete-left"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-delete-left"></use></svg>
                     </button>
                 </div>
 
                 <!-- Separate Utility Row (Undo Last Row & End Match) -->
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
                     <button id="btn-undo-turn" type="button" class="h-9 px-3.5 rounded-xl bg-slate-800/90 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700/80 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none" title="حذف آخرین سطر">
-                        <i class="fa-solid fa-rotate-left"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
                         <span>اصلاح آخرین امتیاز</span>
                     </button>
 
                     <button type="button" id="btn-end-match-manual" class="h-9 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs border border-amber-500/30 flex items-center gap-1.5 active:scale-95 transition">
-                        <i class="fa-solid fa-flag-checkered text-[11px]"></i>
+                        <svg class="icon text-[11px]" aria-hidden="true"><use href="#i-flag-checkered"></use></svg>
                         <span>اتمام بازی</span>
                     </button>
                 </div>
@@ -356,11 +391,11 @@
             <!-- Drawer Header -->
             <div class="h-14 px-4 bg-slate-950 border-b border-emerald-900/50 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                    <i class="fa-solid fa-trophy text-amber-400"></i>
+                    <svg class="icon text-amber-400" aria-hidden="true"><use href="#i-trophy"></use></svg>
                     <span>تاریخچه بازی‌های گذشته</span>
                 </div>
                 <button id="btn-close-drawer" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#i-xmark"></use></svg>
                 </button>
             </div>
 
@@ -372,7 +407,7 @@
             <!-- Drawer Footer -->
             <div class="p-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
                 <button id="btn-clear-history" class="w-full py-2.5 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/50 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                    <i class="fa-solid fa-trash-can"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash-can"></use></svg>
                     <span>پاک کردن کل تاریخچه</span>
                 </button>
             </div>
@@ -383,7 +418,7 @@
             <div class="w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-500/60 rounded-3xl p-6 text-center shadow-2xl winner-glow animate-pop">
                 <!-- Trophy Icon -->
                 <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto mb-4 text-amber-400 text-3xl shadow-inner">
-                    <i class="fa-solid fa-crown"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#i-crown"></use></svg>
                 </div>
 
                 <!-- Winner Title -->
@@ -411,19 +446,19 @@
                 <div class="space-y-2.5">
                     <!-- Option 1: ادامه میدید؟ -->
                     <button id="btn-win-continue" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                        <i class="fa-solid fa-rotate-right"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate-right"></use></svg>
                         <span>ادامه میدید؟ (دست بعدی)</span>
                     </button>
 
                     <!-- Option 2: پایان بازی -->
                     <button id="btn-win-end" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-extrabold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                        <i class="fa-solid fa-flag-checkered"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-flag-checkered"></use></svg>
                         <span>پایان بازی و ثبت در تاریخچه</span>
                     </button>
 
                     <!-- Option 3: اصلاح آخرین امتیاز -->
                     <button id="btn-win-undo" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-rose-950/70 text-slate-300 hover:text-rose-200 border border-slate-700/80 font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                        <i class="fa-solid fa-rotate-left"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
                         <span>اصلاح (حذف آخرین امتیاز)</span>
                     </button>
                 </div>
@@ -435,17 +470,17 @@
             <div class="w-full max-w-sm bg-slate-900 border border-emerald-700/50 rounded-3xl p-5 shadow-2xl animate-pop">
                 <div class="flex items-center justify-between mb-4">
                     <h3 id="setup-modal-title" class="font-extrabold text-base text-white flex items-center gap-2">
-                        <i class="fa-solid fa-users text-emerald-400"></i>
+                        <svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-users"></use></svg>
                         <span>شروع بازی جدید</span>
                     </h3>
                     <button id="btn-close-setup" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#i-xmark"></use></svg>
                     </button>
                 </div>
 
                 <!-- Warning if an unfinished active game exists -->
                 <div id="unfinished-game-warning" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed">
-                    <i class="fa-solid fa-triangle-exclamation text-amber-400 ml-1"></i>
+                    <svg class="icon text-amber-400 ml-1" aria-hidden="true"><use href="#i-triangle-exclamation"></use></svg>
                     یک بازی ناتمام در جریان است. با شروع بازی جدید، بازی قبلی در تاریخچه ذخیره شده و بازی نو آغاز می‌شود.
                 </div>
 
@@ -469,7 +504,7 @@
                     <div id="recent-teams-section" class="hidden pt-1">
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="text-[11px] text-emerald-300/80 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-clock-rotate-left text-[10px]"></i>
+                                <svg class="icon text-[10px]" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
                                 <span>تیم‌های اخیر</span>
                             </span>
                             <span class="text-[10px] text-slate-400">با کلیک روی نام، انتخاب می‌شود</span>
@@ -780,7 +815,7 @@
                 toggleBtn.setAttribute('aria-pressed', 'true');
                 toggleBtn.title = 'بازگشت به دکمه‌های سریع';
                 toggleBtn.className = 'h-12 px-3 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 text-emerald-200 border border-emerald-500/60 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0';
-                iconEl.className = 'fa-solid fa-sliders text-sm';
+                iconEl.firstElementChild.setAttribute('href', '#i-sliders');
                 labelEl.textContent = 'سریع';
             } else {
                 padEl.classList.add('hidden');
@@ -788,7 +823,7 @@
                 toggleBtn.setAttribute('aria-pressed', 'false');
                 toggleBtn.title = 'باز کردن صفحه‌کلید عددی';
                 toggleBtn.className = 'h-12 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 transition shrink-0';
-                iconEl.className = 'fa-solid fa-table-cells text-sm';
+                iconEl.firstElementChild.setAttribute('href', '#i-table-cells');
                 labelEl.textContent = 'عددی';
             }
         }
@@ -1134,7 +1169,7 @@
             if (matchHistory.length === 0) {
                 container.innerHTML = `
                     <div class="h-64 flex flex-col items-center justify-center text-center text-slate-500 px-4">
-                        <i class="fa-solid fa-box-open text-3xl mb-2 opacity-50"></i>
+                        <svg class="icon text-3xl mb-2 opacity-50" aria-hidden="true"><use href="#i-box-open"></use></svg>
                         <p class="text-xs font-semibold">تاریخچه بازی‌ها خالی است</p>
                         <p class="text-[11px] mt-1 opacity-75">پس از پایان هر رقابت، نتیجه کامل دست‌ها در این بخش ذخیره می‌شود.</p>
                     </div>
@@ -1166,13 +1201,13 @@
                 card.className = 'bg-slate-950/90 border border-emerald-900/40 rounded-2xl p-3 shadow-md';
                 card.innerHTML = `
                     <div class="flex items-center justify-between text-[10px] text-slate-400 mb-2">
-                        <span><i class="fa-regular fa-calendar ml-1"></i>${escapeHtml(formatPersianDate(item.date))}</span>
+                        <span><svg class="icon ml-1" aria-hidden="true"><use href="#i-calendar"></use></svg>${escapeHtml(formatPersianDate(item.date))}</span>
                         <div class="flex items-center gap-2">
                             <span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">
                                 ${winnerText}
                             </span>
                             <button data-delete-index="${index}" class="btn-delete-history-item text-slate-500 hover:text-rose-400 px-1" title="حذف">
-                                <i class="fa-solid fa-xmark"></i>
+                                <svg class="icon" aria-hidden="true"><use href="#i-xmark"></use></svg>
                             </button>
                         </div>
                     </div>
@@ -1188,7 +1223,7 @@
                     <details class="mt-2 group">
                         <summary class="text-[11px] text-emerald-400/80 cursor-pointer select-none flex items-center justify-between py-1">
                             <span>ریز امتیازات دست‌ها (${toPersianNum((Array.isArray(item.pastHands) ? item.pastHands : []).length)} دست)</span>
-                            <i class="fa-solid fa-chevron-down text-[10px] group-open:rotate-180 transition-transform"></i>
+                            <svg class="icon text-[10px] group-open:rotate-180 transition-transform" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </summary>
                         <div class="mt-1.5 pt-1.5 border-t border-slate-800 space-y-0.5">
                             ${handsHtml}
@@ -1213,7 +1248,6 @@
          * 7. DRAWER, MODALS & TOAST HELPERS
          **************************************************************/
         function openDrawer() {
-            renderHistoryDrawer();
             document.getElementById('history-drawer-backdrop').classList.remove('hidden');
             document.getElementById('history-drawer').classList.remove('translate-x-full');
         }
@@ -1285,13 +1319,13 @@
             const submitBtn = document.getElementById('btn-setup-submit');
 
             if (editMode && activeGame) {
-                titleEl.innerHTML = '<i class="fa-solid fa-pen text-emerald-400"></i><span>ویرایش نام تیم‌ها</span>';
+                titleEl.innerHTML = '<svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-pen"></use></svg><span>ویرایش نام تیم‌ها</span>';
                 submitBtn.textContent = 'ذخیره تغییرات';
                 warningEl.classList.add('hidden');
                 input1.value = activeGame.team1Name;
                 input2.value = activeGame.team2Name;
             } else {
-                titleEl.innerHTML = '<i class="fa-solid fa-users text-emerald-400"></i><span>شروع بازی جدید</span>';
+                titleEl.innerHTML = '<svg class="icon text-emerald-400" aria-hidden="true"><use href="#i-users"></use></svg><span>شروع بازی جدید</span>';
                 submitBtn.textContent = 'شروع رقابت';
                 if (hasGameProgress()) {
                     warningEl.classList.remove('hidden');
@@ -1492,45 +1526,12 @@
         }
 
         /**************************************************************
-         * 9. INLINE PWA MANIFEST & SERVICE WORKER REGISTRATION
+         * 9. SERVICE WORKER REGISTRATION (CACHE-FIRST, LOW BANDWIDTH)
          **************************************************************/
         function setupLocalPWA() {
-            // Create SVG icon data URI for PWA installation
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <rect width="512" height="512" rx="110" fill="#022c22"/>
-                <rect x="136" y="64" width="240" height="384" rx="32" fill="#fef3c7" stroke="#f59e0b" stroke-width="12"/>
-                <line x1="156" y1="256" x2="356" y2="256" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
-                <circle cx="256" cy="160" r="26" fill="#047857"/>
-                <circle cx="200" cy="320" r="22" fill="#0f172a"/>
-                <circle cx="312" cy="380" r="22" fill="#0f172a"/>
-            </svg>`;
-            const iconUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIcon);
-
-            const manifest = {
-                name: 'ثبت امتیاز دومینه',
-                short_name: 'دومینه',
-                description: 'اپلیکیشن لوکال ثبت امتیاز بازی دومینه',
-                start_url: '.',
-                display: 'standalone',
-                background_color: '#022c22',
-                theme_color: '#064e3b',
-                dir: 'rtl',
-                lang: 'fa',
-                icons: [
-                    { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-                    { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-                ]
-            };
-
-            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = URL.createObjectURL(manifestBlob);
-            document.head.appendChild(manifestLink);
-
-            // Note: Browsers do not allow registering a Service Worker from a blob: URL.
-            // For real offline PWA support and install prompts, host a dedicated manifest.json,
-            // PNG icons, and sw.js file over HTTPS (and bundle CSS/fonts/icons locally).
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
         }
 
         // Initialize App on Load

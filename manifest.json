@@ -1,0 +1,20 @@
+{
+  "name": "ثبت امتیاز دومینه",
+  "short_name": "دومینه",
+  "description": "اپلیکیشن سبک و کم‌مصرف ثبت امتیاز بازی دومینه",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#022c22",
+  "theme_color": "#064e3b",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

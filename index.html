@@ -678,8 +678,30 @@
                     ثبت سریع امتیازها با دکمه‌های لمسی، سقف امتیاز قابل تنظیم (۱۰۱، ۱۵۰، ۵۰۰ یا دلخواه) و ذخیره محلی تاریخچه
                 </p>
 
-                <!-- Primary Action Buttons -->
-                <div class="w-full space-y-3 max-w-xs">
+                <!-- First-Entry Auth Gate (Shown until user chooses Google Sign-In or Guest) -->
+                <div id="home-auth-gate" class="w-full space-y-3 max-w-xs">
+                    <button id="btn-gate-google-signin" type="button" class="btn-primary w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-center gap-3 active:scale-[0.98]">
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;background:#fff;border-radius:9999px;padding:2px">
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                        </svg>
+                        <span id="label-gate-google-signin">ورود با گوگل</span>
+                    </button>
+
+                    <button id="btn-gate-guest" type="button" class="btn-neutral w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                        <svg class="icon text-muted" aria-hidden="true"><use href="#i-users"></use></svg>
+                        <span>ورود به‌صورت مهمان</span>
+                    </button>
+
+                    <p class="text-[11px] text-muted leading-relaxed pt-1">
+                        در حالت مهمان، همه‌ی داده‌ها فقط روی دستگاه شما ذخیره می‌شوند و چیزی به سرور ارسال نمی‌شود.
+                    </p>
+                </div>
+
+                <!-- Primary Action Buttons (Hidden until user chooses Google or Guest) -->
+                <div id="home-main-actions" class="hidden w-full space-y-3 max-w-xs">
                     <!-- Continue Game Button -->
                     <button id="btn-home-continue" type="button" class="btn-gold w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none">
                         <div class="flex items-center gap-3">
@@ -738,12 +760,13 @@
                         <p id="home-guest-note" class="text-[10px] text-muted leading-relaxed">
                             حالت مهمان: بدون ورود، هیچ داده‌ای به سرور ارسال نمی‌شود.
                         </p>
-
-                        <div id="auth-fallback-banner" class="hidden badge-gold rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
-                            <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
-                            <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
-                        </div>
                     </div>
+                </div>
+
+                <!-- Popup-blocked / embedded browser fallback link (shared by gate & home) -->
+                <div id="auth-fallback-banner" class="hidden badge-gold w-full max-w-xs mt-3 rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
+                    <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
+                    <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
                 </div>
             </div>
 
@@ -1417,11 +1440,28 @@
         }
 
         const STORAGE_KEY_AUTH_OPTIN = 'domino_pwa_auth_opted_in_v1';
+        const STORAGE_KEY_AUTH_MODE = 'domino_pwa_auth_mode_v1'; // 'guest' | 'google' | unset
         let cloudSyncModule = null;
         let currentCloudUser = null;
         let isSyncingCloud = false;
 
+        function getStoredAuthMode() {
+            try { return localStorage.getItem(STORAGE_KEY_AUTH_MODE) || ''; } catch (e) { return ''; }
+        }
+
+        function isAuthModeResolved() {
+            if (currentCloudUser) return true;
+            try {
+                if (localStorage.getItem(STORAGE_KEY_AUTH_OPTIN) === '1') return true;
+            } catch (e) {}
+            const mode = getStoredAuthMode();
+            return mode === 'guest' || mode === 'google';
+        }
+
         function updateAuthUI() {
+            const gateEl = document.getElementById('home-auth-gate');
+            const mainActionsEl = document.getElementById('home-main-actions');
+            const drawerBtn = document.getElementById('btn-open-drawer');
             const homeBtn = document.getElementById('btn-home-google-signin');
             const homeCard = document.getElementById('home-user-card');
             const homeName = document.getElementById('home-user-name');
@@ -1430,6 +1470,11 @@
             const drawerLabel = document.getElementById('drawer-account-label');
             const drawerSignIn = document.getElementById('btn-drawer-google-signin');
             const drawerSync = document.getElementById('btn-drawer-sync');
+
+            const resolved = isAuthModeResolved();
+            if (gateEl) gateEl.classList.toggle('hidden', resolved);
+            if (mainActionsEl) mainActionsEl.classList.toggle('hidden', !resolved);
+            if (drawerBtn) drawerBtn.classList.toggle('invisible', !resolved);
 
             if (currentCloudUser) {
                 const display = currentCloudUser.displayName || currentCloudUser.email || 'کاربر گوگل';
@@ -1460,15 +1505,28 @@
             }
         }
 
+        function handleContinueAsGuestClick() {
+            const fallbackBanner = document.getElementById('auth-fallback-banner');
+            if (fallbackBanner) fallbackBanner.classList.add('hidden');
+            try { localStorage.setItem(STORAGE_KEY_AUTH_MODE, 'guest'); } catch (e) {}
+            updateAuthUI();
+            showToast('وارد حالت مهمان شدید (فقط روی دستگاه)');
+        }
+
         async function ensureCloudModule() {
             if (!cloudSyncModule) {
                 cloudSyncModule = await import('./firebase-sync.js');
                 cloudSyncModule.subscribeAuth(async (user) => {
                     const wasSignedIn = Boolean(currentCloudUser);
                     currentCloudUser = user || null;
+                    if (user) {
+                        try {
+                            localStorage.setItem(STORAGE_KEY_AUTH_OPTIN, '1');
+                            localStorage.setItem(STORAGE_KEY_AUTH_MODE, 'google');
+                        } catch (e) {}
+                    }
                     updateAuthUI();
                     if (user && !wasSignedIn) {
-                        try { localStorage.setItem(STORAGE_KEY_AUTH_OPTIN, '1'); } catch (e) {}
                         await runCloudSync(false);
                     }
                 });
@@ -1480,7 +1538,9 @@
             const fallbackBanner = document.getElementById('auth-fallback-banner');
             const fallbackLink = document.getElementById('auth-fallback-link');
             const labelEl = document.getElementById('label-home-google-signin');
+            const gateLabelEl = document.getElementById('label-gate-google-signin');
             if (labelEl) labelEl.textContent = 'در حال اتصال...';
+            if (gateLabelEl) gateLabelEl.textContent = 'در حال اتصال...';
             try {
                 const mod = await ensureCloudModule();
                 const res = await mod.signInWithGoogle();
@@ -1490,8 +1550,12 @@
                         fallbackLink.href = res.fallbackUrl || window.location.href;
                         fallbackBanner.classList.remove('hidden');
                     }
-                    showToast('ورود با گوگل انجام نشد؛ همچنان در حالت مهمان هستید');
+                    showToast('ورود با گوگل انجام نشد');
                 } else if (res && res.user) {
+                    try {
+                        localStorage.setItem(STORAGE_KEY_AUTH_OPTIN, '1');
+                        localStorage.setItem(STORAGE_KEY_AUTH_MODE, 'google');
+                    } catch (e) {}
                     if (fallbackBanner) fallbackBanner.classList.add('hidden');
                     showToast('با موفقیت وارد شدید');
                 }
@@ -1500,6 +1564,7 @@
                 showToast('خطا در اتصال به سرویس ورود گوگل');
             } finally {
                 if (labelEl) labelEl.textContent = 'ورود با گوگل (اختیاری)';
+                if (gateLabelEl) gateLabelEl.textContent = 'ورود با گوگل';
                 updateAuthUI();
             }
         }
@@ -1522,13 +1587,17 @@
             statsH2HIsCustom = false;
             lastComputedStats = null;
 
-            // Remove all local user data from localStorage (keep theme preference)
+            // Remove all local user data & auth choice from localStorage (keep theme preference)
             try {
                 localStorage.removeItem(STORAGE_KEY_AUTH_OPTIN);
+                localStorage.removeItem(STORAGE_KEY_AUTH_MODE);
                 localStorage.removeItem(STORAGE_KEY_ACTIVE);
                 localStorage.removeItem(STORAGE_KEY_HISTORY);
                 localStorage.removeItem(STORAGE_KEY_RECENT_TEAMS);
             } catch (e) {}
+
+            const fallbackBanner = document.getElementById('auth-fallback-banner');
+            if (fallbackBanner) fallbackBanner.classList.add('hidden');
 
             closeDrawer();
             updateHomeScreenState();
@@ -3463,6 +3532,8 @@
                 closeDrawer();
                 switchView('stats');
             });
+            document.getElementById('btn-gate-google-signin').addEventListener('click', handleGoogleSignInClick);
+            document.getElementById('btn-gate-guest').addEventListener('click', handleContinueAsGuestClick);
             document.getElementById('btn-home-google-signin').addEventListener('click', handleGoogleSignInClick);
             document.getElementById('btn-drawer-google-signin').addEventListener('click', handleGoogleSignInClick);
             document.getElementById('btn-home-sync').addEventListener('click', () => runCloudSync(true));

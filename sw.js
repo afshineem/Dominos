@@ -1,4 +1,4 @@
-const CACHE_NAME = 'domino-cache-v10';
+const CACHE_NAME = 'domino-cache-v11';
 const INDEX_URL = './index.html';
 const CORE_ASSETS = [
   INDEX_URL,

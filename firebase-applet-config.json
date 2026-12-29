@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyAf5tiJ9IssOVgYvdt6Lzc8jRcJ6lUocnk",
+  "appId": "1:224684490683:web:80130a60e9af8646e00e9e",
+  "authDomain": "concentrated-exchange-2c62s.firebaseapp.com",
+  "messagingSenderId": "224684490683",
+  "projectId": "concentrated-exchange-2c62s",
+  "projectNumber": "224684490683",
+  "storageBucket": "concentrated-exchange-2c62s.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "domino-scorekeeper-db"
+}

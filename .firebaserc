@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "concentrated-exchange-2c62s",
+    "production": "concentrated-exchange-2c62s"
+  }
+}

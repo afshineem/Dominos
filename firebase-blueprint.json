@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private per-user preferences and recent team names synced only for signed-in users.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In",
+          "maxLength": 100
+        },
+        "recentTeams": {
+          "type": "array",
+          "description": "Recently used team names",
+          "maxItems": 24,
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO-8601 timestamp of last update",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "Match Record",
+      "description": "Saved domino match record owned by a single signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner",
+          "maxLength": 128
+        },
+        "id": {
+          "type": "string",
+          "description": "Client-generated unique match ID",
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO-8601 timestamp of match completion",
+          "maxLength": 40
+        },
+        "team1Name": {
+          "type": "string",
+          "description": "Name of team 1",
+          "maxLength": 40
+        },
+        "team2Name": {
+          "type": "string",
+          "description": "Name of team 2",
+          "maxLength": 40
+        },
+        "targetScore": {
+          "type": "number",
+          "description": "Winning target score for the match"
+        },
+        "sets1": {
+          "type": "number",
+          "description": "Sets won by team 1"
+        },
+        "sets2": {
+          "type": "number",
+          "description": "Sets won by team 2"
+        },
+        "pastHands": {
+          "type": "array",
+          "description": "Completed (and optional partial) hands of the match",
+          "maxItems": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO-8601 timestamp of last modification",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "date",
+        "team1Name",
+        "team2Name",
+        "targetScore",
+        "sets1",
+        "sets2",
+        "pastHands",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user sync metadata and recent team names"
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": "MatchRecord",
+      "description": "Saved domino matches belonging strictly to userId"
+    }
+  }
+}

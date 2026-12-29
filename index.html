@@ -711,6 +711,39 @@
                         <svg class="icon text-muted" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
                         <span>تاریخچه و بکاپ</span>
                     </button>
+
+                    <!-- Optional Google Sign-In (Guest-first: 0 bytes sent to server unless signed in) -->
+                    <div class="pt-2 border-t border-hairline space-y-2">
+                        <button id="btn-home-google-signin" type="button" class="btn-neutral w-full min-h-[46px] py-2.5 px-4 rounded-2xl font-bold text-xs flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                            <span id="label-home-google-signin">ورود با گوگل (اختیاری)</span>
+                        </button>
+
+                        <div id="home-user-card" class="hidden surface rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-right">
+                            <div class="min-w-0 flex-1">
+                                <div id="home-user-name" class="text-main text-xs font-bold truncate">کاربر گوگل</div>
+                                <div id="home-sync-status" class="text-[10px] text-accent font-semibold">همگام با ابر</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="btn-home-sync" type="button" class="btn-accent-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95" title="همگام‌سازی">همگام</button>
+                                <button id="btn-home-signout" type="button" class="btn-danger-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95" title="خروج">خروج</button>
+                            </div>
+                        </div>
+
+                        <p id="home-guest-note" class="text-[10px] text-muted leading-relaxed">
+                            حالت مهمان: بدون ورود، هیچ داده‌ای به سرور ارسال نمی‌شود.
+                        </p>
+
+                        <div id="auth-fallback-banner" class="hidden badge-gold rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
+                            <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
+                            <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1001,8 +1034,15 @@
                 </button>
             </div>
 
-            <!-- Quick Stats Link in Drawer -->
-            <div class="px-3.5 pt-3 shrink-0">
+            <!-- Optional Account Bar (Guest-first) -->
+            <div class="px-3.5 pt-3 shrink-0 space-y-2">
+                <div id="drawer-account-bar" class="surface rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+                    <span id="drawer-account-label" class="text-[11px] font-bold text-muted truncate">حالت مهمان (فقط دستگاه)</span>
+                    <button id="btn-drawer-google-signin" type="button" class="btn-neutral h-8 px-2.5 rounded-xl text-[10px] font-bold shrink-0 active:scale-95">ورود با گوگل</button>
+                    <button id="btn-drawer-sync" type="button" class="hidden btn-accent-soft h-8 px-2.5 rounded-xl text-[10px] font-bold shrink-0 active:scale-95">همگام</button>
+                </div>
+
+                <!-- Quick Stats Link in Drawer -->
                 <button id="btn-drawer-stats" type="button" class="btn-accent-soft w-full h-11 px-4 rounded-2xl text-xs font-bold flex items-center justify-between active:scale-[0.98]">
                     <span class="flex items-center gap-2">
                         <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
@@ -1376,12 +1416,167 @@
             }
         }
 
+        const STORAGE_KEY_AUTH_OPTIN = 'domino_pwa_auth_opted_in_v1';
+        let cloudSyncModule = null;
+        let currentCloudUser = null;
+        let isSyncingCloud = false;
+
+        function updateAuthUI() {
+            const homeBtn = document.getElementById('btn-home-google-signin');
+            const homeCard = document.getElementById('home-user-card');
+            const homeName = document.getElementById('home-user-name');
+            const homeStatus = document.getElementById('home-sync-status');
+            const guestNote = document.getElementById('home-guest-note');
+            const drawerLabel = document.getElementById('drawer-account-label');
+            const drawerSignIn = document.getElementById('btn-drawer-google-signin');
+            const drawerSync = document.getElementById('btn-drawer-sync');
+
+            if (currentCloudUser) {
+                const display = currentCloudUser.displayName || currentCloudUser.email || 'کاربر گوگل';
+                if (homeBtn) homeBtn.classList.add('hidden');
+                if (homeCard) homeCard.classList.remove('hidden');
+                if (homeName) homeName.textContent = display;
+                if (homeStatus) homeStatus.textContent = isSyncingCloud ? 'در حال همگام‌سازی...' : 'همگام با ابر';
+                if (guestNote) guestNote.classList.add('hidden');
+                if (drawerLabel) {
+                    drawerLabel.textContent = display;
+                    drawerLabel.className = 'text-[11px] font-bold text-main truncate';
+                }
+                if (drawerSignIn) drawerSignIn.classList.add('hidden');
+                if (drawerSync) {
+                    drawerSync.classList.remove('hidden');
+                    drawerSync.disabled = isSyncingCloud;
+                }
+            } else {
+                if (homeBtn) homeBtn.classList.remove('hidden');
+                if (homeCard) homeCard.classList.add('hidden');
+                if (guestNote) guestNote.classList.remove('hidden');
+                if (drawerLabel) {
+                    drawerLabel.textContent = 'حالت مهمان (فقط دستگاه)';
+                    drawerLabel.className = 'text-[11px] font-bold text-muted truncate';
+                }
+                if (drawerSignIn) drawerSignIn.classList.remove('hidden');
+                if (drawerSync) drawerSync.classList.add('hidden');
+            }
+        }
+
+        async function ensureCloudModule() {
+            if (!cloudSyncModule) {
+                cloudSyncModule = await import('./firebase-sync.js');
+                cloudSyncModule.subscribeAuth(async (user) => {
+                    const wasSignedIn = Boolean(currentCloudUser);
+                    currentCloudUser = user || null;
+                    updateAuthUI();
+                    if (user && !wasSignedIn) {
+                        try { localStorage.setItem(STORAGE_KEY_AUTH_OPTIN, '1'); } catch (e) {}
+                        await runCloudSync(false);
+                    }
+                });
+            }
+            return cloudSyncModule;
+        }
+
+        async function handleGoogleSignInClick() {
+            const fallbackBanner = document.getElementById('auth-fallback-banner');
+            const fallbackLink = document.getElementById('auth-fallback-link');
+            const labelEl = document.getElementById('label-home-google-signin');
+            if (labelEl) labelEl.textContent = 'در حال اتصال...';
+            try {
+                const mod = await ensureCloudModule();
+                const res = await mod.signInWithGoogle();
+                if (res && res.redirected) return;
+                if (res && res.error) {
+                    if (res.needsStandaloneBrowser && fallbackBanner && fallbackLink) {
+                        fallbackLink.href = res.fallbackUrl || window.location.href;
+                        fallbackBanner.classList.remove('hidden');
+                    }
+                    showToast('ورود با گوگل انجام نشد؛ همچنان در حالت مهمان هستید');
+                } else if (res && res.user) {
+                    if (fallbackBanner) fallbackBanner.classList.add('hidden');
+                    showToast('با موفقیت وارد شدید');
+                }
+            } catch (e) {
+                console.error('Google Sign-In error:', e);
+                showToast('خطا در اتصال به سرویس ورود گوگل');
+            } finally {
+                if (labelEl) labelEl.textContent = 'ورود با گوگل (اختیاری)';
+                updateAuthUI();
+            }
+        }
+
+        async function handleGoogleSignOutClick() {
+            try {
+                if (cloudSyncModule) {
+                    await cloudSyncModule.signOutUser();
+                }
+                try { localStorage.removeItem(STORAGE_KEY_AUTH_OPTIN); } catch (e) {}
+                currentCloudUser = null;
+                updateAuthUI();
+                showToast('از حساب خارج شدید (داده‌های محلی حفظ شدند)');
+            } catch (e) {
+                console.error('Sign out error:', e);
+                showToast('خطا در خروج از حساب');
+            }
+        }
+
+        async function runCloudSync(showSuccessToast = true) {
+            if (!currentCloudUser || !cloudSyncModule || isSyncingCloud) return;
+            isSyncingCloud = true;
+            updateAuthUI();
+            try {
+                const result = await cloudSyncModule.syncLocalAndCloud(matchHistory, recentTeams);
+                if (result) {
+                    matchHistory = result.matchHistory;
+                    recentTeams = result.recentTeams;
+                    try {
+                        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(matchHistory));
+                        localStorage.setItem(STORAGE_KEY_RECENT_TEAMS, JSON.stringify(recentTeams));
+                    } catch (e) {}
+                    renderHistoryDrawer();
+                    if (currentView === 'stats') renderStatsView();
+                    if (showSuccessToast) {
+                        showToast(`همگام‌سازی انجام شد (${toPersianNum(matchHistory.length)} بازی)`);
+                    }
+                }
+            } catch (e) {
+                console.error('Cloud sync error:', e);
+                if (showSuccessToast) showToast('خطا در همگام‌سازی ابری');
+            } finally {
+                isSyncingCloud = false;
+                updateAuthUI();
+            }
+        }
+
+        function pushMatchToCloud(record) {
+            if (!currentCloudUser || !cloudSyncModule || !record) return;
+            cloudSyncModule.upsertMatch(record).catch((e) => console.error('Cloud upsert failed:', e));
+        }
+
+        function deleteMatchFromCloud(matchId) {
+            if (!currentCloudUser || !cloudSyncModule || !matchId) return;
+            cloudSyncModule.removeMatch(matchId).catch((e) => console.error('Cloud delete failed:', e));
+        }
+
+        function pushRecentTeamsToCloud() {
+            if (!currentCloudUser || !cloudSyncModule) return;
+            cloudSyncModule.saveUserProfile(recentTeams).catch((e) => console.error('Cloud profile save failed:', e));
+        }
+
+        function initOptionalAuthOnLoad() {
+            let optedIn = false;
+            try { optedIn = localStorage.getItem(STORAGE_KEY_AUTH_OPTIN) === '1'; } catch (e) {}
+            if (optedIn) {
+                ensureCloudModule().catch((e) => console.error('Failed to restore auth session:', e));
+            }
+        }
+
         function saveRecentTeams() {
             try {
                 localStorage.setItem(STORAGE_KEY_RECENT_TEAMS, JSON.stringify(recentTeams));
             } catch (e) {
                 console.error('Failed to save recent teams', e);
             }
+            pushRecentTeamsToCloud();
         }
 
         function recordRecentTeamNames(names) {
@@ -1641,6 +1836,7 @@
 
             matchHistory.unshift(record);
             saveHistory();
+            pushMatchToCloud(record);
         }
 
         /**************************************************************
@@ -1979,6 +2175,7 @@
                     showConfirmDialog('آیا از حذف این بازی از تاریخچه مطمئن هستید؟', () => {
                         matchHistory.splice(idx, 1);
                         saveHistory();
+                        deleteMatchFromCloud(target.id);
                         showToast('مورد از تاریخچه حذف شد');
                     });
                 });
@@ -3230,6 +3427,11 @@
                 closeDrawer();
                 switchView('stats');
             });
+            document.getElementById('btn-home-google-signin').addEventListener('click', handleGoogleSignInClick);
+            document.getElementById('btn-drawer-google-signin').addEventListener('click', handleGoogleSignInClick);
+            document.getElementById('btn-home-sync').addEventListener('click', () => runCloudSync(true));
+            document.getElementById('btn-drawer-sync').addEventListener('click', () => runCloudSync(true));
+            document.getElementById('btn-home-signout').addEventListener('click', handleGoogleSignOutClick);
 
             // Stats View Controls
             document.querySelectorAll('.stats-time-btn').forEach(btn => {
@@ -3327,6 +3529,7 @@
                     record.team2Name = t2.trim() || 'تیم ۲';
                     recordRecentTeamNames([record.team1Name, record.team2Name]);
                     saveHistory();
+                    pushMatchToCloud(record);
                     closeSetupModal();
                     showToast('نام تیم‌ها در تاریخچه بروزرسانی شد');
                 } else if (isEditingNamesOnly && activeGame) {
@@ -3430,8 +3633,12 @@
             // Clear All History Button
             document.getElementById('btn-clear-history').addEventListener('click', () => {
                 showConfirmDialog('آیا از حذف کامل تاریخچه بازی‌ها مطمئن هستید؟', () => {
+                    const idsToDelete = matchHistory.map(m => m && m.id).filter(Boolean);
                     matchHistory = [];
                     saveHistory();
+                    if (currentCloudUser && cloudSyncModule) {
+                        idsToDelete.forEach(id => deleteMatchFromCloud(id));
+                    }
                     showToast('تاریخچه پاک شد');
                 });
             });
@@ -3490,8 +3697,10 @@
             loadStateFromStorage();
             initEvents();
             updateHomeScreenState();
+            updateAuthUI();
             renderHistoryDrawer();
             setupLocalPWA();
+            initOptionalAuthOnLoad();
         });
     </script>
 </body>

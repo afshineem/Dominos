@@ -1,0 +1,114 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection /users/{userId} (ID: Firebase Auth UID)
+//   fields: ownerId (string, required, immutable, == userId), displayName (string, optional, <= 100),
+//           recentTeams (list, optional, <= 24), updatedAt (string, required, <= 40)
+// - Subcollection /users/{userId}/matches/{matchId} (ID: match record id)
+//   fields: ownerId (string, required, immutable, == userId), id (string, required, immutable, == matchId, <= 120),
+//           date (string, required, <= 40), team1Name (string, required, 1..40), team2Name (string, required, 1..40),
+//           targetScore (number, required, 1..9999), sets1 (number, required, 0..10000), sets2 (number, required, 0..10000),
+//           pastHands (list, required, <= 200), updatedAt (string, required, <= 40)
+//
+// Access Matrix:
+// - /users/{userId}: get, list, create, update, delete -> strictly owner only (request.auth != null && request.auth.uid == userId)
+// - /users/{userId}/matches/{matchId}: get, list, create, update, delete -> strictly owner only (request.auth != null && request.auth.uid == userId)
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidIsoString(val) {
+      return val is string && val.size() > 0 && val.size() <= 40;
+    }
+
+    function isValidTeamName(val) {
+      return val is string && val.size() >= 1 && val.size() <= 40;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return hasRequiredFields(['ownerId', 'updatedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'displayName', 'recentTeams', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() <= 128
+        && isValidIsoString(data.updatedAt)
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100))
+        && (!('recentTeams' in data) || (data.recentTeams is list && data.recentTeams.size() <= 24));
+    }
+
+    function isValidMatchRecord(data, userId, matchId) {
+      return hasRequiredFields([
+          'ownerId', 'id', 'date', 'team1Name', 'team2Name',
+          'targetScore', 'sets1', 'sets2', 'pastHands', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'id', 'date', 'team1Name', 'team2Name',
+          'targetScore', 'sets1', 'sets2', 'pastHands', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() <= 128
+        && data.id is string
+        && data.id == matchId
+        && data.id.size() > 0
+        && data.id.size() <= 120
+        && isValidIsoString(data.date)
+        && isValidIsoString(data.updatedAt)
+        && isValidTeamName(data.team1Name)
+        && isValidTeamName(data.team2Name)
+        && data.targetScore is number
+        && data.targetScore >= 1
+        && data.targetScore <= 9999
+        && data.sets1 is number
+        && data.sets1 >= 0
+        && data.sets1 <= 10000
+        && data.sets2 is number
+        && data.sets2 >= 0
+        && data.sets2 <= 10000
+        && data.pastHands is list
+        && data.pastHands.size() <= 200;
+    }
+
+    match /users/{userId} {
+      allow get, list, delete: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['ownerId']);
+
+      match /matches/{matchId} {
+        allow get, list, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidMatchRecord(request.resource.data, userId, matchId);
+        allow update: if isOwner(userId)
+          && isValidMatchRecord(request.resource.data, userId, matchId)
+          && areImmutableFieldsUnchanged(['ownerId', 'id']);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

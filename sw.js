@@ -1,7 +1,7 @@
-const CACHE_NAME = 'domino-cache-v6';
+const CACHE_NAME = 'domino-cache-v7';
+const INDEX_URL = './index.html';
 const CORE_ASSETS = [
-  './',
-  './index.html',
+  INDEX_URL,
   './styles.css',
   './manifest.json',
   './icon.svg'
@@ -26,10 +26,27 @@ self.addEventListener('activate', (event) => {
 });
 
 // Cache-first strategy: repeat opens and refreshes reuse local cache (~0 KB bandwidth).
+// Navigation requests map to cached ./index.html so we never store or fetch it twice.
 // Also caches the 2 Vazirmatn font files once downloaded so they are never re-fetched.
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      caches.match(INDEX_URL).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(INDEX_URL, clone));
+          }
+          return response;
+        }).catch(() => cached);
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {

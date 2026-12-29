@@ -1504,19 +1504,55 @@
             }
         }
 
-        async function handleGoogleSignOutClick() {
+        function clearLocalUserData() {
+            // Reset all in-memory state (never touches cloud Firestore data)
+            currentCloudUser = null;
+            activeGame = null;
+            matchHistory = [];
+            recentTeams = [];
+            pendingWinningTeam = null;
+            pendingScore = 0;
+            editingHistoryIndex = null;
+            statsTimeFilter = 'all';
+            statsTargetFilter = 'all';
+            statsSortBy = 'wins';
+            statsExpandedTeamKey = null;
+            statsH2HTeamA = null;
+            statsH2HTeamB = null;
+            statsH2HIsCustom = false;
+            lastComputedStats = null;
+
+            // Remove all local user data from localStorage (keep theme preference)
             try {
-                if (cloudSyncModule) {
-                    await cloudSyncModule.signOutUser();
+                localStorage.removeItem(STORAGE_KEY_AUTH_OPTIN);
+                localStorage.removeItem(STORAGE_KEY_ACTIVE);
+                localStorage.removeItem(STORAGE_KEY_HISTORY);
+                localStorage.removeItem(STORAGE_KEY_RECENT_TEAMS);
+            } catch (e) {}
+
+            closeDrawer();
+            updateHomeScreenState();
+            renderHistoryDrawer();
+            updateAuthUI();
+            switchView('home');
+        }
+
+        function handleGoogleSignOutClick() {
+            showConfirmDialog(
+                'با خروج از حساب، تمام بازی‌ها، تاریخچه و آمارهای ذخیره‌شده روی این دستگاه پاک می‌شوند (داده‌های حساب گوگل شما در ابر محفوظ می‌مانند). ادامه می‌دهید؟',
+                async () => {
+                    try {
+                        if (cloudSyncModule) {
+                            await cloudSyncModule.signOutUser();
+                        }
+                        clearLocalUserData();
+                        showToast('از حساب خارج شدید و داده‌های محلی پاک شدند');
+                    } catch (e) {
+                        console.error('Sign out error:', e);
+                        showToast('خطا در خروج از حساب');
+                    }
                 }
-                try { localStorage.removeItem(STORAGE_KEY_AUTH_OPTIN); } catch (e) {}
-                currentCloudUser = null;
-                updateAuthUI();
-                showToast('از حساب خارج شدید (داده‌های محلی حفظ شدند)');
-            } catch (e) {
-                console.error('Sign out error:', e);
-                showToast('خطا در خروج از حساب');
-            }
+            );
         }
 
         async function runCloudSync(showSuccessToast = true) {

@@ -645,36 +645,36 @@
         <main id="view-home" class="flex-1 flex flex-col justify-between px-6 py-8">
             <div class="my-auto flex flex-col items-center text-center">
                 <!-- Minimal Domino Hero Tile -->
-                <div class="relative mb-7">
-                    <div class="w-24 h-40 bg-gradient-to-b from-amber-50 to-amber-100 rounded-3xl border border-amber-200/80 shadow-[0_20px_45px_rgba(0,0,0,0.28)] flex flex-col justify-between p-3.5 -rotate-6">
+                <div class="relative mb-5">
+                    <div class="w-20 h-32 bg-gradient-to-b from-amber-50 to-amber-100 rounded-3xl border border-amber-200/80 shadow-[0_20px_45px_rgba(0,0,0,0.28)] flex flex-col justify-between p-3 -rotate-6">
                         <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                         </div>
                         <div class="h-[2px] w-full bg-slate-300 rounded-full my-1"></div>
                         <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                             <span></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
                         </div>
                     </div>
                 </div>
 
                 <h2 class="text-main text-2xl font-black tracking-tight mb-2">دفترچه دیجیتال دومینه</h2>
-                <p class="text-muted text-sm max-w-xs leading-relaxed mb-9">
+                <p id="home-hero-desc" class="text-muted text-sm max-w-xs leading-relaxed mb-7">
                     ثبت سریع امتیازها با دکمه‌های لمسی، سقف امتیاز قابل تنظیم (۱۰۱، ۱۵۰، ۵۰۰ یا دلخواه) و ذخیره محلی تاریخچه
                 </p>
 
@@ -700,10 +700,10 @@
                     </p>
                 </div>
 
-                <!-- Primary Action Buttons (Hidden until user chooses Google or Guest) -->
-                <div id="home-main-actions" class="hidden w-full space-y-3 max-w-xs">
-                    <!-- Continue Game Button -->
-                    <button id="btn-home-continue" type="button" class="btn-gold w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none">
+                <!-- Primary Action Buttons (Clean, focused Option A layout) -->
+                <div id="home-main-actions" class="hidden w-full space-y-3 max-w-xs mt-5">
+                    <!-- Continue Game Button (Shown ONLY when an active game exists) -->
+                    <button id="btn-home-continue" type="button" class="hidden btn-gold w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98]">
                         <div class="flex items-center gap-3">
                             <svg class="icon text-base" aria-hidden="true"><use href="#i-play"></use></svg>
                             <span>ادامه بازی</span>
@@ -722,56 +722,37 @@
                         <svg class="icon text-sm opacity-75" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
                     </button>
 
-                    <!-- Open Stats & Records Shortcut -->
-                    <button id="btn-home-stats" type="button" class="btn-accent-soft w-full min-h-[48px] py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98]">
-                        <svg class="icon" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
-                        <span>آمار و رکوردها</span>
-                    </button>
-
-                    <!-- Open History Shortcut -->
-                    <button id="btn-home-history" type="button" class="btn-neutral w-full min-h-[48px] py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98]">
-                        <svg class="icon text-muted" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
-                        <span>تاریخچه و بکاپ</span>
-                    </button>
-
-                    <!-- Optional Google Sign-In (Guest-first: 0 bytes sent to server unless signed in) -->
-                    <div class="pt-2 border-t border-hairline space-y-2">
-                        <button id="btn-home-google-signin" type="button" class="btn-neutral w-full min-h-[46px] py-2.5 px-4 rounded-2xl font-bold text-xs flex items-center justify-center gap-2.5 active:scale-[0.98]">
-                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0">
-                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                                <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
-                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                            </svg>
-                            <span id="label-home-google-signin">ورود با گوگل (اختیاری)</span>
+                    <!-- Compact 2-Column Secondary Shortcuts (Stats | History) -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button id="btn-home-stats" type="button" class="btn-accent-soft h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                            <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                            <span>آمار و رکوردها</span>
                         </button>
 
-                        <div id="home-user-card" class="hidden surface rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-right">
-                            <div class="min-w-0 flex-1">
-                                <div id="home-user-name" class="text-main text-xs font-bold truncate">کاربر گوگل</div>
-                                <div id="home-sync-status" class="text-[10px] text-accent font-semibold">همگام با ابر</div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <button id="btn-home-sync" type="button" class="btn-accent-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95" title="همگام‌سازی">همگام</button>
-                                <button id="btn-home-signout" type="button" class="btn-danger-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95" title="خروج">خروج</button>
-                            </div>
-                        </div>
-
-                        <p id="home-guest-note" class="text-[10px] text-muted leading-relaxed">
-                            حالت مهمان: بدون ورود، هیچ داده‌ای به سرور ارسال نمی‌شود.
-                        </p>
+                        <button id="btn-home-history" type="button" class="btn-neutral h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                            <svg class="icon text-sm text-muted" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
+                            <span>تاریخچه</span>
+                            <span id="home-history-badge" class="hidden text-[10px] font-black text-gold tabular-nums">(۰)</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Popup-blocked / embedded browser fallback link (shared by gate & home) -->
+                <!-- Popup-blocked / embedded browser fallback link (shared by gate & drawer) -->
                 <div id="auth-fallback-banner" class="hidden badge-gold w-full max-w-xs mt-3 rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
                     <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
                     <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
                 </div>
             </div>
 
-            <div class="text-center text-[11px] text-muted pt-6">
-                ذخیره خودکار روی دستگاه • فوق‌سبک و کم‌مصرف
+            <!-- Subtle 1-line Footer / Account Status Pill -->
+            <div class="pt-6 flex justify-center">
+                <button id="btn-home-account-pill" type="button" class="hidden text-[11px] text-muted font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-2 active:scale-95 transition">
+                    <span id="home-account-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span id="home-account-pill-text">حالت مهمان • ذخیره فقط روی دستگاه</span>
+                </button>
+                <span id="home-gate-footer" class="text-[11px] text-muted">
+                    ذخیره خودکار روی دستگاه • فوق‌سبک و کم‌مصرف
+                </span>
             </div>
         </main>
 
@@ -1062,7 +1043,10 @@
                 <div id="drawer-account-bar" class="surface rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
                     <span id="drawer-account-label" class="text-[11px] font-bold text-muted truncate">حالت مهمان (فقط دستگاه)</span>
                     <button id="btn-drawer-google-signin" type="button" class="btn-neutral h-8 px-2.5 rounded-xl text-[10px] font-bold shrink-0 active:scale-95">ورود با گوگل</button>
-                    <button id="btn-drawer-sync" type="button" class="hidden btn-accent-soft h-8 px-2.5 rounded-xl text-[10px] font-bold shrink-0 active:scale-95">همگام</button>
+                    <div id="drawer-account-actions" class="hidden flex items-center gap-1.5 shrink-0">
+                        <button id="btn-drawer-sync" type="button" class="btn-accent-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95">همگام</button>
+                        <button id="btn-drawer-signout" type="button" class="btn-danger-soft h-8 px-2.5 rounded-xl text-[10px] font-bold active:scale-95">خروج</button>
+                    </div>
                 </div>
 
                 <!-- Quick Stats Link in Drawer -->
@@ -1461,47 +1445,51 @@
         function updateAuthUI() {
             const gateEl = document.getElementById('home-auth-gate');
             const mainActionsEl = document.getElementById('home-main-actions');
+            const heroDescEl = document.getElementById('home-hero-desc');
             const drawerBtn = document.getElementById('btn-open-drawer');
-            const homeBtn = document.getElementById('btn-home-google-signin');
-            const homeCard = document.getElementById('home-user-card');
-            const homeName = document.getElementById('home-user-name');
-            const homeStatus = document.getElementById('home-sync-status');
-            const guestNote = document.getElementById('home-guest-note');
+            const accountPill = document.getElementById('btn-home-account-pill');
+            const accountDot = document.getElementById('home-account-dot');
+            const accountPillText = document.getElementById('home-account-pill-text');
+            const gateFooter = document.getElementById('home-gate-footer');
             const drawerLabel = document.getElementById('drawer-account-label');
             const drawerSignIn = document.getElementById('btn-drawer-google-signin');
+            const drawerActions = document.getElementById('drawer-account-actions');
             const drawerSync = document.getElementById('btn-drawer-sync');
 
             const resolved = isAuthModeResolved();
             if (gateEl) gateEl.classList.toggle('hidden', resolved);
             if (mainActionsEl) mainActionsEl.classList.toggle('hidden', !resolved);
+            if (heroDescEl) heroDescEl.classList.toggle('hidden', resolved);
             if (drawerBtn) drawerBtn.classList.toggle('invisible', !resolved);
+            if (accountPill) accountPill.classList.toggle('hidden', !resolved);
+            if (gateFooter) gateFooter.classList.toggle('hidden', resolved);
 
             if (currentCloudUser) {
                 const display = currentCloudUser.displayName || currentCloudUser.email || 'کاربر گوگل';
-                if (homeBtn) homeBtn.classList.add('hidden');
-                if (homeCard) homeCard.classList.remove('hidden');
-                if (homeName) homeName.textContent = display;
-                if (homeStatus) homeStatus.textContent = isSyncingCloud ? 'در حال همگام‌سازی...' : 'همگام با ابر';
-                if (guestNote) guestNote.classList.add('hidden');
+                if (accountDot) accountDot.style.backgroundColor = 'var(--accent)';
+                if (accountPillText) {
+                    accountPillText.textContent = isSyncingCloud
+                        ? `${display} • در حال همگام‌سازی...`
+                        : `${display} • همگام با ابر`;
+                }
                 if (drawerLabel) {
                     drawerLabel.textContent = display;
                     drawerLabel.className = 'text-[11px] font-bold text-main truncate';
                 }
                 if (drawerSignIn) drawerSignIn.classList.add('hidden');
-                if (drawerSync) {
-                    drawerSync.classList.remove('hidden');
-                    drawerSync.disabled = isSyncingCloud;
-                }
+                if (drawerActions) drawerActions.classList.remove('hidden');
+                if (drawerSync) drawerSync.disabled = isSyncingCloud;
             } else {
-                if (homeBtn) homeBtn.classList.remove('hidden');
-                if (homeCard) homeCard.classList.add('hidden');
-                if (guestNote) guestNote.classList.remove('hidden');
+                if (accountDot) accountDot.style.backgroundColor = 'var(--text-muted)';
+                if (accountPillText) {
+                    accountPillText.textContent = 'حالت مهمان • ذخیره فقط روی دستگاه';
+                }
                 if (drawerLabel) {
                     drawerLabel.textContent = 'حالت مهمان (فقط دستگاه)';
                     drawerLabel.className = 'text-[11px] font-bold text-muted truncate';
                 }
                 if (drawerSignIn) drawerSignIn.classList.remove('hidden');
-                if (drawerSync) drawerSync.classList.add('hidden');
+                if (drawerActions) drawerActions.classList.add('hidden');
             }
         }
 
@@ -1537,9 +1525,7 @@
         async function handleGoogleSignInClick() {
             const fallbackBanner = document.getElementById('auth-fallback-banner');
             const fallbackLink = document.getElementById('auth-fallback-link');
-            const labelEl = document.getElementById('label-home-google-signin');
             const gateLabelEl = document.getElementById('label-gate-google-signin');
-            if (labelEl) labelEl.textContent = 'در حال اتصال...';
             if (gateLabelEl) gateLabelEl.textContent = 'در حال اتصال...';
             try {
                 const mod = await ensureCloudModule();
@@ -1563,7 +1549,6 @@
                 console.error('Google Sign-In error:', e);
                 showToast('خطا در اتصال به سرویس ورود گوگل');
             } finally {
-                if (labelEl) labelEl.textContent = 'ورود با گوگل (اختیاری)';
                 if (gateLabelEl) gateLabelEl.textContent = 'ورود با گوگل';
                 updateAuthUI();
             }
@@ -2063,9 +2048,11 @@
             const badgeInfo = document.getElementById('continue-badge-info');
 
             if (activeGame) {
+                continueBtn.classList.remove('hidden');
                 continueBtn.disabled = false;
                 badgeInfo.textContent = `${activeGame.team1Name} (${toPersianNum(activeGame.sets1)}) - (${toPersianNum(activeGame.sets2)}) ${activeGame.team2Name}`;
             } else {
+                continueBtn.classList.add('hidden');
                 continueBtn.disabled = true;
                 badgeInfo.textContent = 'بدون بازی فعال';
             }
@@ -2169,6 +2156,7 @@
         function renderHistoryDrawer() {
             const container = document.getElementById('history-list-container');
             const badge = document.getElementById('history-count-badge');
+            const homeHistoryBadge = document.getElementById('home-history-badge');
             const clearBtn = document.getElementById('btn-clear-history');
             const exportBtn = document.getElementById('btn-export-backup');
             const hasExportData = matchHistory.length > 0 || getAvailableRecentTeams().length > 0;
@@ -2177,9 +2165,14 @@
             if (matchHistory.length > 0) {
                 badge.textContent = toPersianNum(matchHistory.length);
                 badge.classList.remove('hidden');
+                if (homeHistoryBadge) {
+                    homeHistoryBadge.textContent = `(${toPersianNum(matchHistory.length)})`;
+                    homeHistoryBadge.classList.remove('hidden');
+                }
                 clearBtn.disabled = false;
             } else {
                 badge.classList.add('hidden');
+                if (homeHistoryBadge) homeHistoryBadge.classList.add('hidden');
                 clearBtn.disabled = true;
             }
 
@@ -3534,11 +3527,10 @@
             });
             document.getElementById('btn-gate-google-signin').addEventListener('click', handleGoogleSignInClick);
             document.getElementById('btn-gate-guest').addEventListener('click', handleContinueAsGuestClick);
-            document.getElementById('btn-home-google-signin').addEventListener('click', handleGoogleSignInClick);
+            document.getElementById('btn-home-account-pill').addEventListener('click', openDrawer);
             document.getElementById('btn-drawer-google-signin').addEventListener('click', handleGoogleSignInClick);
-            document.getElementById('btn-home-sync').addEventListener('click', () => runCloudSync(true));
             document.getElementById('btn-drawer-sync').addEventListener('click', () => runCloudSync(true));
-            document.getElementById('btn-home-signout').addEventListener('click', handleGoogleSignOutClick);
+            document.getElementById('btn-drawer-signout').addEventListener('click', handleGoogleSignOutClick);
 
             // Stats View Controls
             document.querySelectorAll('.stats-time-btn').forEach(btn => {

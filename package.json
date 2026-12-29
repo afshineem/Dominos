@@ -1,0 +1,12 @@
+{
+  "name": "domino-scorekeeper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal-egress local-first Persian domino scorekeeper PWA",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1262,6 +1262,7 @@
         let isTargetKeypadOpen = false;
         let selectedTeamForInput = 1; // 1 or 2
         let isEditingNamesOnly = false;
+        let editingHistoryIndex = null; // Index in matchHistory when editing saved match team names
         let pendingWinningTeam = null; // 1 or 2 when target score modal triggers
         let pendingScore = 0;          // Score currently being built before pressing ثبت
         let entryMode = 'accumulator'; // 'accumulator' | 'keypad'
@@ -1924,9 +1925,14 @@
                             <span>${escapeHtml(formatPersianDate(item.date))}</span>
                             <span class="badge-accent px-1.5 py-0.5 rounded-md font-bold tabular-nums">تا ${toPersianNum(matchTarget)}</span>
                         </div>
-                        <button type="button" data-delete-index="${index}" class="btn-delete-history-item btn-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-muted active:scale-95" title="حذف این بازی" aria-label="حذف">
-                            <svg class="icon text-xs" aria-hidden="true"><use href="#i-xmark"></use></svg>
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-edit-index="${index}" class="btn-edit-history-names btn-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-muted active:scale-95" title="ویرایش نام تیم‌ها" aria-label="ویرایش نام تیم‌ها">
+                                <svg class="icon text-xs" aria-hidden="true"><use href="#i-pen"></use></svg>
+                            </button>
+                            <button type="button" data-delete-index="${index}" class="btn-delete-history-item btn-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-muted active:scale-95" title="حذف این بازی" aria-label="حذف">
+                                <svg class="icon text-xs" aria-hidden="true"><use href="#i-xmark"></use></svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="surface-2 grid grid-cols-3 items-center text-center rounded-xl p-2.5">
@@ -1953,6 +1959,15 @@
                     </details>
                 `;
                 container.appendChild(card);
+            });
+
+            // Attach individual edit team names handlers
+            container.querySelectorAll('.btn-edit-history-names').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(e.currentTarget.getAttribute('data-edit-index'), 10);
+                    if (!matchHistory[idx]) return;
+                    openSetupModal(true, idx);
+                });
             });
 
             // Attach individual delete handlers
@@ -2216,8 +2231,11 @@
             updateTargetScoreUI();
         }
 
-        function openSetupModal(editMode = false) {
+        function openSetupModal(editMode = false, historyIdx = null) {
             isEditingNamesOnly = editMode;
+            editingHistoryIndex = (editMode && Number.isInteger(historyIdx) && matchHistory[historyIdx])
+                ? historyIdx
+                : null;
             const modal = document.getElementById('setup-modal');
             const titleEl = document.getElementById('setup-modal-title');
             const warningEl = document.getElementById('unfinished-game-warning');
@@ -2226,7 +2244,15 @@
             const input2 = document.getElementById('input-setup-team2');
             const submitBtn = document.getElementById('btn-setup-submit');
 
-            if (editMode && activeGame) {
+            if (editMode && editingHistoryIndex !== null) {
+                const record = matchHistory[editingHistoryIndex];
+                titleEl.innerHTML = '<svg class="icon text-accent" aria-hidden="true"><use href="#i-pen"></use></svg><span>ویرایش نام تیم‌ها در تاریخچه</span>';
+                submitBtn.textContent = 'ذخیره تغییرات';
+                warningEl.classList.add('hidden');
+                targetSection.classList.add('hidden');
+                input1.value = record.team1Name;
+                input2.value = record.team2Name;
+            } else if (editMode && activeGame) {
                 titleEl.innerHTML = '<svg class="icon text-accent" aria-hidden="true"><use href="#i-pen"></use></svg><span>ویرایش نام تیم‌ها</span>';
                 submitBtn.textContent = 'ذخیره تغییرات';
                 warningEl.classList.add('hidden');
@@ -2260,6 +2286,7 @@
         }
 
         function closeSetupModal() {
+            editingHistoryIndex = null;
             document.getElementById('setup-modal').classList.add('hidden');
         }
 
@@ -3294,7 +3321,15 @@
                 const t1 = document.getElementById('input-setup-team1').value;
                 const t2 = document.getElementById('input-setup-team2').value;
 
-                if (isEditingNamesOnly && activeGame) {
+                if (isEditingNamesOnly && editingHistoryIndex !== null && matchHistory[editingHistoryIndex]) {
+                    const record = matchHistory[editingHistoryIndex];
+                    record.team1Name = t1.trim() || 'تیم ۱';
+                    record.team2Name = t2.trim() || 'تیم ۲';
+                    recordRecentTeamNames([record.team1Name, record.team2Name]);
+                    saveHistory();
+                    closeSetupModal();
+                    showToast('نام تیم‌ها در تاریخچه بروزرسانی شد');
+                } else if (isEditingNamesOnly && activeGame) {
                     activeGame.team1Name = t1.trim() || 'تیم ۱';
                     activeGame.team2Name = t2.trim() || 'تیم ۲';
                     recordRecentTeamNames([activeGame.team1Name, activeGame.team2Name]);

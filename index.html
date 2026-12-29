@@ -386,6 +386,185 @@
         }
 
         .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        /* ============================================================
+         * STATISTICS VIEW STYLES (Uses existing theme tokens)
+         * ============================================================ */
+        .stats-pill {
+            background-color: var(--bg-surface-2);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+        .stats-pill:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-3);
+        }
+        .stats-pill-active {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            border: 1px solid var(--accent-border);
+        }
+        .stats-pill-gold-active {
+            background-color: var(--gold-soft);
+            color: var(--gold-text);
+            border: 1px solid var(--gold-border);
+        }
+        .stats-scroll-row {
+            display: flex;
+            gap: 0.4rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .stats-scroll-row::-webkit-scrollbar { display: none; }
+        .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+        .stats-kpi-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .stats-rank-badge {
+            width: 1.85rem;
+            height: 1.85rem;
+            border-radius: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .stats-rank-1 {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--gold-text);
+            border: 1px solid var(--gold-border);
+        }
+        .stats-rank-2 {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-primary);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+        .stats-rank-3 {
+            background: rgba(180, 83, 9, 0.18);
+            color: #f59e0b;
+            border: 1px solid rgba(180, 83, 9, 0.38);
+        }
+        .stats-rank-other {
+            background-color: var(--bg-surface-2);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+        .stats-leader-row {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+        .stats-leader-row.is-open {
+            border-color: var(--accent-border);
+        }
+        .stats-leader-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.75rem 0.85rem;
+            text-align: right;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+        .stats-leader-trigger:hover {
+            background-color: var(--bg-surface-2);
+        }
+        .stats-leader-detail {
+            border-top: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface-2);
+            padding: 0.75rem 0.85rem;
+        }
+        .stats-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .stats-detail-cell {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.75rem;
+            padding: 0.5rem 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+        .stats-fact-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .stats-fact-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .stats-select {
+            background-color: var(--bg-surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 0.75rem;
+            height: 2.5rem;
+            padding: 0 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 100%;
+            min-width: 0;
+        }
+        .stats-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .stats-h2h-bar {
+            height: 0.5rem;
+            border-radius: 9999px;
+            background-color: var(--progress-track);
+            overflow: hidden;
+            display: flex;
+        }
+        .stats-h2h-bar-a {
+            background-color: var(--accent);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .stats-h2h-bar-draw {
+            background-color: var(--text-muted);
+            opacity: 0.45;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .stats-h2h-bar-b {
+            background-color: var(--gold);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col items-center">
@@ -420,6 +599,11 @@
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
         <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+        <symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></symbol>
+        <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c.5 4-2.5 5.5-2.5 9a2.5 2.5 0 0 0 5 0c0-1.5-.5-2.5-1-3.5 3.5 2 5.5 5 5.5 8a7 7 0 1 1-14 0c0-4 3-7 7-13.5z"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6l-3-7zM19 7l-3 7h6l-3-7zM8 21h8"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path d="m7 16-4-4 4-4M3 12h18M17 8l4 4-4 4"/></symbol>
     </svg>
 
     <!-- App Container (Mobile First Wrapper) -->
@@ -514,6 +698,12 @@
                             <span>بازی جدید</span>
                         </div>
                         <svg class="icon text-sm opacity-75" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                    </button>
+
+                    <!-- Open Stats & Records Shortcut -->
+                    <button id="btn-home-stats" type="button" class="btn-accent-soft w-full min-h-[48px] py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98]">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                        <span>آمار و رکوردها</span>
                     </button>
 
                     <!-- Open History Shortcut -->
@@ -674,6 +864,128 @@
             </section>
         </main>
 
+        <!-- ================= VIEW 3: STATISTICS & RECORDS SCREEN ================= -->
+        <main id="view-stats" class="hidden flex-1 flex flex-col px-4 py-4 space-y-4">
+            <!-- Stats Header Row -->
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-main font-extrabold text-lg flex items-center gap-2">
+                        <svg class="icon text-accent" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                        <span>آمار و رکوردها</span>
+                    </h2>
+                    <p id="stats-subtitle" class="text-[11px] text-muted mt-0.5 tabular-nums">بر اساس بازی‌های ذخیره‌شده در تاریخچه</p>
+                </div>
+                <button id="btn-stats-reset-filters" type="button" class="btn-neutral hidden h-9 px-3 rounded-xl text-[11px] font-bold active:scale-95">
+                    بازنشانی فیلتر
+                </button>
+            </div>
+
+            <!-- Filters Bar: Time Range & Target Score -->
+            <section class="surface rounded-2xl p-3 space-y-2.5">
+                <div class="space-y-1.5">
+                    <span class="text-[10px] font-bold text-muted block">بازه زمانی</span>
+                    <div id="stats-time-filters" class="stats-scroll-row">
+                        <button type="button" data-time-filter="all" class="stats-time-btn stats-pill stats-pill-active px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">همه</button>
+                        <button type="button" data-time-filter="7" class="stats-time-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">۷ روز اخیر</button>
+                        <button type="button" data-time-filter="30" class="stats-time-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">۳۰ روز اخیر</button>
+                        <button type="button" data-time-filter="90" class="stats-time-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">۹۰ روز اخیر</button>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-hairline space-y-1.5">
+                    <span class="text-[10px] font-bold text-muted block">سقف امتیاز بازی</span>
+                    <div id="stats-target-filters" class="stats-scroll-row">
+                        <!-- Dynamic target score pills -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empty State (no history or filter returns 0 matches) -->
+            <section id="stats-empty-state" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+                <div class="surface w-16 h-16 rounded-2xl flex items-center justify-center mb-4 text-muted">
+                    <svg class="icon text-2xl opacity-70" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                </div>
+                <h3 id="stats-empty-title" class="text-main font-extrabold text-sm mb-1.5">هنوز آماری ثبت نشده است</h3>
+                <p id="stats-empty-desc" class="text-xs text-muted max-w-xs leading-relaxed mb-5">
+                    پس از پایان بازی و ذخیره آن در تاریخچه، رتبه‌بندی تیم‌ها و رکوردها اینجا نمایش داده می‌شوند.
+                </p>
+                <div class="flex items-center gap-2.5">
+                    <button id="btn-stats-empty-reset" type="button" class="hidden btn-neutral h-11 px-4 rounded-2xl text-xs font-bold active:scale-95">
+                        پاک کردن فیلترها
+                    </button>
+                    <button id="btn-stats-empty-home" type="button" class="btn-primary h-11 px-5 rounded-2xl text-xs font-bold active:scale-95">
+                        بازگشت به صفحه اصلی
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stats Main Content -->
+            <div id="stats-content" class="space-y-5 pb-6">
+                <!-- 1. Global Summary KPIs -->
+                <section id="stats-kpi-grid" class="stats-kpi-grid">
+                    <!-- Dynamic KPI cards -->
+                </section>
+
+                <!-- 2. Team Leaderboard -->
+                <section class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-trophy"></use></svg>
+                            <span>جدول بهترین تیم‌ها</span>
+                        </h3>
+                        <span id="stats-teams-count" class="text-[10px] text-muted font-bold tabular-nums"></span>
+                    </div>
+
+                    <!-- Sort Controls -->
+                    <div id="stats-sort-controls" class="stats-scroll-row">
+                        <button type="button" data-sort="wins" class="stats-sort-btn stats-pill stats-pill-gold-active px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">برد مسابقه</button>
+                        <button type="button" data-sort="winRate" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">درصد برد</button>
+                        <button type="button" data-sort="setsWon" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">دست‌های برده</button>
+                        <button type="button" data-sort="avgPoints" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">میانگین امتیاز</button>
+                    </div>
+
+                    <div id="stats-leaderboard-list" class="space-y-2">
+                        <!-- Dynamic expandable team rows -->
+                    </div>
+                </section>
+
+                <!-- 3. Fun Facts & Records -->
+                <section class="space-y-2.5">
+                    <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                        <svg class="icon text-accent" aria-hidden="true"><use href="#i-bolt"></use></svg>
+                        <span>فکت‌ها و رکوردها</span>
+                    </h3>
+                    <div id="stats-facts-list" class="space-y-2">
+                        <!-- Dynamic record cards -->
+                    </div>
+                </section>
+
+                <!-- 4. Head-to-Head Comparison -->
+                <section id="stats-h2h-section" class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-scale"></use></svg>
+                            <span>مقایسه رو در رو</span>
+                        </h3>
+                        <span id="stats-h2h-badge" class="badge-gold hidden text-[10px] font-bold px-2 py-0.5 rounded-full">داغ‌ترین رقابت</span>
+                    </div>
+
+                    <div class="surface rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <select id="h2h-select-1" class="stats-select" aria-label="انتخاب تیم اول"></select>
+                            <button id="btn-h2h-swap" type="button" class="btn-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0 active:scale-95" title="جابجایی تیم‌ها" aria-label="جابجایی تیم‌ها">
+                                <svg class="icon text-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
+                            </button>
+                            <select id="h2h-select-2" class="stats-select" aria-label="انتخاب تیم دوم"></select>
+                        </div>
+
+                        <div id="stats-h2h-body">
+                            <!-- Dynamic Head-to-Head comparison -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
         <!-- ================= HAMBURGER DRAWER: MATCH HISTORY ================= -->
         <div id="history-drawer-backdrop" class="modal-backdrop hidden fixed inset-0 backdrop-blur-sm z-40 transition-opacity"></div>
 
@@ -686,6 +998,17 @@
                 </div>
                 <button id="btn-close-drawer" type="button" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center active:scale-95" aria-label="بستن">
                     <svg class="icon" aria-hidden="true"><use href="#i-xmark"></use></svg>
+                </button>
+            </div>
+
+            <!-- Quick Stats Link in Drawer -->
+            <div class="px-3.5 pt-3 shrink-0">
+                <button id="btn-drawer-stats" type="button" class="btn-accent-soft w-full h-11 px-4 rounded-2xl text-xs font-bold flex items-center justify-between active:scale-[0.98]">
+                    <span class="flex items-center gap-2">
+                        <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                        <span>مشاهده آمار و رکوردها</span>
+                    </span>
+                    <svg class="icon text-xs" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
                 </button>
             </div>
 
@@ -942,6 +1265,15 @@
         let pendingWinningTeam = null; // 1 or 2 when target score modal triggers
         let pendingScore = 0;          // Score currently being built before pressing ثبت
         let entryMode = 'accumulator'; // 'accumulator' | 'keypad'
+        let currentView = 'home';      // 'home' | 'game' | 'stats'
+        let statsTimeFilter = 'all';   // 'all' | '7' | '30' | '90'
+        let statsTargetFilter = 'all'; // 'all' | number string
+        let statsSortBy = 'wins';      // 'wins' | 'winRate' | 'setsWon' | 'avgPoints'
+        let statsExpandedTeamKey = null;
+        let statsH2HTeamA = null;
+        let statsH2HTeamB = null;
+        let statsH2HIsCustom = false;
+        let lastComputedStats = null;
 
         function applyTheme(theme) {
             const resolved = theme === 'light' ? 'light' : 'dark';
@@ -1038,6 +1370,9 @@
                 console.error('Failed to save history', e);
             }
             renderHistoryDrawer();
+            if (currentView === 'stats') {
+                renderStatsView();
+            }
         }
 
         function saveRecentTeams() {
@@ -1391,18 +1726,29 @@
         function switchView(viewName) {
             const homeView = document.getElementById('view-home');
             const gameView = document.getElementById('view-game');
+            const statsView = document.getElementById('view-stats');
             const homeBtn = document.getElementById('btn-go-home');
 
+            homeView.classList.add('hidden');
+            gameView.classList.add('hidden');
+            if (statsView) statsView.classList.add('hidden');
+
             if (viewName === 'game' && activeGame) {
-                homeView.classList.add('hidden');
+                currentView = 'game';
                 gameView.classList.remove('hidden');
                 homeBtn.classList.remove('invisible');
                 renderGameBoard();
                 updatePendingScoreDisplay();
                 window.scrollTo(0, 0);
                 checkPendingWinState();
+            } else if (viewName === 'stats' && statsView) {
+                currentView = 'stats';
+                statsView.classList.remove('hidden');
+                homeBtn.classList.remove('invisible');
+                renderStatsView();
+                window.scrollTo(0, 0);
             } else {
-                gameView.classList.add('hidden');
+                currentView = 'home';
                 homeView.classList.remove('hidden');
                 homeBtn.classList.add('invisible');
                 window.scrollTo(0, 0);
@@ -1936,6 +2282,906 @@
         }
 
         /**************************************************************
+         * 7.5. STATISTICS COMPUTATION & RENDERING
+         **************************************************************/
+        function normalizeTeamNameKey(name) {
+            return String(name || '')
+                .replace(/[\u064A\u0649]/g, 'ی')
+                .replace(/\u0643/g, 'ک')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
+
+        function formatPersianDecimal(num, digits = 1) {
+            if (!Number.isFinite(num)) return toPersianNum(0);
+            const rounded = Number(num.toFixed(digits));
+            const str = String(rounded).replace('.', '٫');
+            return toPersianNum(str);
+        }
+
+        function formatSignedPersian(num) {
+            const val = Number(num) || 0;
+            if (val > 0) return `+${toPersianNum(val)}`;
+            if (val < 0) return `−${toPersianNum(Math.abs(val))}`;
+            return toPersianNum(0);
+        }
+
+        function getMatchTargetScore(item) {
+            const val = Number(item && item.targetScore);
+            return (Number.isInteger(val) && val > 0 && val <= MAX_TARGET_SCORE)
+                ? val
+                : DEFAULT_WINNING_SCORE;
+        }
+
+        function getAvailableTargetScores() {
+            const set = new Set();
+            for (const item of matchHistory) {
+                set.add(getMatchTargetScore(item));
+            }
+            return Array.from(set).sort((a, b) => a - b);
+        }
+
+        function filterMatchHistory(history, timeFilter, targetFilter) {
+            const now = Date.now();
+            const days = timeFilter !== 'all' ? Number(timeFilter) : null;
+            const cutoff = days && Number.isFinite(days) ? now - days * 86400000 : null;
+            const targetVal = targetFilter !== 'all' ? Number(targetFilter) : null;
+
+            return history.filter(item => {
+                if (!item || typeof item !== 'object') return false;
+                if (cutoff !== null) {
+                    const ts = Date.parse(item.date);
+                    if (Number.isNaN(ts) || ts < cutoff) return false;
+                }
+                if (targetVal !== null && Number.isInteger(targetVal)) {
+                    if (getMatchTargetScore(item) !== targetVal) return false;
+                }
+                return true;
+            });
+        }
+
+        function ensureTeamStat(map, key, displayName) {
+            if (!map.has(key)) {
+                map.set(key, {
+                    key,
+                    name: displayName,
+                    nameCounts: new Map(),
+                    matches: 0,
+                    wins: 0,
+                    draws: 0,
+                    losses: 0,
+                    setsWon: 0,
+                    setsLost: 0,
+                    handsPlayed: 0,
+                    handsWon: 0,
+                    pointsFor: 0,
+                    pointsAgainst: 0,
+                    maxHandScore: 0,
+                    currentStreak: 0,
+                    longestStreak: 0,
+                    winRate: 0,
+                    pointDiff: 0,
+                    avgPointsPerHand: 0
+                });
+            }
+            const stat = map.get(key);
+            const cleanDisplay = String(displayName || '').replace(/\s+/g, ' ').trim();
+            if (cleanDisplay) {
+                const count = (stat.nameCounts.get(cleanDisplay) || 0) + 1;
+                stat.nameCounts.set(cleanDisplay, count);
+                // Keep the most frequently used spelling for display
+                let bestName = stat.name;
+                let bestCount = stat.nameCounts.get(bestName) || 0;
+                if (count >= bestCount) {
+                    stat.name = cleanDisplay;
+                }
+            }
+            return stat;
+        }
+
+        function computeStats(history, timeFilter, targetFilter) {
+            const filtered = filterMatchHistory(history, timeFilter, targetFilter);
+            const chronological = [...filtered].sort((a, b) => (Date.parse(a.date) || 0) - (Date.parse(b.date) || 0));
+
+            const teamsMap = new Map();
+            const rivalriesMap = new Map();
+
+            let totalHands = 0;
+            let totalPoints = 0;
+
+            let highestHand = null;
+            let biggestBlowout = null;
+            let closestHand = null;
+            let highestScoringMatch = null;
+
+            for (const item of chronological) {
+                const rawName1 = String(item.team1Name || 'تیم ۱').replace(/\s+/g, ' ').trim() || 'تیم ۱';
+                const rawName2 = String(item.team2Name || 'تیم ۲').replace(/\s+/g, ' ').trim() || 'تیم ۲';
+                const key1 = normalizeTeamNameKey(rawName1) || 'تیم ۱';
+                const key2 = normalizeTeamNameKey(rawName2) || 'تیم ۲';
+                const sets1 = Number.isFinite(Number(item.sets1)) ? Number(item.sets1) : 0;
+                const sets2 = Number.isFinite(Number(item.sets2)) ? Number(item.sets2) : 0;
+                const isSelfMatch = key1 === key2;
+
+                const t1 = ensureTeamStat(teamsMap, key1, rawName1);
+                const t2 = isSelfMatch ? t1 : ensureTeamStat(teamsMap, key2, rawName2);
+
+                const matchDateTs = Date.parse(item.date) || 0;
+
+                // Match-level stats
+                if (!isSelfMatch) {
+                    t1.matches += 1;
+                    t2.matches += 1;
+                    t1.setsWon += sets1;
+                    t1.setsLost += sets2;
+                    t2.setsWon += sets2;
+                    t2.setsLost += sets1;
+
+                    if (sets1 > sets2) {
+                        t1.wins += 1;
+                        t2.losses += 1;
+                        t1.currentStreak += 1;
+                        if (t1.currentStreak > t1.longestStreak) t1.longestStreak = t1.currentStreak;
+                        t2.currentStreak = 0;
+                    } else if (sets2 > sets1) {
+                        t2.wins += 1;
+                        t1.losses += 1;
+                        t2.currentStreak += 1;
+                        if (t2.currentStreak > t2.longestStreak) t2.longestStreak = t2.currentStreak;
+                        t1.currentStreak = 0;
+                    } else {
+                        t1.draws += 1;
+                        t2.draws += 1;
+                        t1.currentStreak = 0;
+                        t2.currentStreak = 0;
+                    }
+                } else {
+                    t1.matches += 1;
+                    t1.draws += 1;
+                    t1.currentStreak = 0;
+                }
+
+                // Rivalry (Head-to-Head) stats
+                let rivalry = null;
+                let key1IsA = true;
+                if (!isSelfMatch) {
+                    const pairKeys = [key1, key2].sort();
+                    const rKey = `${pairKeys[0]}\u0000${pairKeys[1]}`;
+                    key1IsA = key1 === pairKeys[0];
+                    if (!rivalriesMap.has(rKey)) {
+                        rivalriesMap.set(rKey, {
+                            keyA: pairKeys[0],
+                            keyB: pairKeys[1],
+                            matches: 0,
+                            winsA: 0,
+                            winsB: 0,
+                            draws: 0,
+                            setsA: 0,
+                            setsB: 0,
+                            handsA: 0,
+                            handsB: 0,
+                            handsPlayed: 0,
+                            pointsA: 0,
+                            pointsB: 0,
+                            lastDateTs: 0
+                        });
+                    }
+                    rivalry = rivalriesMap.get(rKey);
+                    rivalry.matches += 1;
+                    if (matchDateTs >= rivalry.lastDateTs) rivalry.lastDateTs = matchDateTs;
+                    if (key1IsA) {
+                        rivalry.setsA += sets1;
+                        rivalry.setsB += sets2;
+                        if (sets1 > sets2) rivalry.winsA += 1;
+                        else if (sets2 > sets1) rivalry.winsB += 1;
+                        else rivalry.draws += 1;
+                    } else {
+                        rivalry.setsB += sets1;
+                        rivalry.setsA += sets2;
+                        if (sets1 > sets2) rivalry.winsB += 1;
+                        else if (sets2 > sets1) rivalry.winsA += 1;
+                        else rivalry.draws += 1;
+                    }
+                }
+
+                // Hand-level stats (strictly ignore partial hands!)
+                const hands = Array.isArray(item.pastHands) ? item.pastHands : [];
+                let matchCompletedPoints = 0;
+                let matchCompletedHands = 0;
+
+                for (const h of hands) {
+                    if (!h || typeof h !== 'object' || h.partial === true) continue;
+                    const s1 = Number(h.s1);
+                    const s2 = Number(h.s2);
+                    if (!Number.isFinite(s1) || !Number.isFinite(s2)) continue;
+
+                    totalHands += 1;
+                    totalPoints += s1 + s2;
+                    matchCompletedPoints += s1 + s2;
+                    matchCompletedHands += 1;
+
+                    if (!isSelfMatch) {
+                        t1.handsPlayed += 1;
+                        t2.handsPlayed += 1;
+                        t1.pointsFor += s1;
+                        t1.pointsAgainst += s2;
+                        t2.pointsFor += s2;
+                        t2.pointsAgainst += s1;
+
+                        if (s1 > t1.maxHandScore) t1.maxHandScore = s1;
+                        if (s2 > t2.maxHandScore) t2.maxHandScore = s2;
+
+                        const handWinner = Number(h.winner);
+                        if (handWinner === 1 || (handWinner !== 2 && s1 > s2)) {
+                            t1.handsWon += 1;
+                            if (rivalry) {
+                                if (key1IsA) rivalry.handsA += 1;
+                                else rivalry.handsB += 1;
+                            }
+                        } else if (handWinner === 2 || (handWinner !== 1 && s2 > s1)) {
+                            t2.handsWon += 1;
+                            if (rivalry) {
+                                if (key1IsA) rivalry.handsB += 1;
+                                else rivalry.handsA += 1;
+                            }
+                        }
+
+                        if (rivalry) {
+                            rivalry.handsPlayed += 1;
+                            if (key1IsA) {
+                                rivalry.pointsA += s1;
+                                rivalry.pointsB += s2;
+                            } else {
+                                rivalry.pointsB += s1;
+                                rivalry.pointsA += s2;
+                            }
+                        }
+                    }
+
+                    // Record: Highest single-hand score
+                    if (!highestHand || s1 > highestHand.score) {
+                        highestHand = {
+                            score: s1,
+                            teamKey: key1,
+                            teamName: rawName1,
+                            opponentName: rawName2,
+                            opponentScore: s2,
+                            date: item.date
+                        };
+                    }
+                    if (s2 > highestHand.score) {
+                        highestHand = {
+                            score: s2,
+                            teamKey: key2,
+                            teamName: rawName2,
+                            opponentName: rawName1,
+                            opponentScore: s1,
+                            date: item.date
+                        };
+                    }
+
+                    // Record: Biggest blowout & Closest completed hand
+                    const margin = Math.abs(s1 - s2);
+                    const winnerIs1 = s1 >= s2;
+                    const handInfo = {
+                        margin,
+                        winScore: winnerIs1 ? s1 : s2,
+                        loseScore: winnerIs1 ? s2 : s1,
+                        winnerName: winnerIs1 ? rawName1 : rawName2,
+                        loserName: winnerIs1 ? rawName2 : rawName1,
+                        date: item.date
+                    };
+                    if (!biggestBlowout || margin > biggestBlowout.margin) {
+                        biggestBlowout = handInfo;
+                    }
+                    if (margin > 0 && (!closestHand || margin < closestHand.margin)) {
+                        closestHand = handInfo;
+                    }
+                }
+
+                if (matchCompletedHands > 0) {
+                    if (!highestScoringMatch || matchCompletedPoints > highestScoringMatch.totalPoints) {
+                        highestScoringMatch = {
+                            totalPoints: matchCompletedPoints,
+                            handsCount: matchCompletedHands,
+                            team1Name: rawName1,
+                            team2Name: rawName2,
+                            sets1,
+                            sets2,
+                            date: item.date
+                        };
+                    }
+                }
+            }
+
+            // Finalize derived team metrics
+            const teams = Array.from(teamsMap.values()).map(t => {
+                t.winRate = t.matches > 0 ? Math.round((t.wins / t.matches) * 100) : 0;
+                t.pointDiff = t.pointsFor - t.pointsAgainst;
+                t.avgPointsPerHand = t.handsPlayed > 0 ? t.pointsFor / t.handsPlayed : 0;
+                return t;
+            });
+
+            // Record: Longest win streak
+            let longestStreak = null;
+            for (const t of teams) {
+                if (t.longestStreak > 0) {
+                    if (!longestStreak || t.longestStreak > longestStreak.streak || (t.longestStreak === longestStreak.streak && t.wins > longestStreak.wins)) {
+                        longestStreak = {
+                            streak: t.longestStreak,
+                            teamName: t.name,
+                            wins: t.wins
+                        };
+                    }
+                }
+            }
+
+            // Find top rivalry (most matches played, tie-break by most recent)
+            let topRivalry = null;
+            for (const r of rivalriesMap.values()) {
+                if (!topRivalry || r.matches > topRivalry.matches || (r.matches === topRivalry.matches && r.lastDateTs > topRivalry.lastDateTs)) {
+                    topRivalry = r;
+                }
+            }
+
+            // Default top team uses the standard ranking (wins -> winRate -> setsWon -> pointDiff)
+            const defaultRanked = sortLeaderboard(teams, 'wins');
+
+            return {
+                totalMatches: filtered.length,
+                totalHands,
+                totalPoints,
+                topTeam: defaultRanked.length > 0 ? defaultRanked[0] : null,
+                teams,
+                teamsMap,
+                rivalriesMap,
+                topRivalry,
+                records: {
+                    highestHand,
+                    biggestBlowout,
+                    closestHand,
+                    longestStreak,
+                    highestScoringMatch
+                }
+            };
+        }
+
+        function sortLeaderboard(teams, sortBy) {
+            const copy = [...teams];
+            copy.sort((a, b) => {
+                if (sortBy === 'winRate') {
+                    if (b.winRate !== a.winRate) return b.winRate - a.winRate;
+                    if (b.wins !== a.wins) return b.wins - a.wins;
+                    if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
+                    if (b.pointDiff !== a.pointDiff) return b.pointDiff - a.pointDiff;
+                } else if (sortBy === 'setsWon') {
+                    if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
+                    if (b.wins !== a.wins) return b.wins - a.wins;
+                    if (b.winRate !== a.winRate) return b.winRate - a.winRate;
+                    if (b.pointDiff !== a.pointDiff) return b.pointDiff - a.pointDiff;
+                } else if (sortBy === 'avgPoints') {
+                    if (Math.abs(b.avgPointsPerHand - a.avgPointsPerHand) > 0.001) return b.avgPointsPerHand - a.avgPointsPerHand;
+                    if (b.handsPlayed !== a.handsPlayed) return b.handsPlayed - a.handsPlayed;
+                    if (b.wins !== a.wins) return b.wins - a.wins;
+                } else {
+                    // Default: match wins -> winRate -> setsWon -> pointDiff
+                    if (b.wins !== a.wins) return b.wins - a.wins;
+                    if (b.winRate !== a.winRate) return b.winRate - a.winRate;
+                    if (b.setsWon !== a.setsWon) return b.setsWon - a.setsWon;
+                    if (b.pointDiff !== a.pointDiff) return b.pointDiff - a.pointDiff;
+                }
+                return b.matches - a.matches;
+            });
+            return copy;
+        }
+
+        function getBestOpponentForTeam(teamKey, stats) {
+            let bestKey = null;
+            let bestMatches = -1;
+            let bestLastTs = -1;
+            for (const r of stats.rivalriesMap.values()) {
+                let opp = null;
+                if (r.keyA === teamKey) opp = r.keyB;
+                else if (r.keyB === teamKey) opp = r.keyA;
+                if (!opp) continue;
+                if (r.matches > bestMatches || (r.matches === bestMatches && r.lastDateTs > bestLastTs)) {
+                    bestMatches = r.matches;
+                    bestLastTs = r.lastDateTs;
+                    bestKey = opp;
+                }
+            }
+            if (!bestKey) {
+                const other = stats.teams.find(t => t.key !== teamKey);
+                return other ? other.key : null;
+            }
+            return bestKey;
+        }
+
+        function renderStatsFilterControls() {
+            // Time filter buttons
+            document.querySelectorAll('.stats-time-btn').forEach(btn => {
+                const val = btn.getAttribute('data-time-filter');
+                const isActive = val === statsTimeFilter;
+                btn.className = isActive
+                    ? 'stats-time-btn stats-pill stats-pill-active px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95'
+                    : 'stats-time-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95';
+            });
+
+            // Target score filter buttons (dynamic from history)
+            const targetContainer = document.getElementById('stats-target-filters');
+            if (targetContainer) {
+                const targets = getAvailableTargetScores();
+                if (statsTargetFilter !== 'all' && !targets.includes(Number(statsTargetFilter))) {
+                    statsTargetFilter = 'all';
+                }
+                const pills = [
+                    { value: 'all', label: 'همه' },
+                    ...targets.map(t => ({ value: String(t), label: `تا ${toPersianNum(t)}` }))
+                ];
+                targetContainer.innerHTML = pills.map(p => {
+                    const isActive = p.value === statsTargetFilter;
+                    const cls = isActive
+                        ? 'stats-target-btn stats-pill stats-pill-active px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 tabular-nums'
+                        : 'stats-target-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 tabular-nums';
+                    return `<button type="button" data-target-filter="${p.value}" class="${cls}">${p.label}</button>`;
+                }).join('');
+
+                targetContainer.querySelectorAll('.stats-target-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        statsTargetFilter = btn.getAttribute('data-target-filter') || 'all';
+                        statsExpandedTeamKey = null;
+                        statsH2HIsCustom = false;
+                        renderStatsView();
+                    });
+                });
+            }
+
+            // Sort buttons
+            document.querySelectorAll('.stats-sort-btn').forEach(btn => {
+                const val = btn.getAttribute('data-sort');
+                const isActive = val === statsSortBy;
+                btn.className = isActive
+                    ? 'stats-sort-btn stats-pill stats-pill-gold-active px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95'
+                    : 'stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95';
+            });
+
+            // Reset button visibility
+            const hasActiveFilter = statsTimeFilter !== 'all' || statsTargetFilter !== 'all';
+            const resetBtn = document.getElementById('btn-stats-reset-filters');
+            if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilter);
+        }
+
+        function renderStatsKPIs(stats) {
+            const grid = document.getElementById('stats-kpi-grid');
+            if (!grid) return;
+            const topName = stats.topTeam ? escapeHtml(stats.topTeam.name) : '—';
+            const topMeta = stats.topTeam
+                ? `${toPersianNum(stats.topTeam.wins)} برد از ${toPersianNum(stats.topTeam.matches)} بازی`
+                : 'بدون داده';
+
+            grid.innerHTML = `
+                <div class="stats-kpi-card">
+                    <span class="text-[10px] text-muted font-bold">کل بازی‌ها</span>
+                    <span class="text-main text-2xl font-black tabular-nums leading-tight">${toPersianNum(stats.totalMatches)}</span>
+                    <span class="text-[10px] text-accent font-semibold tabular-nums">${toPersianNum(stats.teams.length)} تیم فعال</span>
+                </div>
+                <div class="stats-kpi-card">
+                    <span class="text-[10px] text-muted font-bold">دست‌های کامل</span>
+                    <span class="text-main text-2xl font-black tabular-nums leading-tight">${toPersianNum(stats.totalHands)}</span>
+                    <span class="text-[10px] text-muted font-semibold">بدون دست‌های ناتمام</span>
+                </div>
+                <div class="stats-kpi-card">
+                    <span class="text-[10px] text-muted font-bold">مجموع امتیاز ثبت‌شده</span>
+                    <span class="text-main text-2xl font-black tabular-nums leading-tight">${toPersianNum(stats.totalPoints)}</span>
+                    <span class="text-[10px] text-muted font-semibold tabular-nums">${stats.totalHands > 0 ? `میانگین ${formatPersianDecimal(stats.totalPoints / stats.totalHands)} در دست` : '—'}</span>
+                </div>
+                <div class="stats-kpi-card">
+                    <span class="text-[10px] text-muted font-bold flex items-center gap-1">
+                        <svg class="icon text-gold text-xs" aria-hidden="true"><use href="#i-crown"></use></svg>
+                        <span>تیم صدرنشین</span>
+                    </span>
+                    <span class="text-gold text-lg font-black truncate leading-tight">${topName}</span>
+                    <span class="text-[10px] text-sub font-semibold tabular-nums">${topMeta}</span>
+                </div>
+            `;
+        }
+
+        function renderStatsLeaderboard(stats) {
+            const listEl = document.getElementById('stats-leaderboard-list');
+            const countEl = document.getElementById('stats-teams-count');
+            if (!listEl) return;
+
+            const ranked = sortLeaderboard(stats.teams, statsSortBy);
+            if (countEl) countEl.textContent = `${toPersianNum(ranked.length)} تیم`;
+
+            if (ranked.length === 0) {
+                listEl.innerHTML = '<div class="surface rounded-2xl p-4 text-center text-xs text-muted">تیمی برای نمایش وجود ندارد.</div>';
+                return;
+            }
+
+            listEl.innerHTML = ranked.map((t, index) => {
+                const rank = index + 1;
+                const rankClass = rank === 1 ? 'stats-rank-1' : (rank === 2 ? 'stats-rank-2' : (rank === 3 ? 'stats-rank-3' : 'stats-rank-other'));
+                const isOpen = statsExpandedTeamKey === t.key;
+                const safeName = escapeHtml(t.name);
+                const safeKey = escapeHtml(t.key);
+
+                let primaryMetric = `${toPersianNum(t.wins)} برد`;
+                let secondaryMetric = `${toPersianNum(t.winRate)}٪`;
+                if (statsSortBy === 'winRate') {
+                    primaryMetric = `${toPersianNum(t.winRate)}٪`;
+                    secondaryMetric = `${toPersianNum(t.wins)} برد`;
+                } else if (statsSortBy === 'setsWon') {
+                    primaryMetric = `${toPersianNum(t.setsWon)} دست`;
+                    secondaryMetric = `${toPersianNum(t.wins)} برد`;
+                } else if (statsSortBy === 'avgPoints') {
+                    primaryMetric = `${formatPersianDecimal(t.avgPointsPerHand)}`;
+                    secondaryMetric = 'میانگین/دست';
+                }
+
+                const canCompare = ranked.length >= 2;
+                return `
+                    <div class="stats-leader-row ${isOpen ? 'is-open' : ''}">
+                        <button type="button" class="stats-leader-trigger" data-team-key="${safeKey}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                            <span class="stats-rank-badge ${rankClass} tabular-nums">${toPersianNum(rank)}</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-main font-extrabold text-sm truncate">${safeName}</span>
+                                    <span class="text-gold font-black text-sm tabular-nums shrink-0">${primaryMetric}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 mt-1 text-[10px] text-muted tabular-nums">
+                                    <span>${toPersianNum(t.wins)} برد • ${toPersianNum(t.draws)} مساوی • ${toPersianNum(t.losses)} باخت</span>
+                                    <span class="font-bold text-sub shrink-0">${secondaryMetric}</span>
+                                </div>
+                                <div class="progress-track w-full h-1 rounded-full mt-1.5 overflow-hidden">
+                                    <div class="progress-fill h-full rounded-full" style="width: ${t.winRate}%"></div>
+                                </div>
+                            </div>
+                            <svg class="icon text-xs text-muted transition-transform ${isOpen ? 'rotate-180' : ''}" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        ${isOpen ? `
+                            <div class="stats-leader-detail space-y-2.5">
+                                <div class="stats-detail-grid text-[11px]">
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">دست‌های برده</span>
+                                        <span class="text-main font-extrabold tabular-nums">${toPersianNum(t.setsWon)}</span>
+                                    </div>
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">میانگین/دست</span>
+                                        <span class="text-main font-extrabold tabular-nums">${t.handsPlayed > 0 ? formatPersianDecimal(t.avgPointsPerHand) : '—'}</span>
+                                    </div>
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">بیشترین یک دست</span>
+                                        <span class="text-accent font-extrabold tabular-nums">${t.handsPlayed > 0 ? toPersianNum(t.maxHandScore) : '—'}</span>
+                                    </div>
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">بهترین نوار برد</span>
+                                        <span class="text-gold font-extrabold tabular-nums">${toPersianNum(t.longestStreak)}</span>
+                                    </div>
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">تفاضل امتیاز</span>
+                                        <span class="font-extrabold tabular-nums ${t.pointDiff >= 0 ? 'text-accent' : 'text-danger'}">${t.handsPlayed > 0 ? formatSignedPersian(t.pointDiff) : '—'}</span>
+                                    </div>
+                                    <div class="stats-detail-cell">
+                                        <span class="text-muted">تعداد بازی</span>
+                                        <span class="text-main font-extrabold tabular-nums">${toPersianNum(t.matches)}</span>
+                                    </div>
+                                </div>
+                                ${canCompare ? `
+                                    <button type="button" class="stats-quick-h2h-btn btn-accent-soft w-full h-10 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98]" data-team-key="${safeKey}">
+                                        <svg class="icon text-xs" aria-hidden="true"><use href="#i-scale"></use></svg>
+                                        <span>مقایسه رو در رو با حریف</span>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('.stats-leader-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-team-key');
+                    statsExpandedTeamKey = statsExpandedTeamKey === key ? null : key;
+                    renderStatsLeaderboard(stats);
+                });
+            });
+
+            listEl.querySelectorAll('.stats-quick-h2h-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const keyA = btn.getAttribute('data-team-key');
+                    const keyB = getBestOpponentForTeam(keyA, stats);
+                    if (keyA && keyB) {
+                        statsH2HTeamA = keyA;
+                        statsH2HTeamB = keyB;
+                        statsH2HIsCustom = true;
+                        renderStatsHeadToHead(stats);
+                        const h2hSection = document.getElementById('stats-h2h-section');
+                        if (h2hSection) h2hSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        function renderStatsFacts(stats) {
+            const listEl = document.getElementById('stats-facts-list');
+            if (!listEl) return;
+            const { highestHand, biggestBlowout, closestHand, longestStreak, highestScoringMatch } = stats.records;
+            const cards = [];
+
+            if (highestHand) {
+                cards.push(`
+                    <div class="stats-fact-card">
+                        <div class="stats-fact-icon badge-gold">
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-crown"></use></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-muted font-bold">بیشترین امتیاز در یک دست</span>
+                                <span class="text-gold font-black text-lg tabular-nums leading-none">${toPersianNum(highestHand.score)}</span>
+                            </div>
+                            <p class="text-main text-xs font-bold mt-1 truncate">${escapeHtml(highestHand.teamName)} مقابل ${escapeHtml(highestHand.opponentName)} (${toPersianNum(highestHand.score)} − ${toPersianNum(highestHand.opponentScore)})</p>
+                            <span class="text-[10px] text-muted">${escapeHtml(formatPersianDate(highestHand.date))}</span>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (biggestBlowout) {
+                cards.push(`
+                    <div class="stats-fact-card">
+                        <div class="stats-fact-icon badge-accent">
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-bolt"></use></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-muted font-bold">قاطع‌ترین برد یک دست</span>
+                                <span class="text-accent font-black text-base tabular-nums leading-none">+${toPersianNum(biggestBlowout.margin)} اختلاف</span>
+                            </div>
+                            <p class="text-main text-xs font-bold mt-1 truncate">${escapeHtml(biggestBlowout.winnerName)} (${toPersianNum(biggestBlowout.winScore)}) — (${toPersianNum(biggestBlowout.loseScore)}) ${escapeHtml(biggestBlowout.loserName)}</p>
+                            <span class="text-[10px] text-muted">${escapeHtml(formatPersianDate(biggestBlowout.date))}</span>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (closestHand) {
+                cards.push(`
+                    <div class="stats-fact-card">
+                        <div class="stats-fact-icon btn-neutral">
+                            <svg class="icon text-base text-sub" aria-hidden="true"><use href="#i-scale"></use></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-muted font-bold">نزدیک‌ترین دست پایان‌یافته</span>
+                                <span class="text-main font-black text-base tabular-nums leading-none">${toPersianNum(closestHand.margin)} اختلاف</span>
+                            </div>
+                            <p class="text-main text-xs font-bold mt-1 truncate">${escapeHtml(closestHand.winnerName)} (${toPersianNum(closestHand.winScore)}) — (${toPersianNum(closestHand.loseScore)}) ${escapeHtml(closestHand.loserName)}</p>
+                            <span class="text-[10px] text-muted">${escapeHtml(formatPersianDate(closestHand.date))}</span>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (longestStreak) {
+                cards.push(`
+                    <div class="stats-fact-card">
+                        <div class="stats-fact-icon btn-danger-soft">
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-fire"></use></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-muted font-bold">طولانی‌ترین نوار برد متوالی</span>
+                                <span class="text-danger font-black text-base tabular-nums leading-none">${toPersianNum(longestStreak.streak)} برد پیاپی</span>
+                            </div>
+                            <p class="text-main text-xs font-bold mt-1 truncate">رکورددار: ${escapeHtml(longestStreak.teamName)}</p>
+                            <span class="text-[10px] text-muted tabular-nums">مجموع کل بردها: ${toPersianNum(longestStreak.wins)}</span>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (highestScoringMatch) {
+                cards.push(`
+                    <div class="stats-fact-card">
+                        <div class="stats-fact-icon badge-gold">
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-trophy"></use></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-muted font-bold">پرامتیازترین بازی</span>
+                                <span class="text-gold font-black text-base tabular-nums leading-none">${toPersianNum(highestScoringMatch.totalPoints)} امتیاز</span>
+                            </div>
+                            <p class="text-main text-xs font-bold mt-1 truncate">${escapeHtml(highestScoringMatch.team1Name)} (${toPersianNum(highestScoringMatch.sets1)}) — (${toPersianNum(highestScoringMatch.sets2)}) ${escapeHtml(highestScoringMatch.team2Name)}</p>
+                            <span class="text-[10px] text-muted tabular-nums">${toPersianNum(highestScoringMatch.handsCount)} دست کامل • ${escapeHtml(formatPersianDate(highestScoringMatch.date))}</span>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (cards.length === 0) {
+                listEl.innerHTML = '<div class="surface rounded-2xl p-4 text-center text-xs text-muted">هنوز دست کاملی برای ثبت رکوردها وجود ندارد.</div>';
+            } else {
+                listEl.innerHTML = cards.join('');
+            }
+        }
+
+        function renderStatsHeadToHead(stats) {
+            const section = document.getElementById('stats-h2h-section');
+            const select1 = document.getElementById('h2h-select-1');
+            const select2 = document.getElementById('h2h-select-2');
+            const body = document.getElementById('stats-h2h-body');
+            const badge = document.getElementById('stats-h2h-badge');
+            if (!section || !select1 || !select2 || !body || !badge) return;
+
+            if (stats.teams.length < 2) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const sortedTeams = sortLeaderboard(stats.teams, 'wins');
+            const validKeys = new Set(sortedTeams.map(t => t.key));
+
+            if (!statsH2HIsCustom || !validKeys.has(statsH2HTeamA) || !validKeys.has(statsH2HTeamB) || statsH2HTeamA === statsH2HTeamB) {
+                if (stats.topRivalry) {
+                    statsH2HTeamA = stats.topRivalry.keyA;
+                    statsH2HTeamB = stats.topRivalry.keyB;
+                } else {
+                    statsH2HTeamA = sortedTeams[0].key;
+                    statsH2HTeamB = sortedTeams[1].key;
+                }
+                statsH2HIsCustom = false;
+            }
+
+            const optionsHtml = sortedTeams.map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(t.name)}</option>`).join('');
+            select1.innerHTML = optionsHtml;
+            select2.innerHTML = optionsHtml;
+            select1.value = statsH2HTeamA;
+            select2.value = statsH2HTeamB;
+
+            const isTopRivalry = Boolean(
+                stats.topRivalry &&
+                ((stats.topRivalry.keyA === statsH2HTeamA && stats.topRivalry.keyB === statsH2HTeamB) ||
+                 (stats.topRivalry.keyA === statsH2HTeamB && stats.topRivalry.keyB === statsH2HTeamA))
+            );
+            badge.classList.toggle('hidden', !isTopRivalry);
+
+            const teamA = stats.teamsMap.get(statsH2HTeamA);
+            const teamB = stats.teamsMap.get(statsH2HTeamB);
+            if (!teamA || !teamB || statsH2HTeamA === statsH2HTeamB) {
+                body.innerHTML = '<p class="text-xs text-muted text-center py-3">دو تیم متفاوت را برای مقایسه انتخاب کنید.</p>';
+                return;
+            }
+
+            const pairKeys = [statsH2HTeamA, statsH2HTeamB].sort();
+            const rKey = `${pairKeys[0]}\u0000${pairKeys[1]}`;
+            const rawR = stats.rivalriesMap.get(rKey);
+
+            if (!rawR || rawR.matches === 0) {
+                body.innerHTML = `<p class="text-xs text-muted text-center py-4">بین <strong class="text-main">${escapeHtml(teamA.name)}</strong> و <strong class="text-main">${escapeHtml(teamB.name)}</strong> هنوز بازی مستقیمی در این بازه ثبت نشده است.</p>`;
+                return;
+            }
+
+            const aIsFirst = statsH2HTeamA === rawR.keyA;
+            const winsA = aIsFirst ? rawR.winsA : rawR.winsB;
+            const winsB = aIsFirst ? rawR.winsB : rawR.winsA;
+            const setsA = aIsFirst ? rawR.setsA : rawR.setsB;
+            const setsB = aIsFirst ? rawR.setsB : rawR.setsA;
+            const handsA = aIsFirst ? rawR.handsA : rawR.handsB;
+            const handsB = aIsFirst ? rawR.handsB : rawR.handsA;
+            const pointsA = aIsFirst ? rawR.pointsA : rawR.pointsB;
+            const pointsB = aIsFirst ? rawR.pointsB : rawR.pointsA;
+            const pctA = Math.round((winsA / rawR.matches) * 100);
+            const pctDraw = Math.round((rawR.draws / rawR.matches) * 100);
+            const pctB = Math.max(0, 100 - pctA - pctDraw);
+            const avgA = rawR.handsPlayed > 0 ? formatPersianDecimal(pointsA / rawR.handsPlayed) : '—';
+            const avgB = rawR.handsPlayed > 0 ? formatPersianDecimal(pointsB / rawR.handsPlayed) : '—';
+
+            body.innerHTML = `
+                <div class="surface-2 rounded-xl p-3 space-y-2.5">
+                    <div class="grid grid-cols-3 items-center text-center">
+                        <div>
+                            <div class="text-accent text-2xl font-black tabular-nums">${toPersianNum(winsA)}</div>
+                            <div class="text-[11px] text-main font-bold truncate px-1">${escapeHtml(teamA.name)}</div>
+                        </div>
+                        <div class="space-y-0.5">
+                            <div class="text-[10px] text-muted font-bold">مجموع تقابل</div>
+                            <div class="text-main text-sm font-black tabular-nums">${toPersianNum(rawR.matches)} بازی</div>
+                            <div class="text-[10px] text-muted tabular-nums">${toPersianNum(rawR.draws)} مساوی</div>
+                        </div>
+                        <div>
+                            <div class="text-gold text-2xl font-black tabular-nums">${toPersianNum(winsB)}</div>
+                            <div class="text-[11px] text-main font-bold truncate px-1">${escapeHtml(teamB.name)}</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-h2h-bar">
+                        <div class="stats-h2h-bar-a" style="width: ${pctA}%"></div>
+                        <div class="stats-h2h-bar-draw" style="width: ${pctDraw}%"></div>
+                        <div class="stats-h2h-bar-b" style="width: ${pctB}%"></div>
+                    </div>
+
+                    <div class="space-y-1.5 pt-1 text-xs">
+                        <div class="flex items-center justify-between py-1 border-b border-hairline tabular-nums">
+                            <span class="font-extrabold text-accent">${toPersianNum(setsA)}</span>
+                            <span class="text-[11px] text-muted">دست‌های برده</span>
+                            <span class="font-extrabold text-gold">${toPersianNum(setsB)}</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 border-b border-hairline tabular-nums">
+                            <span class="font-extrabold text-accent">${toPersianNum(handsA)}</span>
+                            <span class="text-[11px] text-muted">دست‌های کامل برده</span>
+                            <span class="font-extrabold text-gold">${toPersianNum(handsB)}</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 border-b border-hairline tabular-nums">
+                            <span class="font-extrabold text-accent">${toPersianNum(pointsA)}</span>
+                            <span class="text-[11px] text-muted">مجموع امتیاز</span>
+                            <span class="font-extrabold text-gold">${toPersianNum(pointsB)}</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 tabular-nums">
+                            <span class="font-extrabold text-accent">${avgA}</span>
+                            <span class="text-[11px] text-muted">میانگین امتیاز در دست</span>
+                            <span class="font-extrabold text-gold">${avgB}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function resetStatsFilters() {
+            statsTimeFilter = 'all';
+            statsTargetFilter = 'all';
+            statsExpandedTeamKey = null;
+            statsH2HIsCustom = false;
+            renderStatsView();
+        }
+
+        function renderStatsView() {
+            renderStatsFilterControls();
+            const stats = computeStats(matchHistory, statsTimeFilter, statsTargetFilter);
+            lastComputedStats = stats;
+
+            const subtitleEl = document.getElementById('stats-subtitle');
+            const emptyState = document.getElementById('stats-empty-state');
+            const emptyTitle = document.getElementById('stats-empty-title');
+            const emptyDesc = document.getElementById('stats-empty-desc');
+            const emptyResetBtn = document.getElementById('btn-stats-empty-reset');
+            const contentEl = document.getElementById('stats-content');
+
+            if (subtitleEl) {
+                const hasFilter = statsTimeFilter !== 'all' || statsTargetFilter !== 'all';
+                subtitleEl.textContent = hasFilter
+                    ? `${toPersianNum(stats.totalMatches)} بازی مطابق فیلتر از ${toPersianNum(matchHistory.length)} بازی`
+                    : `بر اساس ${toPersianNum(matchHistory.length)} بازی ذخیره‌شده در تاریخچه`;
+            }
+
+            if (stats.totalMatches === 0) {
+                contentEl.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                if (matchHistory.length > 0) {
+                    emptyTitle.textContent = 'بازی‌ای مطابق این فیلتر پیدا نشد';
+                    emptyDesc.textContent = 'بازه زمانی یا سقف امتیاز را تغییر دهید تا بازی‌های دیگر نمایش داده شوند.';
+                    emptyResetBtn.classList.remove('hidden');
+                } else {
+                    emptyTitle.textContent = 'هنوز آماری ثبت نشده است';
+                    emptyDesc.textContent = 'پس از پایان بازی و ذخیره آن در تاریخچه، رتبه‌بندی تیم‌ها و رکوردها اینجا نمایش داده می‌شوند.';
+                    emptyResetBtn.classList.add('hidden');
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            contentEl.classList.remove('hidden');
+
+            renderStatsKPIs(stats);
+            renderStatsLeaderboard(stats);
+            renderStatsFacts(stats);
+            renderStatsHeadToHead(stats);
+        }
+
+        /**************************************************************
          * 8. EVENT LISTENERS INITIALIZATION
          **************************************************************/
         function initEvents() {
@@ -1951,7 +3197,49 @@
             document.getElementById('btn-home-continue').addEventListener('click', () => {
                 if (activeGame) switchView('game');
             });
+            document.getElementById('btn-home-stats').addEventListener('click', () => switchView('stats'));
             document.getElementById('btn-home-history').addEventListener('click', openDrawer);
+            document.getElementById('btn-drawer-stats').addEventListener('click', () => {
+                closeDrawer();
+                switchView('stats');
+            });
+
+            // Stats View Controls
+            document.querySelectorAll('.stats-time-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    statsTimeFilter = btn.getAttribute('data-time-filter') || 'all';
+                    statsExpandedTeamKey = null;
+                    statsH2HIsCustom = false;
+                    renderStatsView();
+                });
+            });
+            document.querySelectorAll('.stats-sort-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    statsSortBy = btn.getAttribute('data-sort') || 'wins';
+                    renderStatsFilterControls();
+                    if (lastComputedStats) renderStatsLeaderboard(lastComputedStats);
+                });
+            });
+            document.getElementById('btn-stats-reset-filters').addEventListener('click', resetStatsFilters);
+            document.getElementById('btn-stats-empty-reset').addEventListener('click', resetStatsFilters);
+            document.getElementById('btn-stats-empty-home').addEventListener('click', () => switchView('home'));
+            document.getElementById('h2h-select-1').addEventListener('change', (e) => {
+                statsH2HTeamA = e.target.value;
+                statsH2HIsCustom = true;
+                if (lastComputedStats) renderStatsHeadToHead(lastComputedStats);
+            });
+            document.getElementById('h2h-select-2').addEventListener('change', (e) => {
+                statsH2HTeamB = e.target.value;
+                statsH2HIsCustom = true;
+                if (lastComputedStats) renderStatsHeadToHead(lastComputedStats);
+            });
+            document.getElementById('btn-h2h-swap').addEventListener('click', () => {
+                const tmp = statsH2HTeamA;
+                statsH2HTeamA = statsH2HTeamB;
+                statsH2HTeamB = tmp;
+                statsH2HIsCustom = true;
+                if (lastComputedStats) renderStatsHeadToHead(lastComputedStats);
+            });
 
             // Setup / Edit Names Modal
             document.getElementById('btn-close-setup').addEventListener('click', closeSetupModal);

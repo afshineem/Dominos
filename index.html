@@ -1099,6 +1099,93 @@
                 padding: 1.75rem 2rem;
             }
         }
+
+        /* ============================================================
+         * GEMINI CAMERA DOMINO SCANNER STYLES
+         * ============================================================ */
+        .scan-preview-wrap {
+            position: relative;
+            width: 100%;
+            max-height: 11rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: var(--bg-surface-2);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scan-preview-img {
+            width: 100%;
+            max-height: 11rem;
+            object-fit: cover;
+            display: block;
+        }
+        .scan-spinner {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            border: 3px solid var(--border-strong);
+            border-top-color: var(--accent);
+            animation: scanSpin 0.8s linear infinite;
+        }
+        @keyframes scanSpin {
+            to { transform: rotate(360deg); }
+        }
+        .scan-tiles-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            max-height: 9.5rem;
+            overflow-y: auto;
+            padding: 0.15rem 0;
+        }
+        .domino-tile-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.45rem 0.3rem 0.35rem;
+            border-radius: 0.75rem;
+            background-color: var(--bg-surface-2);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+        .domino-tile-pips {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.45rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            direction: ltr;
+        }
+        .domino-tile-sep {
+            width: 1px;
+            height: 0.75rem;
+            background-color: var(--divider-line);
+        }
+        .domino-tile-remove {
+            width: 1.35rem;
+            height: 1.35rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .domino-tile-remove:hover {
+            background-color: var(--danger-soft);
+            color: var(--danger-text);
+        }
+        .scan-min-w-0 { min-width: 0; }
+        .scan-items-start { align-items: flex-start; }
+        .scan-items-baseline { align-items: baseline; }
+        .scan-stack-sm > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+        .scan-stack-lg > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col items-center">
@@ -1138,6 +1225,9 @@
         <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
         <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6l-3-7zM19 7l-3 7h6l-3-7zM8 21h8"/></symbol>
         <symbol id="i-swap" viewBox="0 0 24 24"><path d="m7 16-4-4 4-4M3 12h18M17 8l4 4-4 4"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5a2 2 0 0 0-2.8 0L6 20"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3l.7 1.8L21.5 5.5l-1.8.7L19 8l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
     </svg>
 
     <!-- App Container (Mobile First Wrapper) -->
@@ -1464,19 +1554,24 @@
                     </button>
                 </div>
 
-                <!-- Live Preview + Mode Toggle + Submit -->
+                <!-- Live Preview + Camera AI Scan + Mode Toggle + Submit -->
                 <div class="flex items-center gap-2">
-                    <div id="pending-score-display" class="pending-box flex-1 h-12 rounded-xl px-3.5 flex items-center justify-between">
-                        <span class="text-[11px] text-muted font-medium">امتیاز انتخابی</span>
-                        <span id="pending-score-value" class="text-2xl font-black text-muted tabular-nums leading-none">۰</span>
+                    <div id="pending-score-display" class="pending-box flex-1 scan-min-w-0 h-12 rounded-xl px-3 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-muted font-medium truncate">امتیاز انتخابی</span>
+                        <span id="pending-score-value" class="text-2xl font-black text-muted tabular-nums leading-none shrink-0">۰</span>
                     </div>
 
-                    <button id="btn-toggle-keypad" type="button" class="btn-neutral h-12 px-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0" title="باز کردن صفحه‌کلید عددی" aria-pressed="false">
+                    <button id="btn-open-domino-scan" type="button" class="btn-accent-soft h-12 px-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0" title="شمارش هوشمند مهره‌ها با دوربین (Gemini AI)" aria-label="شمارش هوشمند مهره‌ها با دوربین">
+                        <svg class="icon text-sm" aria-hidden="true"><use href="#i-camera"></use></svg>
+                        <span class="text-[9px] leading-none">دوربین</span>
+                    </button>
+
+                    <button id="btn-toggle-keypad" type="button" class="btn-neutral h-12 px-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0" title="باز کردن صفحه‌کلید عددی" aria-pressed="false">
                         <svg id="icon-toggle-keypad" class="icon text-sm" aria-hidden="true"><use href="#i-table-cells"></use></svg>
                         <span id="label-toggle-keypad" class="text-[9px] leading-none">عددی</span>
                     </button>
 
-                    <button id="btn-submit-score" type="button" disabled class="btn-primary h-12 px-5 rounded-xl font-black text-sm flex items-center gap-1.5 shadow-sm active:scale-95 shrink-0 disabled:opacity-35 disabled:pointer-events-none">
+                    <button id="btn-submit-score" type="button" disabled class="btn-primary h-12 px-4 rounded-xl font-black text-sm flex items-center gap-1.5 shadow-sm active:scale-95 shrink-0 disabled:opacity-35 disabled:pointer-events-none">
                         <span>ثبت</span>
                         <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
                     </button>
@@ -1876,6 +1971,138 @@
                 <div class="flex gap-2.5">
                     <button id="btn-confirm-yes" type="button" class="btn-danger-soft flex-1 h-11 rounded-2xl font-bold text-xs active:scale-95">تأیید</button>
                     <button id="btn-confirm-no" type="button" class="btn-neutral flex-1 h-11 rounded-2xl font-bold text-xs active:scale-95">لغو</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODAL 4: GEMINI AI CAMERA PIP COUNTER ================= -->
+        <div id="domino-scan-modal" class="modal-backdrop hidden fixed inset-0 z-50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="modal-card w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-3xl p-5 animate-pop scan-stack-lg">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 scan-min-w-0">
+                        <h3 class="text-main font-extrabold text-base flex items-center gap-1.5 truncate">
+                            <svg class="icon text-accent" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                            <span>شمارش هوشمند مهره‌ها</span>
+                        </h3>
+                        <span class="badge-accent text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">Gemini</span>
+                    </div>
+                    <button id="btn-close-scan-modal" type="button" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center active:scale-95 shrink-0" aria-label="بستن">
+                        <svg class="icon" aria-hidden="true"><use href="#i-xmark"></use></svg>
+                    </button>
+                </div>
+
+                <!-- Hidden Camera & Gallery File Inputs -->
+                <input id="input-domino-camera" type="file" accept="image/*" capture="environment" class="hidden">
+                <input id="input-domino-gallery" type="file" accept="image/*" class="hidden">
+
+                <!-- State 1: Idle / Choose Photo Source -->
+                <div id="scan-state-idle" class="space-y-3.5">
+                    <p class="text-xs text-sub leading-relaxed">
+                        از مهره‌های باقی‌مانده روی میز عکس بگیرید تا هوش مصنوعی Gemini نقاط همه مهره‌ها را بشمارد و جمع امتیاز را محاسبه کند.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btn-scan-take-photo" type="button" class="btn-primary h-12 px-3 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <svg class="icon text-base" aria-hidden="true"><use href="#i-camera"></use></svg>
+                            <span>عکس با دوربین</span>
+                        </button>
+                        <button id="btn-scan-pick-gallery" type="button" class="btn-neutral h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <svg class="icon text-base text-gold" aria-hidden="true"><use href="#i-image"></use></svg>
+                            <span>انتخاب از گالری</span>
+                        </button>
+                    </div>
+
+                    <div class="surface-2 rounded-2xl p-3 text-[11px] text-muted leading-relaxed">
+                        نکته: مهره‌ها را رو به بالا، با فاصله کم و در نور مناسب کنار هم بچینید. تصویر پس از شمارش ذخیره نمی‌شود.
+                    </div>
+                </div>
+
+                <!-- State 2: Loading / Analyzing with Gemini -->
+                <div id="scan-state-loading" class="hidden space-y-3.5 text-center">
+                    <div id="scan-loading-preview-wrap" class="scan-preview-wrap hidden">
+                        <img id="scan-loading-preview" class="scan-preview-img" alt="پیش‌نمایش عکس مهره‌ها">
+                    </div>
+                    <div class="py-3 flex flex-col items-center gap-2.5">
+                        <div class="scan-spinner" aria-hidden="true"></div>
+                        <p class="text-main text-xs font-extrabold">در حال تشخیص مهره‌ها و شمارش نقاط...</p>
+                        <p class="text-[11px] text-muted">تحلیل تصویر با مدل Gemini Helium</p>
+                    </div>
+                </div>
+
+                <!-- State 3: Error -->
+                <div id="scan-state-error" class="hidden space-y-3.5">
+                    <div class="btn-danger-soft rounded-2xl p-3.5 text-xs leading-relaxed">
+                        <div class="flex scan-items-start gap-2">
+                            <svg class="icon text-base mt-0.5 shrink-0" aria-hidden="true"><use href="#i-triangle-exclamation"></use></svg>
+                            <p id="scan-error-message" class="font-bold">خطا در تحلیل تصویر</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btn-scan-retry-camera" type="button" class="btn-primary h-11 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+                            <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>
+                            <span>تلاش با دوربین</span>
+                        </button>
+                        <button id="btn-scan-retry-gallery" type="button" class="btn-neutral h-11 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-image"></use></svg>
+                            <span>انتخاب عکس دیگر</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- State 4: Structured Result & Verification -->
+                <div id="scan-state-result" class="hidden space-y-3.5">
+                    <div id="scan-result-preview-wrap" class="scan-preview-wrap hidden">
+                        <img id="scan-result-preview" class="scan-preview-img" alt="عکس تحلیل‌شده مهره‌ها">
+                    </div>
+
+                    <!-- Total Score + Fine-Tune Controls -->
+                    <div class="surface-2 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="scan-result-tile-count" class="text-[11px] font-bold text-muted tabular-nums">۰ مهره تشخیص داده شد</span>
+                            <span id="scan-confidence-badge" class="badge-accent text-[10px] font-extrabold px-2 py-0.5 rounded-full">دقت بالا</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex scan-items-baseline gap-1.5">
+                                <span id="scan-result-total" class="text-main text-3xl font-black tabular-nums leading-none">۰</span>
+                                <span class="text-xs text-muted font-bold">امتیاز</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button id="btn-scan-adjust-minus" type="button" class="btn-gold-soft w-9 h-9 rounded-xl font-black text-sm active:scale-95 tabular-nums" title="کم کردن ۱ امتیاز">−۱</button>
+                                <button id="btn-scan-adjust-plus" type="button" class="btn-accent-soft w-9 h-9 rounded-xl font-black text-sm active:scale-95 tabular-nums" title="اضافه کردن ۱ امتیاز">+۱</button>
+                            </div>
+                        </div>
+
+                        <p id="scan-result-note" class="hidden text-[11px] text-sub leading-relaxed pt-1 border-t border-hairline"></p>
+                    </div>
+
+                    <!-- Per-Tile Interactive Breakdown -->
+                    <div id="scan-tiles-section" class="scan-stack-sm">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="text-sub font-bold">مهره‌های شناسایی‌شده</span>
+                            <span class="text-[10px] text-muted">برای حذف مهره اشتباه × بزنید</span>
+                        </div>
+                        <div id="scan-tiles-list" class="scan-tiles-grid"></div>
+                    </div>
+
+                    <!-- Apply Actions -->
+                    <div class="space-y-2 pt-1">
+                        <button id="btn-scan-submit-direct" type="button" class="btn-primary w-full h-12 px-4 rounded-2xl font-black text-xs flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none">
+                            <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                            <span id="label-scan-submit-direct">ثبت مستقیم امتیاز</span>
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btn-scan-apply-pending" type="button" class="btn-accent-soft h-11 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-35 disabled:pointer-events-none">
+                                <span>قرار در کادر امتیاز</span>
+                            </button>
+                            <button id="btn-scan-retake" type="button" class="btn-neutral h-11 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95">
+                                <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>
+                                <span>عکس جدید</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2407,12 +2634,12 @@
 
             valueEl.textContent = toPersianNum(pendingScore);
             if (pendingScore > 0) {
-                valueEl.className = 'text-2xl font-black text-accent tabular-nums leading-none';
-                boxEl.className = 'pending-box-active flex-1 h-12 rounded-xl px-3.5 flex items-center justify-between';
+                valueEl.className = 'text-2xl font-black text-accent tabular-nums leading-none shrink-0';
+                boxEl.className = 'pending-box-active flex-1 scan-min-w-0 h-12 rounded-xl px-3 flex items-center justify-between gap-2';
                 submitBtn.disabled = false;
             } else {
-                valueEl.className = 'text-2xl font-black text-muted tabular-nums leading-none';
-                boxEl.className = 'pending-box flex-1 h-12 rounded-xl px-3.5 flex items-center justify-between';
+                valueEl.className = 'text-2xl font-black text-muted tabular-nums leading-none shrink-0';
+                boxEl.className = 'pending-box flex-1 scan-min-w-0 h-12 rounded-xl px-3 flex items-center justify-between gap-2';
                 submitBtn.disabled = true;
             }
         }
@@ -2465,7 +2692,7 @@
                 padEl.classList.remove('hidden');
                 toggleBtn.setAttribute('aria-pressed', 'true');
                 toggleBtn.title = 'بازگشت به دکمه‌های سریع';
-                toggleBtn.className = 'btn-accent-soft h-12 px-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0';
+                toggleBtn.className = 'btn-accent-soft h-12 px-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0';
                 iconEl.firstElementChild.setAttribute('href', '#i-sliders');
                 labelEl.textContent = 'سریع';
             } else {
@@ -2473,7 +2700,7 @@
                 accEl.classList.remove('hidden');
                 toggleBtn.setAttribute('aria-pressed', 'false');
                 toggleBtn.title = 'باز کردن صفحه‌کلید عددی';
-                toggleBtn.className = 'btn-neutral h-12 px-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0';
+                toggleBtn.className = 'btn-neutral h-12 px-2.5 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 active:scale-95 shrink-0';
                 iconEl.firstElementChild.setAttribute('href', '#i-table-cells');
                 labelEl.textContent = 'عددی';
             }
@@ -4292,6 +4519,301 @@
         }
 
         /**************************************************************
+         * 7.5 GEMINI AI CAMERA DOMINO PIP COUNTER
+         **************************************************************/
+        const SCAN_MAX_IMAGE_EDGE = 1280;
+        const SCAN_JPEG_QUALITY = 0.84;
+
+        let scanTiles = [];
+        let scanManualOffset = 0;
+        let scanConfidence = 'medium';
+        let scanNoteFa = '';
+        let scanPreviewObjectUrl = null;
+        let scanAbortController = null;
+
+        function setScanModalState(state) {
+            const states = ['idle', 'loading', 'error', 'result'];
+            states.forEach((name) => {
+                const el = document.getElementById(`scan-state-${name}`);
+                if (el) el.classList.toggle('hidden', name !== state);
+            });
+        }
+
+        function revokeScanPreviewUrl() {
+            if (scanPreviewObjectUrl) {
+                URL.revokeObjectURL(scanPreviewObjectUrl);
+                scanPreviewObjectUrl = null;
+            }
+        }
+
+        function openDominoScanModal() {
+            if (!activeGame) return;
+            resetDominoScanState();
+            document.getElementById('domino-scan-modal').classList.remove('hidden');
+        }
+
+        function closeDominoScanModal() {
+            if (scanAbortController) {
+                scanAbortController.abort();
+                scanAbortController = null;
+            }
+            const modal = document.getElementById('domino-scan-modal');
+            if (document.activeElement && modal && modal.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+            if (modal) modal.classList.add('hidden');
+            revokeScanPreviewUrl();
+        }
+
+        function resetDominoScanState() {
+            if (scanAbortController) {
+                scanAbortController.abort();
+                scanAbortController = null;
+            }
+            scanTiles = [];
+            scanManualOffset = 0;
+            scanConfidence = 'medium';
+            scanNoteFa = '';
+            revokeScanPreviewUrl();
+            const loadingWrap = document.getElementById('scan-loading-preview-wrap');
+            const resultWrap = document.getElementById('scan-result-preview-wrap');
+            if (loadingWrap) loadingWrap.classList.add('hidden');
+            if (resultWrap) resultWrap.classList.add('hidden');
+            setScanModalState('idle');
+        }
+
+        function getScanComputedTotal() {
+            const tilesSum = scanTiles.reduce((acc, t) => acc + t.sideA + t.sideB, 0);
+            return Math.max(0, tilesSum + scanManualOffset);
+        }
+
+        function renderDominoScanResult() {
+            const total = getScanComputedTotal();
+            const totalEl = document.getElementById('scan-result-total');
+            const countEl = document.getElementById('scan-result-tile-count');
+            const confBadge = document.getElementById('scan-confidence-badge');
+            const noteEl = document.getElementById('scan-result-note');
+            const tilesSection = document.getElementById('scan-tiles-section');
+            const tilesList = document.getElementById('scan-tiles-list');
+            const directBtn = document.getElementById('btn-scan-submit-direct');
+            const directLabel = document.getElementById('label-scan-submit-direct');
+            const applyBtn = document.getElementById('btn-scan-apply-pending');
+
+            if (totalEl) totalEl.textContent = toPersianNum(total);
+            if (countEl) {
+                const offsetLabel = scanManualOffset !== 0
+                    ? ` (اصلاح دستی ${scanManualOffset > 0 ? '+' : '−'}${toPersianNum(Math.abs(scanManualOffset))})`
+                    : '';
+                countEl.textContent = `${toPersianNum(scanTiles.length)} مهره تشخیص داده شد${offsetLabel}`;
+            }
+
+            if (confBadge) {
+                if (scanConfidence === 'high') {
+                    confBadge.textContent = 'دقت بالا';
+                    confBadge.className = 'badge-accent text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+                } else if (scanConfidence === 'low') {
+                    confBadge.textContent = 'دقت پایین — بازبینی کنید';
+                    confBadge.className = 'btn-danger-soft text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+                } else {
+                    confBadge.textContent = 'دقت متوسط';
+                    confBadge.className = 'badge-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+                }
+            }
+
+            if (noteEl) {
+                if (scanNoteFa) {
+                    noteEl.textContent = scanNoteFa;
+                    noteEl.classList.remove('hidden');
+                } else {
+                    noteEl.textContent = '';
+                    noteEl.classList.add('hidden');
+                }
+            }
+
+            if (tilesList && tilesSection) {
+                tilesList.innerHTML = '';
+                if (scanTiles.length === 0) {
+                    tilesSection.classList.add('hidden');
+                } else {
+                    tilesSection.classList.remove('hidden');
+                    scanTiles.forEach((tile, idx) => {
+                        const chip = document.createElement('div');
+                        chip.className = 'domino-tile-chip tabular-nums';
+                        chip.innerHTML = `
+                            <span class="domino-tile-pips">
+                                <span>${toPersianNum(tile.sideA)}</span>
+                                <span class="domino-tile-sep"></span>
+                                <span>${toPersianNum(tile.sideB)}</span>
+                            </span>
+                            <span class="text-accent text-[11px]">${toPersianNum(tile.sideA + tile.sideB)}</span>
+                            <button type="button" data-remove-tile="${idx}" class="domino-tile-remove active:scale-95" title="حذف این مهره" aria-label="حذف مهره">
+                                <svg class="icon text-[10px]" aria-hidden="true"><use href="#i-xmark"></use></svg>
+                            </button>
+                        `;
+                        tilesList.appendChild(chip);
+                    });
+
+                    tilesList.querySelectorAll('[data-remove-tile]').forEach((btn) => {
+                        btn.addEventListener('click', (e) => {
+                            const idx = parseInt(e.currentTarget.getAttribute('data-remove-tile'), 10);
+                            if (!Number.isNaN(idx) && scanTiles[idx]) {
+                                scanTiles.splice(idx, 1);
+                                renderDominoScanResult();
+                            }
+                        });
+                    });
+                }
+            }
+
+            const selectedName = activeGame
+                ? (selectedTeamForInput === 1 ? activeGame.team1Name : activeGame.team2Name)
+                : 'تیم انتخابی';
+            if (directLabel) {
+                directLabel.textContent = total > 0
+                    ? `ثبت ${toPersianNum(total)} امتیاز برای ${selectedName}`
+                    : 'امتیازی برای ثبت وجود ندارد';
+            }
+
+            const canSubmit = total > 0 && total <= MAX_TURN_SCORE;
+            if (directBtn) directBtn.disabled = !canSubmit;
+            if (applyBtn) applyBtn.disabled = total <= 0;
+        }
+
+        function compressImageFileForGemini(file) {
+            return new Promise((resolve, reject) => {
+                const objectUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        let width = img.naturalWidth || img.width;
+                        let height = img.naturalHeight || img.height;
+                        if (width > SCAN_MAX_IMAGE_EDGE || height > SCAN_MAX_IMAGE_EDGE) {
+                            const scale = SCAN_MAX_IMAGE_EDGE / Math.max(width, height);
+                            width = Math.max(1, Math.round(width * scale));
+                            height = Math.max(1, Math.round(height * scale));
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', SCAN_JPEG_QUALITY);
+                        const base64 = dataUrl.split(',')[1] || '';
+                        resolve({
+                            imageBase64: base64,
+                            mimeType: 'image/jpeg',
+                            previewUrl: objectUrl
+                        });
+                    } catch (err) {
+                        URL.revokeObjectURL(objectUrl);
+                        reject(err);
+                    }
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error('خواندن فایل تصویر ناموفق بود.'));
+                };
+                img.src = objectUrl;
+            });
+        }
+
+        async function handleDominoScanFile(file) {
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('لطفاً یک فایل تصویر معتبر انتخاب کنید');
+                return;
+            }
+
+            if (!navigator.onLine) {
+                document.getElementById('scan-error-message').textContent = 'برای شمارش هوشمند مهره‌ها با Gemini نیاز به اتصال اینترنت است.';
+                setScanModalState('error');
+                return;
+            }
+
+            setScanModalState('loading');
+
+            try {
+                revokeScanPreviewUrl();
+                const { imageBase64, mimeType, previewUrl } = await compressImageFileForGemini(file);
+                scanPreviewObjectUrl = previewUrl;
+
+                const loadingImg = document.getElementById('scan-loading-preview');
+                const loadingWrap = document.getElementById('scan-loading-preview-wrap');
+                const resultImg = document.getElementById('scan-result-preview');
+                const resultWrap = document.getElementById('scan-result-preview-wrap');
+                if (loadingImg && loadingWrap) {
+                    loadingImg.src = previewUrl;
+                    loadingWrap.classList.remove('hidden');
+                }
+                if (resultImg && resultWrap) {
+                    resultImg.src = previewUrl;
+                    resultWrap.classList.remove('hidden');
+                }
+
+                if (scanAbortController) scanAbortController.abort();
+                scanAbortController = new AbortController();
+
+                const response = await fetch('./api/count-dominoes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ imageBase64, mimeType }),
+                    signal: scanAbortController.signal
+                });
+
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || 'خطا در ارتباط با سرویس هوش مصنوعی.');
+                }
+
+                scanTiles = Array.isArray(data.tiles) ? data.tiles : [];
+                scanManualOffset = 0;
+                scanConfidence = data.confidence || 'medium';
+                scanNoteFa = data.noteFa || '';
+                renderDominoScanResult();
+                setScanModalState('result');
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+                const msgEl = document.getElementById('scan-error-message');
+                if (msgEl) {
+                    msgEl.textContent = (err && err.message) || 'خطا در تحلیل تصویر. دوباره تلاش کنید.';
+                }
+                setScanModalState('error');
+            } finally {
+                scanAbortController = null;
+            }
+        }
+
+        function applyScanToPendingScore() {
+            const total = getScanComputedTotal();
+            if (total <= 0) return;
+            const clamped = Math.min(total, MAX_TURN_SCORE);
+            pendingScore = clamped;
+            updatePendingScoreDisplay();
+            closeDominoScanModal();
+            if (total > MAX_TURN_SCORE) {
+                showToast(`حداکثر امتیاز هر دور ${toPersianNum(MAX_TURN_SCORE)} است (روی ${toPersianNum(clamped)} تنظیم شد)`);
+            } else {
+                showToast(`${toPersianNum(clamped)} امتیاز در کادر قرار گرفت`);
+            }
+        }
+
+        function submitScanDirectly() {
+            const total = getScanComputedTotal();
+            if (total <= 0) return;
+            if (total > MAX_TURN_SCORE) {
+                showToast(`حداکثر امتیاز هر دور ${toPersianNum(MAX_TURN_SCORE)} است`);
+                return;
+            }
+            closeDominoScanModal();
+            if (addScoreTurn(selectedTeamForInput, String(total))) {
+                clearPendingScore();
+                showToast(`${toPersianNum(total)} امتیاز با دوربین ثبت شد`);
+            }
+        }
+
+        /**************************************************************
          * 8. EVENT LISTENERS INITIALIZATION
          **************************************************************/
         function initEvents() {
@@ -4480,6 +5002,46 @@
             // Hybrid Score Entry Controls (No Native Mobile Keyboard!)
             document.getElementById('btn-submit-score').addEventListener('click', submitPendingScore);
 
+            // Gemini AI Camera Pip Counter Controls
+            const cameraInputEl = document.getElementById('input-domino-camera');
+            const galleryInputEl = document.getElementById('input-domino-gallery');
+            document.getElementById('btn-open-domino-scan').addEventListener('click', openDominoScanModal);
+            document.getElementById('btn-close-scan-modal').addEventListener('click', closeDominoScanModal);
+            document.getElementById('btn-scan-take-photo').addEventListener('click', () => cameraInputEl.click());
+            document.getElementById('btn-scan-pick-gallery').addEventListener('click', () => galleryInputEl.click());
+            document.getElementById('btn-scan-retry-camera').addEventListener('click', () => cameraInputEl.click());
+            document.getElementById('btn-scan-retry-gallery').addEventListener('click', () => galleryInputEl.click());
+            document.getElementById('btn-scan-retake').addEventListener('click', resetDominoScanState);
+            document.getElementById('btn-scan-adjust-plus').addEventListener('click', () => {
+                if (getScanComputedTotal() < MAX_TURN_SCORE) {
+                    scanManualOffset += 1;
+                    renderDominoScanResult();
+                } else {
+                    showToast(`حداکثر امتیاز هر دور ${toPersianNum(MAX_TURN_SCORE)} است`);
+                }
+            });
+            document.getElementById('btn-scan-adjust-minus').addEventListener('click', () => {
+                if (getScanComputedTotal() > 0) {
+                    scanManualOffset -= 1;
+                    renderDominoScanResult();
+                }
+            });
+            document.getElementById('btn-scan-apply-pending').addEventListener('click', applyScanToPendingScore);
+            document.getElementById('btn-scan-submit-direct').addEventListener('click', submitScanDirectly);
+            cameraInputEl.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                handleDominoScanFile(file);
+            });
+            galleryInputEl.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                handleDominoScanFile(file);
+            });
+            document.getElementById('domino-scan-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'domino-scan-modal') closeDominoScanModal();
+            });
+
             document.getElementById('btn-toggle-keypad').addEventListener('click', () => {
                 setEntryMode(entryMode === 'accumulator' ? 'keypad' : 'accumulator');
             });
@@ -4586,11 +5148,13 @@
             // Keyboard Shortcuts (Desktop Score Entry + Modals/Drawer Navigation)
             document.addEventListener('keydown', (e) => {
                 const confirmModal = document.getElementById('confirm-modal');
+                const scanModal = document.getElementById('domino-scan-modal');
                 const setupModal = document.getElementById('setup-modal');
                 const winModal = document.getElementById('win-modal');
                 const drawerBackdrop = document.getElementById('history-drawer-backdrop');
 
                 const isConfirmOpen = !confirmModal.classList.contains('hidden');
+                const isScanOpen = Boolean(scanModal && !scanModal.classList.contains('hidden'));
                 const isSetupOpen = !setupModal.classList.contains('hidden');
                 const isWinOpen = !winModal.classList.contains('hidden');
                 const isDrawerOpen = !drawerBackdrop.classList.contains('hidden');
@@ -4599,6 +5163,8 @@
                     if (isConfirmOpen) {
                         confirmModal.classList.add('hidden');
                         confirmCallback = null;
+                    } else if (isScanOpen) {
+                        closeDominoScanModal();
                     } else if (isSetupOpen) {
                         closeSetupModal();
                     } else if (isDrawerOpen) {
@@ -4637,7 +5203,7 @@
                 }
 
                 // Active Game Keyboard Shortcuts (when no modal/drawer is open)
-                if (currentView !== 'game' || !activeGame || isConfirmOpen || isSetupOpen || isWinOpen || isDrawerOpen || isTypingField) {
+                if (currentView !== 'game' || !activeGame || isConfirmOpen || isScanOpen || isSetupOpen || isWinOpen || isDrawerOpen || isTypingField) {
                     return;
                 }
 

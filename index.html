@@ -565,6 +565,540 @@
             height: 100%;
             transition: width 0.3s ease;
         }
+
+        /* ============================================================
+         * ACCESSIBILITY, SELECTION & INTERACTION POLISH
+         * ============================================================ */
+        input, textarea, select {
+            user-select: text;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        summary:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .history-card,
+        .stats-kpi-card,
+        .stats-fact-card {
+            transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+        }
+
+        @media (hover: hover) {
+            .history-card:hover,
+            .stats-kpi-card:hover,
+            .stats-fact-card:hover {
+                border-color: var(--border-strong);
+            }
+            #btn-edit-name-1:hover,
+            #btn-edit-name-2:hover {
+                background-color: var(--bg-surface-2);
+            }
+            #btn-home-account-pill:hover {
+                background-color: var(--bg-surface);
+                color: var(--text-primary);
+            }
+        }
+
+        /* Desktop-only helpers (hidden on mobile by default) */
+        .desktop-nav,
+        .desktop-only-flex,
+        .desktop-only-block,
+        .desktop-ledger-header,
+        .desktop-past-hands,
+        .desktop-shortcuts-bar,
+        .desktop-running-total {
+            display: none;
+        }
+
+        .desktop-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            height: 2.35rem;
+            padding: 0 0.85rem;
+            border-radius: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background-color: transparent;
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+        .desktop-nav-btn:hover {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+        }
+        .desktop-nav-btn.is-active {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            border-color: var(--accent-border);
+        }
+        .desktop-nav-btn.is-live-game {
+            background-color: var(--gold-soft);
+            color: var(--gold-text);
+            border-color: var(--gold-border);
+        }
+        .desktop-nav-btn.is-live-game.is-active {
+            background-color: var(--gold);
+            color: var(--gold-on);
+            border-color: transparent;
+        }
+        .desktop-nav-btn.hidden {
+            display: none !important;
+        }
+
+        .kbd-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 1.4rem;
+            height: 1.35rem;
+            padding: 0 0.35rem;
+            border-radius: 0.375rem;
+            background-color: var(--bg-surface-2);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .brand-title-btn {
+            background: transparent;
+            border: none;
+            padding: 0.25rem 0.4rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            transition: background-color 0.15s ease;
+        }
+        .brand-title-btn:hover {
+            background-color: var(--bg-surface);
+        }
+
+        .domino-hero-tile {
+            width: 5.25rem;
+            height: 8.5rem;
+        }
+
+        .domino-pip {
+            width: 0.5rem;
+            height: 0.5rem;
+        }
+
+        #desktop-account-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+        }
+
+        .scoreboard-sets-label {
+            position: relative;
+            z-index: 1;
+            background-color: var(--bg-surface);
+            padding: 0 0.55rem;
+        }
+
+        #btn-desktop-recent-all:hover {
+            text-decoration: underline;
+        }
+
+        .stats-desktop-grid,
+        .stats-desktop-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* ============================================================
+         * TABLET BREAKPOINT (>= 768px)
+         * ============================================================ */
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar { width: 7px; height: 7px; }
+            ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+            .app-shell {
+                max-width: 48rem;
+            }
+
+            #history-drawer {
+                width: 26rem;
+                max-width: 90vw;
+            }
+
+            #setup-modal .modal-card {
+                max-width: 30rem;
+                padding: 1.5rem;
+            }
+
+            #win-modal .modal-card {
+                max-width: 27rem;
+                padding: 1.75rem;
+            }
+
+            #confirm-modal .modal-card {
+                max-width: 24rem;
+                padding: 1.5rem;
+            }
+
+            .setup-teams-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+            .setup-teams-grid > * {
+                margin-top: 0 !important;
+            }
+
+            #view-stats {
+                padding: 1.5rem;
+            }
+
+            .stats-kpi-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            .stats-detail-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* ============================================================
+         * DESKTOP BREAKPOINT (>= 1024px)
+         * ============================================================ */
+        @media (min-width: 1024px) {
+            body {
+                padding: 0 1.25rem;
+            }
+
+            .app-shell {
+                max-width: 74rem;
+                min-height: 100dvh;
+            }
+
+            /* Header: Full Desktop Navigation Bar */
+            .app-header {
+                height: 4.25rem;
+                padding-left: 1.75rem;
+                padding-right: 1.75rem;
+                gap: 1rem;
+            }
+
+            #btn-open-drawer,
+            #btn-go-home,
+            #btn-home-account-pill {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+            }
+            .desktop-nav.is-locked {
+                display: none;
+            }
+
+            .desktop-only-flex {
+                display: inline-flex;
+            }
+            .desktop-only-flex.hidden {
+                display: none !important;
+            }
+
+            .desktop-only-block {
+                display: block;
+            }
+            .desktop-only-block.hidden {
+                display: none !important;
+            }
+
+            #toast {
+                bottom: 2rem;
+                font-size: 0.8125rem;
+                padding: 0.65rem 1.25rem;
+            }
+
+            /* ---- VIEW 1: DESKTOP HOME SCREEN ---- */
+            #view-home {
+                padding: 2.5rem 2rem 1.75rem;
+            }
+
+            .home-hero-wrapper {
+                width: 100%;
+                max-width: 56rem;
+                margin-left: auto;
+                margin-right: auto;
+                margin-top: auto;
+                margin-bottom: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .home-hero-card {
+                width: 100%;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-card);
+                border-radius: 1.75rem;
+                padding: 2.5rem 2.75rem;
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                align-items: center;
+                gap: 2.5rem;
+                text-align: right;
+            }
+
+            .home-hero-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: right;
+            }
+
+            .home-hero-brand .domino-tile-wrap {
+                margin-bottom: 1.25rem;
+            }
+
+            .home-hero-brand h2 {
+                font-size: 1.85rem;
+                line-height: 1.25;
+                margin-bottom: 0.6rem;
+            }
+
+            #home-hero-desc {
+                display: block !important;
+                max-width: 24rem;
+                margin-bottom: 0;
+                font-size: 0.9rem;
+                text-align: right;
+            }
+
+            .home-hero-actions-col {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            #home-auth-gate,
+            #home-main-actions,
+            #auth-fallback-banner {
+                max-width: none;
+                margin-top: 0;
+            }
+
+            #continue-badge-info {
+                max-width: 14rem;
+            }
+
+            .desktop-home-recent {
+                width: 100%;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 1.5rem;
+                padding: 1.25rem 1.5rem;
+            }
+
+            .desktop-home-recent-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            /* ---- VIEW 2: DESKTOP 2-COLUMN GAME ARENA ---- */
+            #view-game:not(.hidden) {
+                display: grid;
+                grid-template-columns: 24.5rem minmax(0, 1fr);
+                grid-template-rows: auto auto 1fr;
+                gap: 1.15rem 1.5rem;
+                padding: 1.5rem 1.75rem 1.75rem;
+                align-items: start;
+            }
+
+            #view-game .app-scoreboard {
+                grid-column: 1;
+                grid-row: 1;
+                position: static;
+                padding: 0;
+                background: transparent;
+                border-bottom: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+
+            #view-game .app-scoreboard > div {
+                padding: 1.15rem 1.25rem;
+            }
+
+            #total-team-1,
+            #total-team-2 {
+                font-size: 2.75rem;
+            }
+
+            #view-game .app-dock {
+                grid-column: 1;
+                grid-row: 2;
+                position: static;
+                padding: 1.15rem 1.25rem;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 1.25rem;
+                box-shadow: var(--shadow-card);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+
+            .desktop-shortcuts-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem 0.9rem;
+                padding-top: 0.65rem;
+                border-top: 1px solid var(--border-subtle);
+                font-size: 0.6875rem;
+                color: var(--text-muted);
+            }
+
+            #turns-scroll-container {
+                grid-column: 2;
+                grid-row: 1 / span 3;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 1.25rem;
+                box-shadow: var(--shadow-card);
+                padding: 0;
+                min-height: calc(100dvh - 7.75rem);
+                max-height: calc(100dvh - 7.75rem);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .desktop-ledger-header {
+                display: block;
+                flex-shrink: 0;
+                border-bottom: 1px solid var(--border-subtle);
+                background-color: var(--bg-surface);
+            }
+
+            .turns-list-viewport {
+                flex: 1 1 0%;
+                overflow-y: auto;
+                padding: 0.5rem 1rem 1rem;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .turn-row {
+                padding-top: 0.85rem;
+                padding-bottom: 0.85rem;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            .desktop-running-total {
+                display: inline-flex;
+                align-items: center;
+                font-size: 0.7rem;
+                font-weight: 700;
+                color: var(--text-muted);
+                background-color: var(--bg-surface-2);
+                border: 1px solid var(--border-subtle);
+                padding: 0.1rem 0.45rem;
+                border-radius: 9999px;
+                margin-right: 0.5rem;
+            }
+
+            .desktop-past-hands {
+                display: block;
+                flex-shrink: 0;
+                border-top: 1px solid var(--border-subtle);
+                background-color: var(--bg-surface-2);
+                padding: 0.75rem 1.15rem;
+            }
+            .desktop-past-hands.hidden {
+                display: none !important;
+            }
+
+            /* ---- VIEW 3: DESKTOP STATS WORKSPACE ---- */
+            #view-stats {
+                padding: 1.75rem;
+                gap: 1.25rem;
+            }
+            #view-stats > * {
+                margin-top: 0 !important;
+            }
+
+            .stats-filters-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.5rem;
+                padding: 0.9rem 1.25rem;
+            }
+
+            .stats-filters-card > .stats-filter-group {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                border-top: none !important;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                min-width: 0;
+            }
+
+            .stats-filters-card > .stats-filter-group > span {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .stats-filters-divider {
+                width: 1px;
+                height: 1.75rem;
+                background-color: var(--divider-line);
+                flex-shrink: 0;
+            }
+
+            .stats-desktop-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+            }
+            .stats-desktop-grid > * {
+                margin-top: 0 !important;
+            }
+
+            .stats-desktop-side {
+                display: flex;
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+            .stats-desktop-side > * {
+                margin-top: 0 !important;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            #view-game:not(.hidden) {
+                grid-template-columns: 27rem minmax(0, 1fr);
+                gap: 1.25rem 1.75rem;
+                padding: 1.75rem 2rem;
+            }
+        }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col items-center">
@@ -611,14 +1145,14 @@
 
         <!-- ================= TOP HEADER ================= -->
         <header class="app-header sticky top-0 h-16 px-4 flex items-center justify-between shrink-0 z-30">
-            <!-- History Drawer Button -->
+            <!-- Mobile History Drawer Button -->
             <button id="btn-open-drawer" type="button" class="btn-icon w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 relative" title="تاریخچه بازی‌ها" aria-label="تاریخچه بازی‌ها">
                 <svg class="icon text-lg" aria-hidden="true"><use href="#i-bars"></use></svg>
                 <span id="history-count-badge" class="hidden absolute -top-1 -left-1 bg-amber-500 text-slate-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">۰</span>
             </button>
 
-            <!-- Brand Title -->
-            <div class="flex items-center gap-2.5">
+            <!-- Brand Title (clickable to return home on desktop) -->
+            <button id="btn-brand-home" type="button" class="brand-title-btn" title="صفحه اصلی">
                 <div class="w-7 h-5 bg-amber-50 rounded border border-amber-200 flex items-center justify-between px-1 shadow-sm -rotate-6">
                     <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
                     <span class="w-[1px] h-3 bg-slate-300"></span>
@@ -628,10 +1162,36 @@
                     </div>
                 </div>
                 <h1 class="text-main font-extrabold text-base tracking-tight">امتیاز شمار دومینه</h1>
-            </div>
+            </button>
 
-            <!-- Theme Toggle + Home Button -->
+            <!-- Desktop Inline Navigation (hidden on mobile/tablet) -->
+            <nav id="desktop-nav" class="desktop-nav" aria-label="ناوبری اصلی">
+                <button id="nav-desktop-home" type="button" class="desktop-nav-btn is-active" data-nav="home">
+                    <svg class="icon text-sm" aria-hidden="true"><use href="#i-house"></use></svg>
+                    <span>صفحه اصلی</span>
+                </button>
+                <button id="nav-desktop-game" type="button" class="desktop-nav-btn is-live-game hidden" data-nav="game">
+                    <svg class="icon text-xs" aria-hidden="true"><use href="#i-play"></use></svg>
+                    <span>بازی فعال</span>
+                    <span id="nav-desktop-game-score" class="text-[11px] font-black tabular-nums opacity-80"></span>
+                </button>
+                <button id="nav-desktop-stats" type="button" class="desktop-nav-btn" data-nav="stats">
+                    <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                    <span>آمار و رکوردها</span>
+                </button>
+                <button id="nav-desktop-history" type="button" class="desktop-nav-btn">
+                    <svg class="icon text-sm" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
+                    <span>تاریخچه</span>
+                    <span id="desktop-history-badge" class="hidden badge-gold text-[10px] font-black px-1.5 py-0.5 rounded-full tabular-nums leading-none">۰</span>
+                </button>
+            </nav>
+
+            <!-- Right/End Utilities: Desktop Account Pill + Theme Toggle + Mobile Home Button -->
             <div class="flex items-center gap-2">
+                <button id="btn-desktop-account" type="button" class="desktop-only-flex hidden btn-icon h-10 px-3 rounded-xl text-xs font-bold items-center gap-2 active:scale-95" title="حساب کاربری و همگام‌سازی">
+                    <span id="desktop-account-dot" class="rounded-full shrink-0" style="background-color: var(--text-muted)"></span>
+                    <span id="desktop-account-label" class="max-w-[145px] truncate">حالت مهمان</span>
+                </button>
                 <button id="btn-theme-toggle" type="button" class="btn-icon w-10 h-10 rounded-xl flex items-center justify-center active:scale-95" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز">
                     <svg id="icon-theme-toggle" class="icon text-base" aria-hidden="true"><use href="#i-sun"></use></svg>
                 </button>
@@ -643,105 +1203,130 @@
 
         <!-- ================= VIEW 1: HOME SCREEN ================= -->
         <main id="view-home" class="flex-1 flex flex-col justify-between px-6 py-8">
-            <div class="my-auto flex flex-col items-center text-center">
-                <!-- Minimal Domino Hero Tile -->
-                <div class="relative mb-5">
-                    <div class="w-20 h-32 bg-gradient-to-b from-amber-50 to-amber-100 rounded-3xl border border-amber-200/80 shadow-[0_20px_45px_rgba(0,0,0,0.28)] flex flex-col justify-between p-3 -rotate-6">
-                        <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+            <div class="home-hero-wrapper my-auto flex flex-col items-center text-center">
+                <div class="home-hero-card w-full flex flex-col items-center text-center">
+                    <!-- Brand & Hero Column -->
+                    <div class="home-hero-brand flex flex-col items-center text-center">
+                        <!-- Minimal Domino Hero Tile -->
+                        <div class="domino-tile-wrap relative mb-5">
+                            <div class="domino-hero-tile bg-gradient-to-b from-amber-50 to-amber-100 rounded-3xl border border-amber-200/80 shadow-[0_20px_45px_rgba(0,0,0,0.28)] flex flex-col justify-between p-3 -rotate-6">
+                                <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-emerald-600"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                </div>
+                                <div class="h-[2px] w-full bg-slate-300 rounded-full my-1"></div>
+                                <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                    <span></span>
+                                    <span class="domino-pip rounded-full bg-slate-900"></span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="h-[2px] w-full bg-slate-300 rounded-full my-1"></div>
-                        <div class="grid grid-cols-3 gap-1 place-items-center flex-1">
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                            <span></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+
+                        <h2 class="text-main text-2xl font-black tracking-tight mb-2">دفترچه دیجیتال دومینه</h2>
+                        <p id="home-hero-desc" class="text-muted text-sm max-w-xs leading-relaxed mb-7">
+                            ثبت سریع امتیازها با دکمه‌های لمسی یا صفحه‌کلید، سقف امتیاز قابل تنظیم (۱۰۱، ۱۵۰، ۵۰۰ یا دلخواه) و ذخیره تاریخچه و آمار
+                        </p>
+                    </div>
+
+                    <!-- Actions Column -->
+                    <div class="home-hero-actions-col w-full flex flex-col items-center">
+                        <!-- First-Entry Auth Gate (Shown until user chooses Google Sign-In or Guest) -->
+                        <div id="home-auth-gate" class="w-full space-y-3 max-w-xs">
+                            <button id="btn-gate-google-signin" type="button" class="btn-primary w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-center gap-3 active:scale-[0.98]">
+                                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;background:#fff;border-radius:9999px;padding:2px">
+                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                                </svg>
+                                <span id="label-gate-google-signin">ورود با گوگل</span>
+                            </button>
+
+                            <button id="btn-gate-guest" type="button" class="btn-neutral w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                                <svg class="icon text-muted" aria-hidden="true"><use href="#i-users"></use></svg>
+                                <span>ورود به‌صورت مهمان</span>
+                            </button>
+
+                            <p class="text-[11px] text-muted leading-relaxed pt-1">
+                                در حالت مهمان، همه‌ی داده‌ها فقط روی دستگاه شما ذخیره می‌شوند و چیزی به سرور ارسال نمی‌شود.
+                            </p>
+                        </div>
+
+                        <!-- Primary Action Buttons (Clean, focused Option A layout) -->
+                        <div id="home-main-actions" class="hidden w-full space-y-3 max-w-xs mt-5">
+                            <!-- Continue Game Button (Shown ONLY when an active game exists) -->
+                            <button id="btn-home-continue" type="button" class="hidden btn-gold w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98]">
+                                <div class="flex items-center gap-3">
+                                    <svg class="icon text-base" aria-hidden="true"><use href="#i-play"></use></svg>
+                                    <span>ادامه بازی</span>
+                                </div>
+                                <span id="continue-badge-info" class="text-[11px] font-bold bg-black/15 px-2.5 py-1 rounded-lg max-w-[145px] truncate">
+                                    بدون بازی فعال
+                                </span>
+                            </button>
+
+                            <!-- New Game Button -->
+                            <button id="btn-home-new" type="button" class="btn-primary w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98]">
+                                <div class="flex items-center gap-3">
+                                    <svg class="icon text-base" aria-hidden="true"><use href="#i-plus"></use></svg>
+                                    <span>بازی جدید</span>
+                                </div>
+                                <svg class="icon text-sm opacity-75" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                            </button>
+
+                            <!-- Compact 2-Column Secondary Shortcuts (Stats | History) -->
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <button id="btn-home-stats" type="button" class="btn-accent-soft h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                                    <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                                    <span>آمار و رکوردها</span>
+                                </button>
+
+                                <button id="btn-home-history" type="button" class="btn-neutral h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                                    <svg class="icon text-sm text-muted" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
+                                    <span>تاریخچه</span>
+                                    <span id="home-history-badge" class="hidden text-[10px] font-black text-gold tabular-nums">(۰)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Popup-blocked / embedded browser fallback link (shared by gate & drawer) -->
+                        <div id="auth-fallback-banner" class="hidden badge-gold w-full max-w-xs mt-3 rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
+                            <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
+                            <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
                         </div>
                     </div>
                 </div>
 
-                <h2 class="text-main text-2xl font-black tracking-tight mb-2">دفترچه دیجیتال دومینه</h2>
-                <p id="home-hero-desc" class="text-muted text-sm max-w-xs leading-relaxed mb-7">
-                    ثبت سریع امتیازها با دکمه‌های لمسی، سقف امتیاز قابل تنظیم (۱۰۱، ۱۵۰، ۵۰۰ یا دلخواه) و ذخیره محلی تاریخچه
-                </p>
-
-                <!-- First-Entry Auth Gate (Shown until user chooses Google Sign-In or Guest) -->
-                <div id="home-auth-gate" class="w-full space-y-3 max-w-xs">
-                    <button id="btn-gate-google-signin" type="button" class="btn-primary w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-center gap-3 active:scale-[0.98]">
-                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;background:#fff;border-radius:9999px;padding:2px">
-                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                            <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
-                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                        </svg>
-                        <span id="label-gate-google-signin">ورود با گوگل</span>
-                    </button>
-
-                    <button id="btn-gate-guest" type="button" class="btn-neutral w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2.5 active:scale-[0.98]">
-                        <svg class="icon text-muted" aria-hidden="true"><use href="#i-users"></use></svg>
-                        <span>ورود به‌صورت مهمان</span>
-                    </button>
-
-                    <p class="text-[11px] text-muted leading-relaxed pt-1">
-                        در حالت مهمان، همه‌ی داده‌ها فقط روی دستگاه شما ذخیره می‌شوند و چیزی به سرور ارسال نمی‌شود.
-                    </p>
-                </div>
-
-                <!-- Primary Action Buttons (Clean, focused Option A layout) -->
-                <div id="home-main-actions" class="hidden w-full space-y-3 max-w-xs mt-5">
-                    <!-- Continue Game Button (Shown ONLY when an active game exists) -->
-                    <button id="btn-home-continue" type="button" class="hidden btn-gold w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98]">
-                        <div class="flex items-center gap-3">
-                            <svg class="icon text-base" aria-hidden="true"><use href="#i-play"></use></svg>
-                            <span>ادامه بازی</span>
-                        </div>
-                        <span id="continue-badge-info" class="text-[11px] font-bold bg-black/15 px-2.5 py-1 rounded-lg max-w-[145px] truncate">
-                            بدون بازی فعال
-                        </span>
-                    </button>
-
-                    <!-- New Game Button -->
-                    <button id="btn-home-new" type="button" class="btn-primary w-full min-h-[56px] py-3.5 px-5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-between active:scale-[0.98]">
-                        <div class="flex items-center gap-3">
-                            <svg class="icon text-base" aria-hidden="true"><use href="#i-plus"></use></svg>
-                            <span>بازی جدید</span>
-                        </div>
-                        <svg class="icon text-sm opacity-75" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-                    </button>
-
-                    <!-- Compact 2-Column Secondary Shortcuts (Stats | History) -->
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button id="btn-home-stats" type="button" class="btn-accent-soft h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
-                            <svg class="icon text-sm" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
-                            <span>آمار و رکوردها</span>
-                        </button>
-
-                        <button id="btn-home-history" type="button" class="btn-neutral h-12 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
-                            <svg class="icon text-sm text-muted" aria-hidden="true"><use href="#i-clock-rotate-left"></use></svg>
-                            <span>تاریخچه</span>
-                            <span id="home-history-badge" class="hidden text-[10px] font-black text-gold tabular-nums">(۰)</span>
+                <!-- Desktop-only Recent Matches Overview (shown only when history exists & auth resolved) -->
+                <section id="desktop-home-recent" class="desktop-only-block desktop-home-recent hidden text-right">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="text-main font-extrabold text-sm flex items-center gap-2">
+                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-trophy"></use></svg>
+                            <span>آخرین بازی‌های ثبت‌شده</span>
+                        </h3>
+                        <button id="btn-desktop-recent-all" type="button" class="text-xs font-bold text-accent flex items-center gap-1">
+                            <span>مشاهده همه</span>
+                            <svg class="icon text-[11px]" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
                         </button>
                     </div>
-                </div>
-
-                <!-- Popup-blocked / embedded browser fallback link (shared by gate & drawer) -->
-                <div id="auth-fallback-banner" class="hidden badge-gold w-full max-w-xs mt-3 rounded-2xl p-2.5 text-[11px] leading-relaxed text-right">
-                    <p class="font-bold mb-1">برای ورود با گوگل، صفحه را در مرورگر باز کنید:</p>
-                    <a id="auth-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">Open in Browser to Sign In</a>
-                </div>
+                    <div id="desktop-home-recent-list" class="desktop-home-recent-grid">
+                        <!-- Dynamic recent match cards injected here -->
+                    </div>
+                </section>
             </div>
 
             <!-- Subtle 1-line Footer / Account Status Pill -->
@@ -767,7 +1352,7 @@
 
                     <!-- Single Clean Sets Label -->
                     <div class="flex justify-center mb-1">
-                        <span class="text-[10px] font-bold text-muted tracking-wide">دست‌های برده</span>
+                        <span class="scoreboard-sets-label text-[10px] font-bold text-muted tracking-wide">دست‌های برده</span>
                     </div>
 
                     <!-- Row 1: Sets Won -->
@@ -813,21 +1398,59 @@
                 </div>
             </section>
 
-            <!-- Turn-by-Turn Score List -->
+            <!-- Turn-by-Turn Score List (Desktop: Elevated Full-Height Ledger Card) -->
             <section id="turns-scroll-container" class="flex-1 px-4 py-3 relative flex flex-col">
-                <div id="turns-list" class="text-base">
-                    <!-- Dynamic turn rows injected here -->
+                <!-- Desktop Ledger Header -->
+                <div class="desktop-ledger-header">
+                    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-hairline">
+                        <div class="flex items-center gap-2">
+                            <svg class="icon text-accent text-base" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
+                            <h3 class="text-main font-extrabold text-sm">جدول امتیازات دست فعلی</h3>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-bold tabular-nums">
+                            <span id="ledger-target-badge" class="badge-gold px-2.5 py-0.5 rounded-full">سقف ۱۰۱</span>
+                            <span id="ledger-turns-count" class="surface-2 text-muted px-2.5 py-0.5 rounded-full">۰ دور</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 items-center text-center py-2.5 px-4 text-xs font-bold text-muted relative surface-2">
+                        <div class="divider-v absolute inset-y-1.5 left-1/2 -translate-x-1/2 w-[1px]"></div>
+                        <div class="flex items-center pr-1 pl-4">
+                            <span class="w-7 text-right text-[11px]">#</span>
+                            <span id="ledger-col-team-1" class="flex-1 text-center text-sub truncate">تیم ۱</span>
+                        </div>
+                        <div class="flex items-center justify-center pl-1 pr-4">
+                            <span id="ledger-col-team-2" class="text-sub truncate">تیم ۲</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Empty State -->
-                <div id="empty-turns-state" class="flex-1 flex flex-col items-center justify-center text-center py-12 text-muted">
-                    <svg class="icon text-3xl mb-3 opacity-60" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
-                    <p class="text-xs font-semibold">هنوز امتیازی در این دست ثبت نشده است</p>
-                    <p class="text-[11px] mt-1 opacity-80">از پنل پایین امتیاز را بسازید و ثبت کنید</p>
+                <!-- Scrollable Turns Area -->
+                <div id="turns-list-viewport" class="turns-list-viewport flex-1 flex flex-col">
+                    <div id="turns-list" class="text-base">
+                        <!-- Dynamic turn rows injected here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-turns-state" class="flex-1 flex flex-col items-center justify-center text-center py-12 text-muted">
+                        <svg class="icon text-3xl mb-3 opacity-60" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
+                        <p class="text-xs font-semibold">هنوز امتیازی در این دست ثبت نشده است</p>
+                        <p class="text-[11px] mt-1 opacity-80">از پنل امتیازها یا صفحه‌کلید عدد را وارد و ثبت کنید</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Past Hands Footer (Shown only when completed hands exist in this match) -->
+                <div id="desktop-past-hands" class="desktop-past-hands hidden">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-bold text-muted">دست‌های قبلی این رقابت</span>
+                        <span id="desktop-past-hands-count" class="text-[10px] font-bold text-gold tabular-nums"></span>
+                    </div>
+                    <div id="desktop-past-hands-list" class="stats-scroll-row">
+                        <!-- Dynamic past hand chips -->
+                    </div>
                 </div>
             </section>
 
-            <!-- Bottom Sticky Score Entry Dock (Spacious & Zero Native Keyboard) -->
+            <!-- Bottom Sticky Score Entry Dock (Desktop: Elevated Right-Column Card) -->
             <section class="app-dock sticky bottom-0 px-3.5 pt-3 shrink-0 z-20 space-y-2.5">
                 <!-- Team Selector Segmented Control -->
                 <div class="surface-2 grid grid-cols-2 p-1 rounded-xl gap-1">
@@ -888,7 +1511,7 @@
 
                 <!-- Separate Spacious Utility Row -->
                 <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-hairline">
-                    <button id="btn-undo-turn" type="button" class="btn-neutral h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 disabled:opacity-35 disabled:pointer-events-none" title="حذف آخرین سطر">
+                    <button id="btn-undo-turn" type="button" class="btn-neutral h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 disabled:opacity-35 disabled:pointer-events-none" title="حذف آخرین سطر (Ctrl+Z)">
                         <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
                         <span>اصلاح آخرین امتیاز</span>
                     </button>
@@ -897,6 +1520,14 @@
                         <svg class="icon text-[11px]" aria-hidden="true"><use href="#i-flag-checkered"></use></svg>
                         <span>اتمام بازی</span>
                     </button>
+                </div>
+
+                <!-- Desktop Keyboard Shortcuts Hint -->
+                <div class="desktop-shortcuts-bar" aria-label="میانبرهای صفحه‌کلید">
+                    <span class="inline-flex items-center gap-1"><kbd class="kbd-chip">0-9</kbd> عدد</span>
+                    <span class="inline-flex items-center gap-1"><kbd class="kbd-chip">Enter</kbd> ثبت</span>
+                    <span class="inline-flex items-center gap-1"><kbd class="kbd-chip">Tab</kbd> تغییر تیم</span>
+                    <span class="inline-flex items-center gap-1"><kbd class="kbd-chip">Ctrl+Z</kbd> بازگشت</span>
                 </div>
             </section>
         </main>
@@ -918,8 +1549,8 @@
             </div>
 
             <!-- Filters Bar: Time Range & Target Score -->
-            <section class="surface rounded-2xl p-3 space-y-2.5">
-                <div class="space-y-1.5">
+            <section class="stats-filters-card surface rounded-2xl p-3 space-y-2.5">
+                <div class="stats-filter-group space-y-1.5">
                     <span class="text-[10px] font-bold text-muted block">بازه زمانی</span>
                     <div id="stats-time-filters" class="stats-scroll-row">
                         <button type="button" data-time-filter="all" class="stats-time-btn stats-pill stats-pill-active px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">همه</button>
@@ -928,7 +1559,8 @@
                         <button type="button" data-time-filter="90" class="stats-time-btn stats-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95">۹۰ روز اخیر</button>
                     </div>
                 </div>
-                <div class="pt-2 border-t border-hairline space-y-1.5">
+                <div class="desktop-only-block stats-filters-divider"></div>
+                <div class="stats-filter-group pt-2 border-t border-hairline space-y-1.5">
                     <span class="text-[10px] font-bold text-muted block">سقف امتیاز بازی</span>
                     <div id="stats-target-filters" class="stats-scroll-row">
                         <!-- Dynamic target score pills -->
@@ -962,64 +1594,70 @@
                     <!-- Dynamic KPI cards -->
                 </section>
 
-                <!-- 2. Team Leaderboard -->
-                <section class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
-                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-trophy"></use></svg>
-                            <span>جدول بهترین تیم‌ها</span>
-                        </h3>
-                        <span id="stats-teams-count" class="text-[10px] text-muted font-bold tabular-nums"></span>
-                    </div>
-
-                    <!-- Sort Controls -->
-                    <div id="stats-sort-controls" class="stats-scroll-row">
-                        <button type="button" data-sort="wins" class="stats-sort-btn stats-pill stats-pill-gold-active px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">برد مسابقه</button>
-                        <button type="button" data-sort="winRate" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">درصد برد</button>
-                        <button type="button" data-sort="setsWon" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">دست‌های برده</button>
-                        <button type="button" data-sort="avgPoints" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">میانگین امتیاز</button>
-                    </div>
-
-                    <div id="stats-leaderboard-list" class="space-y-2">
-                        <!-- Dynamic expandable team rows -->
-                    </div>
-                </section>
-
-                <!-- 3. Fun Facts & Records -->
-                <section class="space-y-2.5">
-                    <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
-                        <svg class="icon text-accent" aria-hidden="true"><use href="#i-bolt"></use></svg>
-                        <span>فکت‌ها و رکوردها</span>
-                    </h3>
-                    <div id="stats-facts-list" class="space-y-2">
-                        <!-- Dynamic record cards -->
-                    </div>
-                </section>
-
-                <!-- 4. Head-to-Head Comparison -->
-                <section id="stats-h2h-section" class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
-                            <svg class="icon text-gold" aria-hidden="true"><use href="#i-scale"></use></svg>
-                            <span>مقایسه رو در رو</span>
-                        </h3>
-                        <span id="stats-h2h-badge" class="badge-gold hidden text-[10px] font-bold px-2 py-0.5 rounded-full">داغ‌ترین رقابت</span>
-                    </div>
-
-                    <div class="surface rounded-2xl p-3.5 space-y-3">
-                        <div class="flex items-center gap-2">
-                            <select id="h2h-select-1" class="stats-select" aria-label="انتخاب تیم اول"></select>
-                            <button id="btn-h2h-swap" type="button" class="btn-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0 active:scale-95" title="جابجایی تیم‌ها" aria-label="جابجایی تیم‌ها">
-                                <svg class="icon text-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
-                            </button>
-                            <select id="h2h-select-2" class="stats-select" aria-label="انتخاب تیم دوم"></select>
+                <!-- 2-Column Desktop Split: Leaderboard | H2H + Fun Facts -->
+                <div class="stats-desktop-grid space-y-5">
+                    <!-- 2. Team Leaderboard -->
+                    <section class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                                <svg class="icon text-gold" aria-hidden="true"><use href="#i-trophy"></use></svg>
+                                <span>جدول بهترین تیم‌ها</span>
+                            </h3>
+                            <span id="stats-teams-count" class="text-[10px] text-muted font-bold tabular-nums"></span>
                         </div>
 
-                        <div id="stats-h2h-body">
-                            <!-- Dynamic Head-to-Head comparison -->
+                        <!-- Sort Controls -->
+                        <div id="stats-sort-controls" class="stats-scroll-row">
+                            <button type="button" data-sort="wins" class="stats-sort-btn stats-pill stats-pill-gold-active px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">برد مسابقه</button>
+                            <button type="button" data-sort="winRate" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">درصد برد</button>
+                            <button type="button" data-sort="setsWon" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">دست‌های برده</button>
+                            <button type="button" data-sort="avgPoints" class="stats-sort-btn stats-pill px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95">میانگین امتیاز</button>
                         </div>
+
+                        <div id="stats-leaderboard-list" class="space-y-2">
+                            <!-- Dynamic expandable team rows -->
+                        </div>
+                    </section>
+
+                    <!-- Secondary Column on Desktop: Head-to-Head + Fun Facts -->
+                    <div class="stats-desktop-side space-y-5">
+                        <!-- 3. Fun Facts & Records -->
+                        <section class="space-y-2.5">
+                            <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                                <svg class="icon text-accent" aria-hidden="true"><use href="#i-bolt"></use></svg>
+                                <span>فکت‌ها و رکوردها</span>
+                            </h3>
+                            <div id="stats-facts-list" class="space-y-2">
+                                <!-- Dynamic record cards -->
+                            </div>
+                        </section>
+
+                        <!-- 4. Head-to-Head Comparison -->
+                        <section id="stats-h2h-section" class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-main font-extrabold text-sm flex items-center gap-1.5">
+                                    <svg class="icon text-gold" aria-hidden="true"><use href="#i-scale"></use></svg>
+                                    <span>مقایسه رو در رو</span>
+                                </h3>
+                                <span id="stats-h2h-badge" class="badge-gold hidden text-[10px] font-bold px-2 py-0.5 rounded-full">داغ‌ترین رقابت</span>
+                            </div>
+
+                            <div class="surface rounded-2xl p-3.5 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <select id="h2h-select-1" class="stats-select" aria-label="انتخاب تیم اول"></select>
+                                    <button id="btn-h2h-swap" type="button" class="btn-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0 active:scale-95" title="جابجایی تیم‌ها" aria-label="جابجایی تیم‌ها">
+                                        <svg class="icon text-sm" aria-hidden="true"><use href="#i-swap"></use></svg>
+                                    </button>
+                                    <select id="h2h-select-2" class="stats-select" aria-label="انتخاب تیم دوم"></select>
+                                </div>
+
+                                <div id="stats-h2h-body">
+                                    <!-- Dynamic Head-to-Head comparison -->
+                                </div>
+                            </div>
+                        </section>
                     </div>
-                </section>
+                </div>
             </div>
         </main>
 
@@ -1152,19 +1790,21 @@
                 </div>
 
                 <form id="setup-form" class="space-y-3.5">
-                    <div>
-                        <label id="label-setup-team1" class="flex items-center justify-between text-xs text-sub mb-1.5 font-semibold">
-                            <span>نام تیم اول:</span>
-                            <span id="badge-active-slot-1" class="badge-accent hidden text-[10px] px-2 py-0.5 rounded-full">انتخاب فعال</span>
-                        </label>
-                        <input id="input-setup-team1" type="text" maxlength="20" placeholder="تیم ۱" class="input-modern w-full h-11 rounded-xl px-3.5 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label id="label-setup-team2" class="flex items-center justify-between text-xs text-sub mb-1.5 font-semibold">
-                            <span>نام تیم دوم:</span>
-                            <span id="badge-active-slot-2" class="badge-accent hidden text-[10px] px-2 py-0.5 rounded-full">انتخاب فعال</span>
-                        </label>
-                        <input id="input-setup-team2" type="text" maxlength="20" placeholder="تیم ۲" class="input-modern w-full h-11 rounded-xl px-3.5 text-sm font-bold">
+                    <div class="setup-teams-grid space-y-3.5">
+                        <div>
+                            <label id="label-setup-team1" class="flex items-center justify-between text-xs text-sub mb-1.5 font-semibold">
+                                <span>نام تیم اول:</span>
+                                <span id="badge-active-slot-1" class="badge-accent hidden text-[10px] px-2 py-0.5 rounded-full">انتخاب فعال</span>
+                            </label>
+                            <input id="input-setup-team1" type="text" maxlength="20" placeholder="تیم ۱" class="input-modern w-full h-11 rounded-xl px-3.5 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label id="label-setup-team2" class="flex items-center justify-between text-xs text-sub mb-1.5 font-semibold">
+                                <span>نام تیم دوم:</span>
+                                <span id="badge-active-slot-2" class="badge-accent hidden text-[10px] px-2 py-0.5 rounded-full">انتخاب فعال</span>
+                            </label>
+                            <input id="input-setup-team2" type="text" maxlength="20" placeholder="تیم ۲" class="input-modern w-full h-11 rounded-xl px-3.5 text-sm font-bold">
+                        </div>
                     </div>
 
                     <!-- Recent Teams Quick Picker -->
@@ -1455,6 +2095,10 @@
             const drawerSignIn = document.getElementById('btn-drawer-google-signin');
             const drawerActions = document.getElementById('drawer-account-actions');
             const drawerSync = document.getElementById('btn-drawer-sync');
+            const desktopNav = document.getElementById('desktop-nav');
+            const desktopAccountBtn = document.getElementById('btn-desktop-account');
+            const desktopAccountDot = document.getElementById('desktop-account-dot');
+            const desktopAccountLabel = document.getElementById('desktop-account-label');
 
             const resolved = isAuthModeResolved();
             if (gateEl) gateEl.classList.toggle('hidden', resolved);
@@ -1463,6 +2107,8 @@
             if (drawerBtn) drawerBtn.classList.toggle('invisible', !resolved);
             if (accountPill) accountPill.classList.toggle('hidden', !resolved);
             if (gateFooter) gateFooter.classList.toggle('hidden', resolved);
+            if (desktopNav) desktopNav.classList.toggle('is-locked', !resolved);
+            if (desktopAccountBtn) desktopAccountBtn.classList.toggle('hidden', !resolved);
 
             if (currentCloudUser) {
                 const display = currentCloudUser.displayName || currentCloudUser.email || 'کاربر گوگل';
@@ -1471,6 +2117,10 @@
                     accountPillText.textContent = isSyncingCloud
                         ? `${display} • در حال همگام‌سازی...`
                         : `${display} • همگام با ابر`;
+                }
+                if (desktopAccountDot) desktopAccountDot.style.backgroundColor = 'var(--accent)';
+                if (desktopAccountLabel) {
+                    desktopAccountLabel.textContent = isSyncingCloud ? 'در حال همگام‌سازی...' : display;
                 }
                 if (drawerLabel) {
                     drawerLabel.textContent = display;
@@ -1484,12 +2134,23 @@
                 if (accountPillText) {
                     accountPillText.textContent = 'حالت مهمان • ذخیره فقط روی دستگاه';
                 }
+                if (desktopAccountDot) desktopAccountDot.style.backgroundColor = 'var(--text-muted)';
+                if (desktopAccountLabel) {
+                    desktopAccountLabel.textContent = 'حالت مهمان';
+                }
                 if (drawerLabel) {
                     drawerLabel.textContent = 'حالت مهمان (فقط دستگاه)';
                     drawerLabel.className = 'text-[11px] font-bold text-muted truncate';
                 }
                 if (drawerSignIn) drawerSignIn.classList.remove('hidden');
                 if (drawerActions) drawerActions.classList.add('hidden');
+            }
+
+            if (typeof renderDesktopHomeRecent === 'function') {
+                renderDesktopHomeRecent();
+            }
+            if (typeof updateDesktopNavState === 'function') {
+                updateDesktopNavState();
             }
         }
 
@@ -2010,11 +2671,73 @@
         /**************************************************************
          * 5. UI RENDERING & VIEW SWITCHING
          **************************************************************/
+        function updateDesktopNavState() {
+            const navHome = document.getElementById('nav-desktop-home');
+            const navGame = document.getElementById('nav-desktop-game');
+            const navGameScore = document.getElementById('nav-desktop-game-score');
+            const navStats = document.getElementById('nav-desktop-stats');
+
+            if (navHome) navHome.classList.toggle('is-active', currentView === 'home');
+            if (navStats) navStats.classList.toggle('is-active', currentView === 'stats');
+            if (navGame) {
+                navGame.classList.toggle('hidden', !activeGame);
+                navGame.classList.toggle('is-active', currentView === 'game');
+            }
+            if (navGameScore && activeGame) {
+                const { sum1, sum2 } = getCurrentRoundTotals();
+                navGameScore.textContent = `(${toPersianNum(sum1)} − ${toPersianNum(sum2)})`;
+            }
+        }
+
+        function renderDesktopHomeRecent() {
+            const section = document.getElementById('desktop-home-recent');
+            const listEl = document.getElementById('desktop-home-recent-list');
+            if (!section || !listEl) return;
+
+            if (!isAuthModeResolved() || matchHistory.length === 0) {
+                section.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            const recent = matchHistory.slice(0, 3);
+            listEl.innerHTML = recent.map((item) => {
+                const safeT1 = escapeHtml(item.team1Name);
+                const safeT2 = escapeHtml(item.team2Name);
+                const matchTarget = getMatchTargetScore(item);
+                const isT1Win = item.sets1 > item.sets2;
+                const isT2Win = item.sets2 > item.sets1;
+                const winnerLabel = isT1Win ? `برنده: ${safeT1}` : (isT2Win ? `برنده: ${safeT2}` : 'مساوی');
+                return `
+                    <div class="surface-2 rounded-2xl p-3 flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between gap-1.5 text-[10px] text-muted">
+                            <span class="truncate">${escapeHtml(formatPersianDate(item.date))}</span>
+                            <span class="badge-accent px-1.5 py-0.5 rounded-md font-bold tabular-nums shrink-0">تا ${toPersianNum(matchTarget)}</span>
+                        </div>
+                        <div class="grid grid-cols-3 items-center text-center py-1">
+                            <span class="text-main font-bold text-xs truncate px-1">${safeT1}</span>
+                            <span class="text-gold text-base font-black tabular-nums">${toPersianNum(item.sets1)} | ${toPersianNum(item.sets2)}</span>
+                            <span class="text-main font-bold text-xs truncate px-1">${safeT2}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px]">
+                            <span class="text-gold font-bold truncate">${winnerLabel}</span>
+                            <span class="text-muted tabular-nums shrink-0">${toPersianNum((Array.isArray(item.pastHands) ? item.pastHands : []).length)} دست</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function switchView(viewName) {
             const homeView = document.getElementById('view-home');
             const gameView = document.getElementById('view-game');
             const statsView = document.getElementById('view-stats');
             const homeBtn = document.getElementById('btn-go-home');
+
+            if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
 
             homeView.classList.add('hidden');
             gameView.classList.add('hidden');
@@ -2041,6 +2764,7 @@
                 window.scrollTo(0, 0);
                 updateHomeScreenState();
             }
+            updateDesktopNavState();
         }
 
         function updateHomeScreenState() {
@@ -2056,6 +2780,8 @@
                 continueBtn.disabled = true;
                 badgeInfo.textContent = 'بدون بازی فعال';
             }
+            updateDesktopNavState();
+            renderDesktopHomeRecent();
         }
 
         function renderGameBoard(scrollToBottom = false) {
@@ -2087,8 +2813,19 @@
             document.getElementById('input-label-team-1').textContent = activeGame.team1Name;
             document.getElementById('input-label-team-2').textContent = activeGame.team2Name;
 
+            // Desktop Ledger Header Sync
+            const ledgerCol1 = document.getElementById('ledger-col-team-1');
+            const ledgerCol2 = document.getElementById('ledger-col-team-2');
+            const ledgerTarget = document.getElementById('ledger-target-badge');
+            const ledgerCount = document.getElementById('ledger-turns-count');
+            if (ledgerCol1) ledgerCol1.textContent = activeGame.team1Name;
+            if (ledgerCol2) ledgerCol2.textContent = activeGame.team2Name;
+            if (ledgerTarget) ledgerTarget.textContent = `سقف ${toPersianNum(target)}`;
+            if (ledgerCount) ledgerCount.textContent = `${toPersianNum(activeGame.currentTurns.length)} دور`;
+
             // Row 4+: Turn-by-Turn Score List
             const turnsListEl = document.getElementById('turns-list');
+            const turnsViewportEl = document.getElementById('turns-list-viewport');
             const emptyStateEl = document.getElementById('empty-turns-state');
             const undoBtn = document.getElementById('btn-undo-turn');
 
@@ -2101,7 +2838,13 @@
                 emptyStateEl.classList.add('hidden');
                 undoBtn.disabled = false;
 
+                let running1 = 0;
+                let running2 = 0;
+
                 activeGame.currentTurns.forEach((turn, idx) => {
+                    if (turn.t1 !== null) running1 += Number(turn.t1);
+                    if (turn.t2 !== null) running2 += Number(turn.t2);
+
                     const rowNumber = toPersianNum(idx + 1);
                     const score1 = turn.t1 !== null ? toPersianNum(turn.t1) : '';
                     const score2 = turn.t2 !== null ? toPersianNum(turn.t2) : '';
@@ -2112,25 +2855,58 @@
                         <div class="divider-v absolute inset-y-1.5 left-1/2 -translate-x-1/2 w-[1px]"></div>
                         <div class="flex items-center pr-1 pl-4">
                             <span class="text-xs font-bold text-muted w-7 text-right tabular-nums">${rowNumber}.</span>
-                            <span class="flex-1 text-center font-extrabold text-lg ${turn.t1 ? 'text-main' : 'text-transparent'} tabular-nums">
-                                ${score1 || '—'}
-                            </span>
+                            <div class="flex-1 flex items-center justify-center">
+                                <span class="font-extrabold text-lg ${turn.t1 ? 'text-main' : 'text-transparent'} tabular-nums">
+                                    ${score1 || '—'}
+                                </span>
+                                ${turn.t1 ? `<span class="desktop-running-total tabular-nums">${toPersianNum(running1)}</span>` : ''}
+                            </div>
                         </div>
                         <div class="flex items-center justify-center pl-1 pr-4">
                             <span class="font-extrabold text-lg ${turn.t2 ? 'text-main' : 'text-transparent'} tabular-nums">
                                 ${score2 || '—'}
                             </span>
+                            ${turn.t2 ? `<span class="desktop-running-total tabular-nums">${toPersianNum(running2)}</span>` : ''}
                         </div>
                     `;
                     turnsListEl.appendChild(rowEl);
                 });
 
                 if (scrollToBottom) {
-                    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                    if (turnsViewportEl && turnsViewportEl.scrollHeight > turnsViewportEl.clientHeight) {
+                        turnsViewportEl.scrollTo({ top: turnsViewportEl.scrollHeight, behavior: 'smooth' });
+                    }
+                    if (window.innerWidth < 1024) {
+                        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                    }
+                }
+            }
+
+            // Desktop Past Hands Summary Strip
+            const pastHandsWrap = document.getElementById('desktop-past-hands');
+            const pastHandsList = document.getElementById('desktop-past-hands-list');
+            const pastHandsCount = document.getElementById('desktop-past-hands-count');
+            const pastHands = Array.isArray(activeGame.pastHands) ? activeGame.pastHands : [];
+            if (pastHandsWrap && pastHandsList) {
+                if (pastHands.length > 0) {
+                    pastHandsWrap.classList.remove('hidden');
+                    if (pastHandsCount) pastHandsCount.textContent = `${toPersianNum(pastHands.length)} دست ثبت‌شده`;
+                    pastHandsList.innerHTML = pastHands.map((h, i) => `
+                        <div class="surface px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-2 shrink-0 tabular-nums">
+                            <span class="text-muted">دست ${toPersianNum(i + 1)}:</span>
+                            <span class="${h.winner === 1 ? 'text-accent' : 'text-main'}">${toPersianNum(h.s1)}</span>
+                            <span class="text-muted">−</span>
+                            <span class="${h.winner === 2 ? 'text-accent' : 'text-main'}">${toPersianNum(h.s2)}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    pastHandsWrap.classList.add('hidden');
+                    pastHandsList.innerHTML = '';
                 }
             }
 
             updateSelectedTeamButtons();
+            updateDesktopNavState();
         }
 
         function updateSelectedTeamButtons() {
@@ -2157,6 +2933,7 @@
             const container = document.getElementById('history-list-container');
             const badge = document.getElementById('history-count-badge');
             const homeHistoryBadge = document.getElementById('home-history-badge');
+            const desktopHistoryBadge = document.getElementById('desktop-history-badge');
             const clearBtn = document.getElementById('btn-clear-history');
             const exportBtn = document.getElementById('btn-export-backup');
             const hasExportData = matchHistory.length > 0 || getAvailableRecentTeams().length > 0;
@@ -2169,12 +2946,19 @@
                     homeHistoryBadge.textContent = `(${toPersianNum(matchHistory.length)})`;
                     homeHistoryBadge.classList.remove('hidden');
                 }
+                if (desktopHistoryBadge) {
+                    desktopHistoryBadge.textContent = toPersianNum(matchHistory.length);
+                    desktopHistoryBadge.classList.remove('hidden');
+                }
                 clearBtn.disabled = false;
             } else {
                 badge.classList.add('hidden');
                 if (homeHistoryBadge) homeHistoryBadge.classList.add('hidden');
+                if (desktopHistoryBadge) desktopHistoryBadge.classList.add('hidden');
                 clearBtn.disabled = true;
             }
+
+            renderDesktopHomeRecent();
 
             container.innerHTML = '';
 
@@ -2582,7 +3366,11 @@
 
         function closeSetupModal() {
             editingHistoryIndex = null;
-            document.getElementById('setup-modal').classList.add('hidden');
+            const modal = document.getElementById('setup-modal');
+            if (document.activeElement && modal && modal.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+            modal.classList.add('hidden');
         }
 
         let confirmCallback = null;
@@ -3514,6 +4302,30 @@
             document.getElementById('btn-go-home').addEventListener('click', () => switchView('home'));
             document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
 
+            // Desktop Inline Navigation & Brand Button
+            const brandHomeBtn = document.getElementById('btn-brand-home');
+            if (brandHomeBtn) {
+                brandHomeBtn.addEventListener('click', () => {
+                    if (isAuthModeResolved() && currentView !== 'home') switchView('home');
+                });
+            }
+            const navDesktopHome = document.getElementById('nav-desktop-home');
+            if (navDesktopHome) navDesktopHome.addEventListener('click', () => switchView('home'));
+            const navDesktopGame = document.getElementById('nav-desktop-game');
+            if (navDesktopGame) {
+                navDesktopGame.addEventListener('click', () => {
+                    if (activeGame) switchView('game');
+                });
+            }
+            const navDesktopStats = document.getElementById('nav-desktop-stats');
+            if (navDesktopStats) navDesktopStats.addEventListener('click', () => switchView('stats'));
+            const navDesktopHistory = document.getElementById('nav-desktop-history');
+            if (navDesktopHistory) navDesktopHistory.addEventListener('click', openDrawer);
+            const btnDesktopAccount = document.getElementById('btn-desktop-account');
+            if (btnDesktopAccount) btnDesktopAccount.addEventListener('click', openDrawer);
+            const btnDesktopRecentAll = document.getElementById('btn-desktop-recent-all');
+            if (btnDesktopRecentAll) btnDesktopRecentAll.addEventListener('click', openDrawer);
+
             // Home Buttons
             document.getElementById('btn-home-new').addEventListener('click', () => openSetupModal(false));
             document.getElementById('btn-home-continue').addEventListener('click', () => {
@@ -3619,6 +4431,7 @@
 
             document.getElementById('setup-form').addEventListener('submit', (e) => {
                 e.preventDefault();
+                if (document.getElementById('setup-modal').classList.contains('hidden')) return;
                 const t1 = document.getElementById('input-setup-team1').value;
                 const t2 = document.getElementById('input-setup-team2').value;
 
@@ -3744,12 +4557,16 @@
 
             // Custom Confirm Modal Actions
             document.getElementById('btn-confirm-yes').addEventListener('click', () => {
-                document.getElementById('confirm-modal').classList.add('hidden');
+                const modal = document.getElementById('confirm-modal');
+                if (document.activeElement && modal.contains(document.activeElement)) document.activeElement.blur();
+                modal.classList.add('hidden');
                 if (typeof confirmCallback === 'function') confirmCallback();
                 confirmCallback = null;
             });
             document.getElementById('btn-confirm-no').addEventListener('click', () => {
-                document.getElementById('confirm-modal').classList.add('hidden');
+                const modal = document.getElementById('confirm-modal');
+                if (document.activeElement && modal.contains(document.activeElement)) document.activeElement.blur();
+                modal.classList.add('hidden');
                 confirmCallback = null;
             });
 
@@ -3759,24 +4576,143 @@
             });
             document.getElementById('confirm-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'confirm-modal') {
-                    document.getElementById('confirm-modal').classList.add('hidden');
+                    const modal = document.getElementById('confirm-modal');
+                    if (document.activeElement && modal.contains(document.activeElement)) document.activeElement.blur();
+                    modal.classList.add('hidden');
                     confirmCallback = null;
                 }
             });
 
-            // Close Drawer / Modals with Escape Key
+            // Keyboard Shortcuts (Desktop Score Entry + Modals/Drawer Navigation)
             document.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape') return;
                 const confirmModal = document.getElementById('confirm-modal');
                 const setupModal = document.getElementById('setup-modal');
+                const winModal = document.getElementById('win-modal');
                 const drawerBackdrop = document.getElementById('history-drawer-backdrop');
-                if (!confirmModal.classList.contains('hidden')) {
-                    confirmModal.classList.add('hidden');
-                    confirmCallback = null;
-                } else if (!setupModal.classList.contains('hidden')) {
-                    closeSetupModal();
-                } else if (!drawerBackdrop.classList.contains('hidden')) {
-                    closeDrawer();
+
+                const isConfirmOpen = !confirmModal.classList.contains('hidden');
+                const isSetupOpen = !setupModal.classList.contains('hidden');
+                const isWinOpen = !winModal.classList.contains('hidden');
+                const isDrawerOpen = !drawerBackdrop.classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    if (isConfirmOpen) {
+                        confirmModal.classList.add('hidden');
+                        confirmCallback = null;
+                    } else if (isSetupOpen) {
+                        closeSetupModal();
+                    } else if (isDrawerOpen) {
+                        closeDrawer();
+                    } else if (!isWinOpen && currentView === 'game' && pendingScore > 0) {
+                        clearPendingScore();
+                    }
+                    return;
+                }
+
+                const activeEl = document.activeElement;
+                const tagName = activeEl ? activeEl.tagName.toLowerCase() : '';
+                const isTypingField = tagName === 'input' || tagName === 'textarea' || tagName === 'select' || (activeEl && activeEl.isContentEditable);
+
+                // Allow keyboard digits when custom target score keypad is open in Setup Modal
+                if (isSetupOpen && isTargetKeypadOpen && !isTypingField && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    const eng = toEnglishDigits(e.key);
+                    if (/^[0-9]$/.test(eng)) {
+                        e.preventDefault();
+                        const nextStr = setupTargetScore === 0 ? eng : String(setupTargetScore) + eng;
+                        const nextVal = Number(nextStr);
+                        if (Number.isInteger(nextVal)) {
+                            if (nextVal > MAX_TARGET_SCORE) {
+                                showToast(`حداکثر امتیاز هدف ${toPersianNum(MAX_TARGET_SCORE)} است`);
+                            } else {
+                                setupTargetScore = nextVal;
+                                updateTargetScoreUI();
+                            }
+                        }
+                    } else if (e.key === 'Backspace') {
+                        e.preventDefault();
+                        setupTargetScore = Math.floor(setupTargetScore / 10);
+                        updateTargetScoreUI();
+                    }
+                    return;
+                }
+
+                // Active Game Keyboard Shortcuts (when no modal/drawer is open)
+                if (currentView !== 'game' || !activeGame || isConfirmOpen || isSetupOpen || isWinOpen || isDrawerOpen || isTypingField) {
+                    return;
+                }
+
+                // Ctrl+Z / Cmd+Z: Undo last turn
+                if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z') {
+                    if (activeGame.currentTurns.length > 0) {
+                        e.preventDefault();
+                        undoLastTurn();
+                    }
+                    return;
+                }
+
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                const engDigit = toEnglishDigits(e.key);
+                if (/^[0-9]$/.test(engDigit)) {
+                    e.preventDefault();
+                    appendPendingDigit(engDigit);
+                    return;
+                }
+
+                if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    backspacePendingDigit();
+                    return;
+                }
+
+                if (e.key === 'Delete') {
+                    e.preventDefault();
+                    clearPendingScore();
+                    return;
+                }
+
+                if (e.key === 'Enter') {
+                    const isHiddenFocus = !activeEl || activeEl === document.body || activeEl.offsetParent === null;
+                    const isDockInputBtn = activeEl && activeEl.closest && Boolean(activeEl.closest('.acc-btn, .keypad-digit-btn, #select-team-1, #select-team-2, #btn-submit-score'));
+                    const isNonButton = tagName !== 'button' && tagName !== 'a';
+                    if (pendingScore > 0 && (isHiddenFocus || isNonButton || isDockInputBtn)) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        submitPendingScore();
+                    }
+                    return;
+                }
+
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    selectedTeamForInput = selectedTeamForInput === 1 ? 2 : 1;
+                    updateSelectedTeamButtons();
+                    return;
+                }
+
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    selectedTeamForInput = 1;
+                    updateSelectedTeamButtons();
+                    return;
+                }
+
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    selectedTeamForInput = 2;
+                    updateSelectedTeamButtons();
+                    return;
+                }
+
+                if (e.key === 'ArrowUp' || e.key === '+') {
+                    e.preventDefault();
+                    adjustPendingScore(e.shiftKey ? 5 : 1);
+                    return;
+                }
+
+                if (e.key === 'ArrowDown' || e.key === '-') {
+                    e.preventDefault();
+                    adjustPendingScore(e.shiftKey ? -5 : -1);
                 }
             });
         }
